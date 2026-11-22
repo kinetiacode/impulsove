@@ -1,0 +1,25 @@
+{
+  "name": "rutave",
+  "private": true,
+  "version": "0.1.0",
+  "description": "RutaVE by Kinetia — calendario neutral de eventos deportivos y run clubs de Venezuela",
+  "packageManager": "pnpm@11.5.3",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "dev:web": "pnpm --filter @rutave/web dev",
+    "dev:mobile": "pnpm --filter @rutave/mobile start",
+    "db:check": "node scripts/check-sql.mjs",
+    "test:ingest": "node --test supabase/functions/ingest/ingest.test.ts",
+    "typecheck:ingest": "tsc -p supabase/functions/ingest/tsconfig.json"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.5.17",
+    "@electric-sql/pglite-postgis": "0.2.17",
+    "typescript": "5.9.3"
+  }
+}

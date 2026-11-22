@@ -1,0 +1,6 @@
+{
+  "name": "@rutave/ingest-function",
+  "private": true,
+  "type": "module",
+  "description": "Supabase Edge Function (Deno). Este package.json solo marca ESM para correr los tests con Node; no es un paquete del workspace."
+}

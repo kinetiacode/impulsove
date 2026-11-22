@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RutaVE — Explorar en Mapa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0D0F12',
+        'on-background': '#F5F6F7',
+        'surface': '#171A1F',
+        'on-surface': '#F5F6F7',
+        'surface-elevated': '#20242B',
+        'on-surface-elevated': '#F5F6F7',
+        'surface-lowest': '#08090B',
+        'on-surface-lowest': '#F5F6F7',
+        'on-surface-muted': '#A3ABB6',
+        'outline': '#2C323B',
+        'outline-strong': '#3D4552',
+        'primary': '#FF5A1F',
+        'on-primary': '#0D0F12',
+        'primary-container': '#2A1208',
+        'on-primary-container': '#FF8559',
+        'secondary': '#C8F135',
+        'on-secondary': '#0D0F12',
+        'secondary-container': '#212B06',
+        'on-secondary-container': '#D9F76E',
+        'tertiary': '#FFB020',
+        'on-tertiary': '#0D0F12',
+        'tertiary-container': '#2E1F05',
+        'on-tertiary-container': '#FFD075',
+        'whatsapp': '#25D366',
+        'on-whatsapp': '#0D0F12',
+        'error': '#FF4D4F',
+        'on-error': '#0D0F12',
+        'scrim': '#0D0F12',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-md mx-auto min-h-[884px] relative flex flex-col justify-between overflow-hidden pb-20" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Dark Interactive Map Background -->
+    <div class="absolute inset-0 z-0">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfQPBG0zhC--B148gUwwiUuHTRGLwxlDRTfe5MkODloesyOsm-f7vydGiLG6zEal7ZoQY1GQKewrQ6AdfAAhiluXvwWH8Xx6aQ42vsZsmBv8cz8xbCU1zghEqAp2jNO_psALlA5HjE8GipJ8MWLk0ySI5o-ujbn1PQlIJRnKEl_TEAnUVjSe0oq7M8XVfTIybqEzs-mSvRbQ9OJeHwHCRWVTLiVgGLDVkoYMRkkyr8sTQWMboT5qO_JmLJ" alt="Mapa interactivo de Caracas y Venezuela" class="w-full h-full object-cover opacity-80">
+      <div class="absolute inset-0 bg-gradient-to-b from-background/70 via-transparent to-background/80"></div>
+    </div>
+
+    <!-- Top Floating Search & Quick Sport Chips -->
+    <header class="relative z-10 px-page-margin pt-gutter-lg flex flex-col gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm bg-surface/95 border border-outline rounded-md px-gutter-md py-gutter-sm">
+        <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">search</span>
+        <input type="search" placeholder="Buscar en Caracas o Venezuela..." class="flex-1 bg-transparent border-none p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:ring-0">
+        <button type="button" aria-label="Filtros del mapa" class="text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+        </button>
+      </div>
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs">
+        <button type="button" class="shrink-0 bg-primary text-on-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-full">Running</button>
+        <button type="button" class="shrink-0 bg-surface/95 border border-outline text-on-surface font-label text-label-sm px-gutter-md py-gutter-xs rounded-full">Trail</button>
+        <button type="button" class="shrink-0 bg-surface/95 border border-outline text-secondary font-label text-label-sm px-gutter-md py-gutter-xs rounded-full">Run Clubs</button>
+      </div>
+    </header>
+
+    <!-- Map Clusters & Pins Layer -->
+    <main class="relative z-10 flex-1 flex items-center justify-center">
+      <!-- Cluster 12 (Caracas Este) -->
+      <button type="button" aria-label="12 eventos en Caracas" class="absolute top-12 left-16 w-11 h-11 rounded-full bg-primary text-on-primary font-headline text-title-md tabular-nums flex items-center justify-center ring-4 ring-primary/30">
+        12
+      </button>
+
+      <!-- Cluster 5 (Valencia / Centro) -->
+      <button type="button" aria-label="5 eventos en Valencia" class="absolute top-36 right-20 w-9 h-9 rounded-full bg-primary text-on-primary font-headline text-label-lg tabular-nums flex items-center justify-center ring-4 ring-primary/25">
+        5
+      </button>
+
+      <!-- Cluster 3 (Lechería) -->
+      <button type="button" aria-label="3 eventos en Lechería" class="absolute bottom-40 left-12 w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-md tabular-nums flex items-center justify-center ring-4 ring-primary/20">
+        3
+      </button>
+
+      <!-- Selected Active Pin (Waraira Repano) -->
+      <button type="button" aria-label="VerticalRUN Nocturna seleccionada" class="relative -mt-12 flex flex-col items-center">
+        <span class="w-10 h-10 rounded-full bg-tertiary text-on-tertiary border-2 border-on-background flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">landscape</span>
+        </span>
+        <span class="w-2.5 h-2.5 rounded-full bg-on-background -mt-1"></span>
+      </button>
+
+      <!-- Free Run Club Pin -->
+      <button type="button" aria-label="Run Club en Altamira" class="absolute top-28 left-44 w-8 h-8 rounded-full bg-secondary text-on-secondary border-2 border-background flex items-center justify-center">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">groups</span>
+      </button>
+
+      <!-- Floating My Location Button -->
+      <button type="button" aria-label="Mi ubicación" class="absolute right-page-margin bottom-36 w-11 h-11 rounded-full bg-surface border border-outline text-on-surface flex items-center justify-center hover:border-primary">
+        <span class="material-symbols-outlined text-headline-sm text-primary" aria-hidden="true">my_location</span>
+      </button>
+    </main>
+
+    <!-- Bottom Floating Preview Card for Selected Pin -->
+    <section class="relative z-10 px-page-margin pb-gutter-lg" aria-label="Evento seleccionado en el mapa">
+      <a href="#event-detail" class="bg-surface border border-outline rounded-lg p-gutter-md flex items-center gap-gutter-md hover:border-primary transition-colors duration-state-change">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9n5twCWoiNwnq5jH20W5bGrw8bCkA8EENUXhOt_zIs5tFaVE-N--Yml1BmXo5AhrrK0LS9Dna3wZee33lYG6ZgSTVrIpUASjjVpILbCwR2gyKkOgNTz71li0k1U9PjNrv4EZMFG3PDqhr9uNgtPuq18yjBbrV5zSq4MFITjBaCaVIj1hZvRKrKvKmimU4-E5MYuVj8fvG5lLdiIfnTS31adXV_PH2BqGiOhW1pNcaW0g-8roaXKYk4n9tHp86" alt="VerticalRUN Nocturna Waraira Repano" class="w-20 h-20 rounded-md object-cover shrink-0 border border-outline">
+        <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="bg-on-surface text-background font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full uppercase">TRAIL</span>
+            <span class="font-headline text-label-lg text-primary tabular-nums">$30</span>
+          </div>
+          <h2 class="font-headline text-title-md text-on-surface leading-snug">VerticalRUN Nocturna — Waraira Repano</h2>
+          <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Vie 4 Dic · 7K Trail</p>
+        </div>
+        <span class="material-symbols-outlined text-headline-sm text-primary shrink-0" aria-hidden="true">chevron_right</span>
+      </a>
+    </section>
+
+    <!-- 5-Tab Bottom Navigation Bar (Mapa active) -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline max-w-md mx-auto" aria-label="Navegación principal">
+      <div class="grid grid-cols-5 items-center py-gutter-sm px-gutter-xs">
+        <a href="#explorar" class="flex flex-col items-center gap-gutter-xs text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">explore</span>
+          <span class="font-label text-label-sm">Explorar</span>
+        </a>
+        <a href="#run-clubs" class="flex flex-col items-center gap-gutter-xs text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">groups</span>
+          <span class="font-label text-label-sm">Run Clubs</span>
+        </a>
+        <a href="#mapa" aria-current="page" class="flex flex-col items-center gap-gutter-xs text-primary">
+          <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">map</span>
+          <span class="font-label text-label-sm">Mapa</span>
+        </a>
+        <a href="#mis-eventos" class="flex flex-col items-center gap-gutter-xs text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">bookmark</span>
+          <span class="font-label text-label-sm">Mis Eventos</span>
+        </a>
+        <a href="#ajustes" class="flex flex-col items-center gap-gutter-xs text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">settings</span>
+          <span class="font-label text-label-sm">Ajustes</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>

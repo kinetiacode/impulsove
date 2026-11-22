@@ -1,0 +1,124 @@
+'use server';
+
+import { publishSubmissionSchema, waitlistSchema } from '@rutave/shared';
+import type { FormState } from '@/lib/form-state';
+import { isDemoMode } from '@/lib/env';
+import { supabase } from '@/lib/supabase';
+
+/**
+ * Server Actions públicas (sin login). Son alcanzables por POST directo, así que:
+ * validación Zod compartida, honeypot anti-bots y la BD solo acepta lo que permite RLS.
+ */
+
+function fieldErrors(issues: { path: PropertyKey[]; message: string }[]): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const i of issues) {
+    const key = String(i.path[0] ?? 'form');
+    out[key] ??= i.message;
+  }
+  return out;
+}
+
+/** Devuelve lo que el usuario escribió para no perderlo tras un error (React resetea el form). */
+function echo(formData: FormData): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [k, v] of formData.entries()) {
+    if (!k.startsWith('$') && k !== 'website' && typeof v === 'string') out[k] = v;
+  }
+  return out;
+}
+
+/** Campo trampa invisible: los humanos no lo llenan. */
+function isBot(formData: FormData): boolean {
+  return String(formData.get('website') ?? '').trim().length > 0;
+}
+
+function unavailable(formData: FormData): FormState {
+  return { status: 'error', message: 'El servicio no está disponible en este momento. Inténtalo más tarde.', values: echo(formData) };
+}
+
+async function sendWelcomeEmail(email: string, deviceOs: 'ios' | 'android') {
+  const key = process.env.RESEND_API_KEY;
+  const from = process.env.RESEND_FROM;
+  if (!key || !from) return;
+  const device = deviceOs === 'ios' ? 'iPhone' : 'Android';
+  await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from,
+      to: email,
+      subject: 'Estás en la lista de RutaVE 🏃',
+      text: `¡Gracias por unirte!\n\nTe avisaremos apenas RutaVE esté disponible para ${device}.\nMientras tanto, comparte las fichas de carreras con tu grupo de WhatsApp.\n\n— RutaVE by Kinetia`,
+    }),
+    signal: AbortSignal.timeout(5000),
+  }).catch(() => undefined); // El correo es opcional: nunca rompe el alta.
+}
+
+export async function joinWaitlist(_prev: FormState, formData: FormData): Promise<FormState> {
+  if (isBot(formData)) return { status: 'success', message: '¡Listo! Te avisaremos al lanzar.' };
+
+  const parsed = waitlistSchema.safeParse({
+    email: formData.get('email'),
+    deviceOs: formData.get('deviceOs') ?? undefined,
+    city: formData.get('city') ?? undefined,
+  });
+  if (!parsed.success) {
+    return { status: 'error', message: 'Revisa los datos del formulario.', fieldErrors: fieldErrors(parsed.error.issues), values: echo(formData) };
+  }
+  const { email, deviceOs, city } = parsed.data;
+
+  const db = supabase();
+  if (!db) {
+    if (!isDemoMode) return unavailable(formData);
+    console.log('[demo] waitlist', { deviceOs, city });
+    return { status: 'success', message: '¡Listo! Te avisaremos apenas lancemos.' };
+  }
+
+  const { data: isNew, error } = await db.rpc('join_waitlist', { p_email: email, p_device_os: deviceOs, p_city: city ?? null });
+  if (error) return { status: 'error', message: 'No pudimos registrarte. Inténtalo de nuevo en un momento.', values: echo(formData) };
+  if (isNew) await sendWelcomeEmail(email, deviceOs);
+  return {
+    status: 'success',
+    message: isNew ? '¡Listo! Te avisaremos apenas lancemos.' : 'Ya estabas en la lista: actualizamos tus datos.',
+  };
+}
+
+export async function publishEvent(_prev: FormState, formData: FormData): Promise<FormState> {
+  if (isBot(formData)) return { status: 'success', message: '¡Gracias! Lo revisaremos pronto.' };
+
+  const kind = formData.get('kind') === 'new_club' ? 'new_club' : 'new_event';
+  // Campos vacíos = ausentes (los enums opcionales, como `state`, no aceptan "").
+  const raw = Object.fromEntries(
+    [...formData.entries()].filter(([k, v]) => !k.startsWith('$') && k !== 'website' && k !== 'contact' && String(v).trim() !== ''),
+  );
+  const parsed = publishSubmissionSchema.safeParse({ ...raw, kind });
+  if (!parsed.success) {
+    return { status: 'error', message: 'Revisa los campos marcados.', fieldErrors: fieldErrors(parsed.error.issues), values: echo(formData) };
+  }
+  const contact = String(formData.get('contact') ?? '').trim().slice(0, 200);
+  if (contact.length < 5) {
+    return {
+      status: 'error',
+      message: 'Déjanos un contacto para verificar.',
+      fieldErrors: { contact: 'Escribe tu correo o WhatsApp' },
+      values: echo(formData),
+    };
+  }
+
+  const db = supabase();
+  if (!db) {
+    if (!isDemoMode) return unavailable(formData);
+    console.log('[demo] submission', { kind, title: parsed.data.title });
+    return { status: 'success', message: '¡Gracias! Lo verificamos y lo publicamos en RutaVE.' };
+  }
+
+  const { error } = await db.from('submissions').insert({
+    type: kind,
+    source: 'web',
+    payload: JSON.parse(JSON.stringify(parsed.data)),
+    contact_info: contact,
+  });
+  if (error) return { status: 'error', message: 'No pudimos enviar tu evento. Inténtalo de nuevo.', values: echo(formData) };
+  return { status: 'success', message: '¡Gracias! Lo verificamos con tu contacto y lo publicamos en RutaVE.' };
+}

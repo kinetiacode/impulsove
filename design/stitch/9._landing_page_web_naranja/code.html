@@ -1,0 +1,289 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RutaVE by Kinetia — Todas las carreras y run clubs de Venezuela</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0D0F12',
+        'on-background': '#F5F6F7',
+        'surface': '#171A1F',
+        'on-surface': '#F5F6F7',
+        'surface-elevated': '#20242B',
+        'on-surface-elevated': '#F5F6F7',
+        'surface-lowest': '#08090B',
+        'on-surface-lowest': '#F5F6F7',
+        'on-surface-muted': '#A3ABB6',
+        'outline': '#2C323B',
+        'outline-strong': '#3D4552',
+        'primary': '#FF5A1F',
+        'on-primary': '#0D0F12',
+        'primary-container': '#2A1208',
+        'on-primary-container': '#FF8559',
+        'secondary': '#C8F135',
+        'on-secondary': '#0D0F12',
+        'secondary-container': '#212B06',
+        'on-secondary-container': '#D9F76E',
+        'tertiary': '#FFB020',
+        'on-tertiary': '#0D0F12',
+        'tertiary-container': '#2E1F05',
+        'on-tertiary-container': '#FFD075',
+        'whatsapp': '#25D366',
+        'on-whatsapp': '#0D0F12',
+        'error': '#FF4D4F',
+        'on-error': '#0D0F12',
+        'scrim': '#0D0F12',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 bg-background/95 border-b border-outline">
+    <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="font-headline text-headline-md text-on-background tracking-tight">Ruta<span class="text-primary">VE</span></span>
+        <span class="bg-surface border border-outline text-on-surface-muted font-body text-body-sm px-gutter-sm py-gutter-xs rounded-full">by Kinetia</span>
+      </div>
+      <nav class="hidden md:flex items-center gap-gutter-xl" aria-label="Navegación web">
+        <a href="#como-funciona" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">Cómo funciona</a>
+        <a href="#publica-evento" class="font-label text-label-md text-on-surface-muted hover:text-on-surface">Publica tu evento</a>
+      </nav>
+      <a href="#waitlist" class="bg-primary text-on-primary font-label text-label-md px-gutter-lg py-gutter-sm rounded-md hover:bg-on-primary-container transition-colors duration-state-change">
+        Unirme a la Beta
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section (2 Columns on Desktop) -->
+    <section id="waitlist" class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl py-section md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+
+      <!-- Left Column: Copy + Waitlist Form -->
+      <div class="lg:col-span-7 flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md items-start">
+          <span class="bg-secondary-container border border-secondary/40 text-secondary font-label text-label-sm px-gutter-md py-gutter-xs rounded-full uppercase">
+            100% Gratis · Venezuela
+          </span>
+          <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-background text-balance">
+            Todas las carreras y run clubs de Venezuela en una sola app.
+          </h1>
+          <p class="font-body text-body-lg text-on-surface-muted max-w-prose text-pretty">
+            Deja de depender del algoritmo de Instagram. Filtra por ciudad, deporte o distancia, agenda tus carreras y compártelas por WhatsApp.
+          </p>
+        </div>
+
+        <!-- Interactive Waitlist Form -->
+        <form class="bg-surface border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-lg max-w-xl" onsubmit="return false;">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="waitlist-email" class="font-label text-label-md text-on-surface">Tu correo electrónico</label>
+            <input id="waitlist-email" type="email" placeholder="corredor@ejemplo.com" class="w-full bg-background border border-outline rounded-md px-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-0">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">¿Qué teléfono usas?</span>
+            <div class="grid grid-cols-2 bg-background border border-outline rounded-md p-gutter-xs gap-gutter-xs">
+              <button type="button" class="bg-primary text-on-primary font-label text-label-md py-gutter-sm rounded-sm">Android</button>
+              <button type="button" class="text-on-surface-muted font-label text-label-md py-gutter-sm rounded-sm hover:text-on-surface">iPhone / iOS</button>
+            </div>
+          </div>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full bg-primary text-on-primary font-label text-label-lg py-gutter-md px-gutter-xl rounded-md hover:bg-on-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Avisarme al lanzar</span>
+          </button>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+            <span class="inline-flex items-center gap-gutter-xs bg-surface-elevated border border-outline text-on-surface-muted font-label text-label-sm px-gutter-md py-gutter-xs rounded-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">shop</span>
+              Google Play · Próximamente
+            </span>
+            <span class="inline-flex items-center gap-gutter-xs bg-surface-elevated border border-outline text-on-surface-muted font-label text-label-sm px-gutter-md py-gutter-xs rounded-md">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">phone_iphone</span>
+              App Store · Próximamente
+            </span>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right Column: Sleek Dark Smartphone Mockup -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="w-full max-w-xs bg-surface-lowest border-4 border-outline-strong rounded-xl p-gutter-md flex flex-col gap-gutter-md">
+          <!-- Phone Status & App Header -->
+          <div class="flex items-center justify-between px-gutter-xs pt-gutter-xs">
+            <span class="font-headline text-title-md text-on-background">Ruta<span class="text-primary">VE</span></span>
+            <span class="bg-primary text-on-primary font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full">Caracas</span>
+          </div>
+
+          <!-- Mockup Featured Card -->
+          <div class="bg-surface border border-outline rounded-lg overflow-hidden">
+            <div class="relative aspect-video">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAEo9KIZsvC5t5GfbxWVIrQ99WW2LJ6OLJnGNnUFBwRneLAMj1oopT3wp3mvkfrSIs2cEVpDY4tXRoth8i9_LQwHvWLGYYu3ivDI1RKrhiOF4d1EIPoh_bRPXwSV_kwLvMZ7altr0bxhT8wyyUwcqSjsDY4WpQVXV1AX025y8aXxv7_wm6hTNU7uxZPl4nd4Dsgc-WFbklhyjvufYvE0ZjplLjhiVwtU3wVekLpgEhTVACEde4lpOXjxmfao5Lz" alt="Vista previa de RutaVE en teléfono" class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent"></div>
+              <span class="absolute top-gutter-sm left-gutter-sm bg-on-surface text-background font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full uppercase">RUNNING</span>
+              <span class="absolute top-gutter-sm right-gutter-sm bg-primary text-on-primary font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full tabular-nums">Faltan 8 días</span>
+            </div>
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-title-md text-on-surface">La Media Hipereventos 21K</h3>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Dom 29 Nov · Av. Río de Janeiro</p>
+              <div class="flex items-center justify-between pt-gutter-xs">
+                <span class="font-label text-label-sm text-on-surface-muted tabular-nums">5K · 10K · 21K</span>
+                <span class="font-headline text-label-lg text-primary tabular-nums">Desde $35</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mockup Run Club Row -->
+          <div class="bg-surface border border-outline rounded-lg p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p class="font-headline text-label-lg text-on-surface">Pace 0 Run</p>
+              <p class="font-body text-body-sm text-secondary tabular-nums">Jueves · 6:30 p.m. · Altamira</p>
+            </div>
+            <span class="bg-secondary text-on-secondary font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full uppercase">GRATIS</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Features Section (3 Clean Dark Cards) -->
+    <section id="como-funciona" class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl py-section">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <article class="bg-surface border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-md h-full">
+          <span class="w-11 h-11 rounded-md bg-primary-container text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">calendar_month</span>
+          </span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Calendario Neutral</h2>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty">
+            Running, Trail, Hyrox y Ciclismo de todos los organizadores en un solo lugar, ordenado cronológicamente.
+          </p>
+        </article>
+
+        <article class="bg-surface border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-md h-full">
+          <span class="w-11 h-11 rounded-md bg-secondary-container text-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">groups</span>
+          </span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Run Clubs Gratuitos</h2>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty">
+            Encuentra grupos semanales en tu ciudad para entrenar acompañado, sin costo y según tu ritmo.
+          </p>
+        </article>
+
+        <article class="bg-surface border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-md h-full">
+          <span class="w-11 h-11 rounded-md bg-tertiary-container text-tertiary flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications_active</span>
+          </span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Alertas y WhatsApp</h2>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty">
+            Recordatorios reales antes de que se agoten los cupos y fichas listas para compartir en tu grupo de WhatsApp.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Organizer Section -->
+    <section id="publica-evento" class="max-w-4xl mx-auto px-page-margin md:px-gutter-xl py-section">
+      <div class="bg-surface border border-outline rounded-lg p-gutter-xl md:p-section flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <h2 class="font-headline text-headline-lg text-on-surface">¿Organizas carreras o lideras un Run Club?</h2>
+          <p class="font-body text-body-md text-on-surface-muted">
+            Publica tu evento gratis en RutaVE para que corredores de toda Venezuela lo encuentren al instante.
+          </p>
+        </div>
+
+        <form class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md" onsubmit="return false;">
+          <input type="text" placeholder="Nombre del evento o Run Club" class="bg-background border border-outline rounded-md px-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-0">
+          <input type="text" placeholder="Ciudad (ej. Caracas, Valencia)" class="bg-background border border-outline rounded-md px-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-0">
+          <input type="text" placeholder="Fecha o frecuencia semanal" class="bg-background border border-outline rounded-md px-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-0">
+          <input type="text" placeholder="Instagram o enlace de inscripción" class="bg-background border border-outline rounded-md px-gutter-md py-gutter-md font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-0">
+          <div class="md:col-span-2 pt-gutter-xs">
+            <button type="submit" class="w-full md:w-auto bg-primary text-on-primary font-label text-label-lg px-gutter-xl py-gutter-md rounded-md hover:bg-on-primary-container transition-colors duration-state-change">
+              Enviar evento gratis
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-outline bg-surface-lowest">
+    <div class="max-w-6xl mx-auto px-page-margin md:px-gutter-xl py-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+      <p class="font-body text-body-sm text-on-surface-muted">
+        Un producto creado por <a href="https://kinetiacode.com" class="text-primary hover:underline font-label">Kinetia</a> (kinetiacode.com)
+      </p>
+      <a href="#privacidad" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">
+        Política de Privacidad
+      </a>
+    </div>
+  </footer>
+
+
+
+</body></html>

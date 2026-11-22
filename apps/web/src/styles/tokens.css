@@ -1,0 +1,85 @@
+/* ⚠️ Generado por scripts/gen-tokens.mjs desde packages/shared/src/tokens.ts — no editar a mano. */
+:root,
+[data-theme='dark'] {
+  --rv-background: #0D0F12;
+  --rv-on-background: #F5F6F7;
+  --rv-surface: #171A1F;
+  --rv-on-surface: #F5F6F7;
+  --rv-surface-elevated: #20242B;
+  --rv-surface-lowest: #08090B;
+  --rv-on-surface-muted: #A3ABB6;
+  --rv-outline: #2C323B;
+  --rv-outline-strong: #3D4552;
+  --rv-hairline: rgba(255,255,255,0.07);
+  --rv-highlight: rgba(255,255,255,0.06);
+  --rv-primary: #FF5A1F;
+  --rv-on-primary: #0D0F12;
+  --rv-primary-container: #2A1208;
+  --rv-on-primary-container: #FF8559;
+  --rv-secondary: #C8F135;
+  --rv-on-secondary: #0D0F12;
+  --rv-secondary-container: #212B06;
+  --rv-on-secondary-container: #D9F76E;
+  --rv-tertiary: #FFB020;
+  --rv-on-tertiary: #0D0F12;
+  --rv-tertiary-container: #2E1F05;
+  --rv-on-tertiary-container: #FFD075;
+  --rv-whatsapp: #25D366;
+  --rv-on-whatsapp: #0D0F12;
+  --rv-error: #FF4D4F;
+  --rv-on-error: #0D0F12;
+  --rv-scrim: #0D0F12;
+  --rv-glass: rgba(13,15,18,0.72);
+  --rv-glow: rgba(255,90,31,0.14);
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  --rv-background: #F6F5F3;
+  --rv-on-background: #111317;
+  --rv-surface: #FFFFFF;
+  --rv-on-surface: #111317;
+  --rv-surface-elevated: #EFEDEA;
+  --rv-surface-lowest: #E7E4E0;
+  --rv-on-surface-muted: #5B636E;
+  --rv-outline: #E0DCD6;
+  --rv-outline-strong: #C7C1B9;
+  --rv-hairline: rgba(17,19,23,0.08);
+  --rv-highlight: rgba(255,255,255,0.7);
+  --rv-primary: #F04E12;
+  --rv-on-primary: #FFFFFF;
+  --rv-primary-container: #FFE6DB;
+  --rv-on-primary-container: #9A2E06;
+  --rv-secondary: #7FA300;
+  --rv-on-secondary: #FFFFFF;
+  --rv-secondary-container: #EEF9C8;
+  --rv-on-secondary-container: #3F5200;
+  --rv-tertiary: #C98200;
+  --rv-on-tertiary: #FFFFFF;
+  --rv-tertiary-container: #FFF1D6;
+  --rv-on-tertiary-container: #6B4500;
+  --rv-whatsapp: #1EBE5B;
+  --rv-on-whatsapp: #FFFFFF;
+  --rv-error: #D92D20;
+  --rv-on-error: #FFFFFF;
+  --rv-scrim: #111317;
+  --rv-glass: rgba(246,245,243,0.78);
+  --rv-glow: rgba(240,78,18,0.10);
+  color-scheme: light;
+}
+
+:root {
+  --rv-sport-running: #FF5A1F;
+  --rv-sport-trail: #3DBE6A;
+  --rv-sport-hyrox: #EF4444;
+  --rv-sport-ciclismo: #FFC21A;
+  --rv-sport-triatlon: #FF7A90;
+  --rv-sport-natacion: #2DD4BF;
+  --rv-sport-run-clubs: #C8F135;
+  --rv-radius-sm: 8px;
+  --rv-radius-md: 12px;
+  --rv-radius-lg: 16px;
+  --rv-radius-xl: 24px;
+  --rv-radius-full: 9999px;
+  --rv-whatsapp: #25D366;
+}

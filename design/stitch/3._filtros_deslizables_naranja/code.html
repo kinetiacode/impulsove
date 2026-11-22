@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RutaVE — Filtrar Eventos</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0D0F12',
+        'on-background': '#F5F6F7',
+        'surface': '#171A1F',
+        'on-surface': '#F5F6F7',
+        'surface-elevated': '#20242B',
+        'on-surface-elevated': '#F5F6F7',
+        'surface-lowest': '#08090B',
+        'on-surface-lowest': '#F5F6F7',
+        'on-surface-muted': '#A3ABB6',
+        'outline': '#2C323B',
+        'outline-strong': '#3D4552',
+        'primary': '#FF5A1F',
+        'on-primary': '#0D0F12',
+        'primary-container': '#2A1208',
+        'on-primary-container': '#FF8559',
+        'secondary': '#C8F135',
+        'on-secondary': '#0D0F12',
+        'secondary-container': '#212B06',
+        'on-secondary-container': '#D9F76E',
+        'tertiary': '#FFB020',
+        'on-tertiary': '#0D0F12',
+        'tertiary-container': '#2E1F05',
+        'on-tertiary-container': '#FFD075',
+        'whatsapp': '#25D366',
+        'on-whatsapp': '#0D0F12',
+        'error': '#FF4D4F',
+        'on-error': '#0D0F12',
+        'scrim': '#0D0F12',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-md mx-auto min-h-[884px] relative flex flex-col justify-end bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Dimmed Feed Background Preview -->
+    <div class="absolute inset-0 overflow-hidden opacity-30 pointer-events-none px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg" aria-hidden="true">
+      <div class="flex items-center justify-between">
+        <div class="w-24 h-7 bg-surface rounded-md border border-outline"></div>
+        <div class="w-48 h-10 bg-surface rounded-md border border-outline"></div>
+      </div>
+      <div class="h-28 bg-surface rounded-lg border border-outline"></div>
+      <div class="h-56 bg-surface rounded-lg border border-outline"></div>
+    </div>
+
+    <!-- Scrim -->
+    <div class="absolute inset-0 bg-scrim/70" aria-hidden="true"></div>
+
+    <!-- Bottom Sheet Modal -->
+    <section role="dialog" aria-modal="true" aria-labelledby="filter-sheet-title" class="relative z-10 bg-surface border-t border-outline rounded-t-xl flex flex-col max-h-[795px]" data-stitch-vh="max-h-[795px]===max-h-[90vh]">
+      <!-- Drag Handle & Header -->
+      <div class="px-gutter-xl pt-gutter-md pb-gutter-md border-b border-outline flex flex-col gap-gutter-md">
+        <div class="w-10 h-1 bg-outline-strong rounded-full mx-auto"></div>
+        <div class="flex items-center justify-between">
+          <h1 id="filter-sheet-title" class="font-headline text-headline-md text-on-surface">Filtrar eventos</h1>
+          <button type="button" class="font-label text-label-lg text-primary hover:underline">Limpiar</button>
+        </div>
+      </div>
+
+      <!-- Scrollable Filter Sections -->
+      <div class="px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl overflow-y-auto">
+
+        <!-- Estado / Ciudad -->
+        <div class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-title-md text-on-surface">Estado / Ciudad</h2>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" class="bg-surface-elevated text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full">Todos</button>
+            <button type="button" class="bg-primary text-on-primary border border-primary font-label text-label-md px-gutter-lg py-gutter-sm rounded-full">Caracas</button>
+            <button type="button" class="bg-surface-elevated text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full">Miranda</button>
+            <button type="button" class="bg-surface-elevated text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full">Carabobo</button>
+            <button type="button" class="bg-surface-elevated text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full">Anzoátegui</button>
+            <button type="button" class="bg-surface-elevated text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full">Zulia</button>
+            <button type="button" class="bg-surface-elevated text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full">Mérida</button>
+          </div>
+        </div>
+
+        <!-- Deporte -->
+        <div class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-title-md text-on-surface">Deporte</h2>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" class="inline-flex items-center gap-gutter-xs bg-primary-container text-primary border border-primary font-label text-label-md px-gutter-lg py-gutter-sm rounded-full">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_run</span>
+              <span>Running</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-xs bg-primary-container text-primary border border-primary font-label text-label-md px-gutter-lg py-gutter-sm rounded-full">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">landscape</span>
+              <span>Trail</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-xs bg-surface-elevated text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">fitness_center</span>
+              <span>Hyrox</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-xs bg-surface-elevated text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_bike</span>
+              <span>Ciclismo</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-xs bg-surface-elevated text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">sprint</span>
+              <span>Triatlón</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-xs bg-surface-elevated text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">pool</span>
+              <span>Natación</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Costo (Segmented Control) -->
+        <div class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-title-md text-on-surface">Costo</h2>
+          <div class="grid grid-cols-3 bg-background border border-outline rounded-md p-gutter-xs">
+            <button type="button" class="bg-primary text-on-primary font-label text-label-md py-gutter-sm rounded-sm">Todos</button>
+            <button type="button" class="text-on-surface-muted font-label text-label-md py-gutter-sm rounded-sm hover:text-on-surface">Gratis</button>
+            <button type="button" class="text-on-surface-muted font-label text-label-md py-gutter-sm rounded-sm hover:text-on-surface">Pagos</button>
+          </div>
+        </div>
+
+        <!-- Distancia -->
+        <div class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-title-md text-on-surface">Distancia</h2>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" class="bg-surface-elevated text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full tabular-nums">≤ 5K</button>
+            <button type="button" class="bg-surface-elevated text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full tabular-nums">10K</button>
+            <button type="button" class="bg-primary-container text-primary border border-primary font-label text-label-md px-gutter-lg py-gutter-sm rounded-full tabular-nums">15K - 21K</button>
+            <button type="button" class="bg-surface-elevated text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full tabular-nums">42K+</button>
+            <button type="button" class="bg-surface-elevated text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full">Ultra</button>
+          </div>
+        </div>
+
+        <!-- Fecha -->
+        <div class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-title-md text-on-surface">Fecha</h2>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" class="bg-surface-elevated text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full">Este fin de semana</button>
+            <button type="button" class="bg-primary-container text-primary border border-primary font-label text-label-md px-gutter-lg py-gutter-sm rounded-full">Este mes</button>
+            <button type="button" class="bg-surface-elevated text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full">Próximos 3 meses</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sticky Bottom Primary CTA -->
+      <footer class="px-gutter-xl py-gutter-lg bg-surface border-t border-outline">
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-label text-label-lg px-gutter-xl py-gutter-lg rounded-md tabular-nums">
+          <span data-design-text-token="label-lg">Ver 24 eventos</span>
+        </button>
+      </footer>
+    </section>
+
+  </div>
+
+
+</body></html>

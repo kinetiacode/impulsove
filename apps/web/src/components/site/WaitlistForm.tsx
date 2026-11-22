@@ -1,0 +1,105 @@
+'use client';
+
+import { FEATURED_CITIES } from '@rutave/shared';
+import { Apple, CheckCircle2, Smartphone } from 'lucide-react';
+import { useActionState, useState } from 'react';
+import { joinWaitlist } from '@/app/actions';
+import { Button } from '@/components/ui';
+import { cn } from '@/lib/cn';
+import { IDLE } from '@/lib/form-state';
+
+/** Lista de espera con la pregunta obligatoria "¿Usas iPhone o Android?" (decide la inversión iOS). */
+export function WaitlistForm({ compact = false }: { compact?: boolean }) {
+  const [state, action, pending] = useActionState(joinWaitlist, IDLE);
+  const [os, setOs] = useState<'ios' | 'android' | null>(null);
+  const errors = state.status === 'error' ? (state.fieldErrors ?? {}) : {};
+  const v = state.status === 'error' ? (state.values ?? {}) : {};
+
+  if (state.status === 'success') {
+    return (
+      <div role="status" className="card flex items-center gap-3 p-5">
+        <CheckCircle2 className="shrink-0 text-secondary" size={28} aria-hidden />
+        <div>
+          <p className="font-display font-bold">{state.message}</p>
+          <p className="text-sm text-muted">Mientras tanto, comparte RutaVE con tu grupo de running.</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <form action={action} className={cn('space-y-3', compact && 'max-w-md')} noValidate>
+      {/* Honeypot: invisible para personas, tentador para bots */}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
+
+      <div>
+        <label htmlFor="wl-email" className="sr-only">Tu correo electrónico</label>
+        <input
+          id="wl-email"
+          name="email"
+          defaultValue={v.email}
+          type="email"
+          required
+          autoComplete="email"
+          inputMode="email"
+          placeholder="Tu correo electrónico"
+          aria-invalid={!!errors.email}
+          aria-describedby={errors.email ? 'wl-email-err' : undefined}
+          className="h-[54px] w-full rounded-full border border-outline bg-surface px-5 text-base text-fg placeholder:text-muted outline-none transition-colors focus:border-primary"
+        />
+        {errors.email ? <p id="wl-email-err" className="mt-1.5 px-5 text-sm text-error">{errors.email}</p> : null}
+      </div>
+
+      <fieldset>
+        <legend className="mb-2 px-1 font-display text-sm font-bold">¿Qué teléfono usas?</legend>
+        <div className="grid grid-cols-2 gap-2">
+          {(
+            [
+              ['android', 'Android', Smartphone],
+              ['ios', 'iPhone / iOS', Apple],
+            ] as const
+          ).map(([value, label, Icon]) => (
+            <label
+              key={value}
+              className={cn(
+                'flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full border font-display text-sm font-bold transition-colors',
+                os === value ? 'border-primary bg-primary text-on-primary' : 'border-outline bg-surface hover:border-outline-strong',
+              )}
+            >
+              <input type="radio" name="deviceOs" value={value} required className="sr-only" checked={os === value} onChange={() => setOs(value)} />
+              <Icon size={16} aria-hidden />
+              {label}
+            </label>
+          ))}
+        </div>
+        {errors.deviceOs ? <p className="mt-1.5 px-1 text-sm text-error">{errors.deviceOs}</p> : null}
+      </fieldset>
+
+      {!compact ? (
+        <div>
+          <label htmlFor="wl-city" className="sr-only">Tu ciudad (opcional)</label>
+          <select
+            id="wl-city"
+            name="city"
+            defaultValue={v.city ?? ""}
+            className="h-12 w-full rounded-full border border-outline bg-surface px-5 text-sm text-fg outline-none focus:border-primary"
+          >
+            <option value="">Tu ciudad (opcional)</option>
+            {FEATURED_CITIES.map((c) => (
+              <option key={c.slug} value={c.name}>{c.name}</option>
+            ))}
+            <option value="Otra">Otra ciudad</option>
+          </select>
+        </div>
+      ) : null}
+
+      <Button type="submit" disabled={pending} className="w-full">
+        {pending ? 'Enviando…' : 'Avisarme al lanzar'}
+      </Button>
+      {state.status === 'error' && !Object.keys(errors).length ? (
+        <p role="alert" className="text-center text-sm text-error">{state.message}</p>
+      ) : null}
+      <p className="text-center text-xs text-muted">Sin spam. Solo te escribimos para el lanzamiento.</p>
+    </form>
+  );
+}

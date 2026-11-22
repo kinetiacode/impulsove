@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reto Impronta — 7ma Edición | RutaVE</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0D0F12',
+        'on-background': '#F5F6F7',
+        'surface': '#171A1F',
+        'on-surface': '#F5F6F7',
+        'surface-elevated': '#20242B',
+        'on-surface-elevated': '#F5F6F7',
+        'surface-lowest': '#08090B',
+        'on-surface-lowest': '#F5F6F7',
+        'on-surface-muted': '#A3ABB6',
+        'outline': '#2C323B',
+        'outline-strong': '#3D4552',
+        'primary': '#FF5A1F',
+        'on-primary': '#0D0F12',
+        'primary-container': '#2A1208',
+        'on-primary-container': '#FF8559',
+        'secondary': '#C8F135',
+        'on-secondary': '#0D0F12',
+        'secondary-container': '#212B06',
+        'on-secondary-container': '#D9F76E',
+        'tertiary': '#FFB020',
+        'on-tertiary': '#0D0F12',
+        'tertiary-container': '#2E1F05',
+        'on-tertiary-container': '#FFD075',
+        'whatsapp': '#25D366',
+        'on-whatsapp': '#0D0F12',
+        'error': '#FF4D4F',
+        'on-error': '#0D0F12',
+        'scrim': '#0D0F12',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-md mx-auto min-h-[884px] flex flex-col gap-gutter-lg pb-gutter-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Sticky Slim App Banner -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <div class="w-8 h-8 rounded-sm bg-primary text-on-primary font-headline text-label-lg flex items-center justify-center shrink-0">
+          R
+        </div>
+        <span class="font-label text-label-md text-on-surface">RutaVE · Calendario Deportivo VE</span>
+      </div>
+      <a href="#abrir-app" class="shrink-0 bg-primary text-on-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-md">
+        Abrir en la App
+      </a>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-gutter-lg">
+
+      <!-- Shared Event Card -->
+      <article class="bg-surface border border-outline rounded-lg overflow-hidden flex flex-col">
+        <div class="relative aspect-video bg-surface-elevated">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAEo9KIZsvC5t5GfbxWVIrQ99WW2LJ6OLJnGNnUFBwRneLAMj1oopT3wp3mvkfrSIs2cEVpDY4tXRoth8i9_LQwHvWLGYYu3ivDI1RKrhiOF4d1EIPoh_bRPXwSV_kwLvMZ7altr0bxhT8wyyUwcqSjsDY4WpQVXV1AX025y8aXxv7_wm6hTNU7uxZPl4nd4Dsgc-WFbklhyjvufYvE0ZjplLjhiVwtU3wVekLpgEhTVACEde4lpOXjxmfao5Lz" alt="Reto Impronta 7ma Edición en Caracas" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent"></div>
+          <div class="absolute bottom-gutter-md left-gutter-md flex items-center gap-gutter-sm">
+            <span class="bg-on-surface text-background font-label text-label-sm px-gutter-md py-gutter-xs rounded-full uppercase">RUNNING</span>
+            <span class="bg-primary text-on-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-full tabular-nums">Faltan 12 días</span>
+          </div>
+        </div>
+
+        <div class="p-gutter-lg flex flex-col gap-gutter-lg">
+          <h1 class="font-headline text-headline-lg text-on-surface text-balance">
+            Reto Impronta — 7ma Edición
+          </h1>
+
+          <!-- Date, Location & Organizer -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md text-primary mt-0.5" aria-hidden="true">calendar_today</span>
+              <span class="font-body text-body-md text-on-surface tabular-nums">Domingo 29 de Noviembre, 2026 · 6:00 a.m.</span>
+            </div>
+
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex items-start gap-gutter-md">
+                <span class="material-symbols-outlined text-title-md text-primary mt-0.5" aria-hidden="true">location_on</span>
+                <span class="font-body text-body-md text-on-surface">Av. Río de Janeiro, Las Mercedes, Caracas</span>
+              </div>
+              <a href="#maps" class="shrink-0 font-label text-label-sm text-primary hover:underline">Google Maps ↗</a>
+            </div>
+
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">emoji_events</span>
+              <span class="font-body text-body-md text-on-surface">Organizado por <a href="#ig" class="text-primary font-label hover:underline">@hipereventos</a></span>
+            </div>
+          </div>
+
+          <!-- Distances & USD Prices -->
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <div class="bg-surface-elevated border border-outline rounded-md p-gutter-md flex flex-col items-center gap-gutter-xs">
+              <span class="font-headline text-title-md text-on-surface tabular-nums">5K</span>
+              <span class="font-label text-label-md text-primary tabular-nums">$25</span>
+            </div>
+            <div class="bg-surface-elevated border border-outline rounded-md p-gutter-md flex flex-col items-center gap-gutter-xs">
+              <span class="font-headline text-title-md text-on-surface tabular-nums">10K</span>
+              <span class="font-label text-label-md text-primary tabular-nums">$35</span>
+            </div>
+            <div class="bg-surface-elevated border border-outline rounded-md p-gutter-md flex flex-col items-center gap-gutter-xs">
+              <span class="font-headline text-title-md text-on-surface tabular-nums">21K</span>
+              <span class="font-label text-label-md text-primary tabular-nums">$45</span>
+            </div>
+          </div>
+
+          <!-- Primary & Secondary Actions -->
+          <div class="flex flex-col gap-gutter-sm">
+            <a href="#inscripcion" class="w-full inline-flex items-center justify-center bg-primary text-on-primary font-label text-label-lg py-gutter-md px-gutter-xl rounded-md">
+              Ir a inscripción oficial ↗
+            </a>
+            <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm bg-surface-elevated border border-outline text-on-surface font-label text-label-md py-gutter-md px-gutter-xl rounded-md hover:border-outline-strong">
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">calendar_add_on</span>
+              <span>Guardar en Google Calendar</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Bottom Download Banner -->
+      <section class="bg-surface border border-outline rounded-lg p-gutter-xl flex flex-col gap-gutter-md items-center text-center">
+        <p class="font-body text-body-md text-on-surface text-pretty">
+          Descarga RutaVE para ver todas las carreras de Venezuela y recibir alertas.
+        </p>
+        <div class="grid grid-cols-2 gap-gutter-sm w-full">
+          <a href="#playstore" class="bg-surface-elevated border border-outline text-on-surface font-label text-label-md py-gutter-sm px-gutter-md rounded-md inline-flex items-center justify-center gap-gutter-xs hover:border-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shop</span>
+            <span>Google Play</span>
+          </a>
+          <a href="#appstore" class="bg-surface-elevated border border-outline text-on-surface font-label text-label-md py-gutter-sm px-gutter-md rounded-md inline-flex items-center justify-center gap-gutter-xs hover:border-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">phone_iphone</span>
+            <span>App Store</span>
+          </a>
+        </div>
+        <span class="font-body text-body-sm text-on-surface-muted">by Kinetia</span>
+      </section>
+
+    </main>
+
+  </div>
+
+
+</body></html>

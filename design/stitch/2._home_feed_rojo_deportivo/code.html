@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RutaVE — Explorar Eventos (Rojo Deportivo)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0D0F12',
+        'on-background': '#F5F6F7',
+        'surface': '#171A1F',
+        'on-surface': '#F5F6F7',
+        'surface-elevated': '#20242B',
+        'on-surface-elevated': '#F5F6F7',
+        'surface-lowest': '#08090B',
+        'on-surface-lowest': '#F5F6F7',
+        'on-surface-muted': '#A3ABB6',
+        'outline': '#2C323B',
+        'outline-strong': '#3D4552',
+        'primary': '#FF5A1F',
+        'on-primary': '#0D0F12',
+        'primary-container': '#2A1208',
+        'on-primary-container': '#FF8559',
+        'secondary': '#C8F135',
+        'on-secondary': '#0D0F12',
+        'secondary-container': '#212B06',
+        'on-secondary-container': '#D9F76E',
+        'tertiary': '#FFB020',
+        'on-tertiary': '#0D0F12',
+        'tertiary-container': '#2E1F05',
+        'on-tertiary-container': '#FFD075',
+        'whatsapp': '#25D366',
+        'on-whatsapp': '#0D0F12',
+        'error': '#FF4D4F',
+        'on-error': '#0D0F12',
+        'scrim': '#0D0F12',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div class="w-full max-w-md mx-auto min-h-[884px] flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header & Search -->
+    <header class="sticky top-0 z-20 bg-background/95 border-b border-outline px-page-margin pt-gutter-lg pb-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-baseline gap-gutter-xs">
+          <span class="font-headline text-headline-md text-on-background tracking-tight">Ruta<span class="text-primary">VE</span></span>
+        </div>
+        <div class="flex-1 flex items-center gap-gutter-sm">
+          <label class="relative flex-1 block">
+            <span class="sr-only">Buscar carreras o ciudades</span>
+            <span class="material-symbols-outlined text-title-md text-on-surface-muted absolute left-gutter-md top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Buscar carrera o ciudad..." class="w-full bg-surface border border-outline rounded-md pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-0">
+          </label>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Filtrar eventos" class="inline-flex items-center justify-center w-10 h-10 shrink-0 bg-surface text-on-surface border border-outline rounded-md hover:border-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">tune</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Scrollable Sport Filter Chips -->
+      <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs no-scrollbar" role="tablist" aria-label="Filtrar por deporte">
+        <button type="button" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="shrink-0 bg-primary text-on-primary border border-primary font-label text-label-md px-gutter-lg py-gutter-sm rounded-full">
+          <span data-design-text-token="label-md">Todos</span>
+        </button>
+        <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="shrink-0 bg-surface text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full hover:text-on-surface">
+          <span data-design-text-token="label-md">Running</span>
+        </button>
+        <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="shrink-0 bg-surface text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full hover:text-on-surface">
+          <span data-design-text-token="label-md">Trail</span>
+        </button>
+        <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="shrink-0 bg-surface text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full hover:text-on-surface">
+          <span data-design-text-token="label-md">Hyrox</span>
+        </button>
+        <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="shrink-0 bg-surface text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full hover:text-on-surface">
+          <span data-design-text-token="label-md">Ciclismo</span>
+        </button>
+        <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="shrink-0 bg-surface text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full hover:text-on-surface">
+          <span data-design-text-token="label-md">Triatlón</span>
+        </button>
+        <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" class="shrink-0 bg-surface text-on-surface-muted border border-outline font-label text-label-md px-gutter-lg py-gutter-sm rounded-full hover:text-on-surface">
+          <span data-design-text-token="label-md">Run Clubs</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="px-page-margin pt-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- Featured Highlight Card -->
+      <section aria-label="Evento destacado">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-component-id="badge-status-featured" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-gutter-xs bg-tertiary text-on-tertiary font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full uppercase">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">local_fire_department</span>
+              <span data-design-text-token="label-sm">DESTACADO</span>
+            </span>
+            <span class="font-label text-label-md text-primary tabular-nums">04 Oct · Caracas</span>
+          </div>
+          <h2 class="font-headline text-headline-sm text-on-surface">XXV Gatorade Caracas Rock 10K</h2>
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-gutter-xs font-body text-body-sm text-secondary">
+              <span class="w-2 h-2 rounded-full bg-secondary"></span>
+              Inscripciones abiertas
+            </span>
+            <span class="font-label text-label-md text-on-surface inline-flex items-center gap-gutter-xs">
+              Ver ficha
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+            </span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Main Chronological Vertical List -->
+      <section class="flex flex-col gap-gutter-lg" aria-label="Próximos eventos">
+        <div class="flex items-center justify-between">
+          <h1 class="font-headline text-headline-md text-on-background">Próximos eventos</h1>
+          <span class="font-body text-body-sm text-on-surface-muted tabular-nums">24 en Venezuela</span>
+        </div>
+
+        <!-- Event Card 1 -->
+        <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline rounded-lg overflow-hidden flex flex-col">
+          <div class="relative aspect-video bg-surface-elevated overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAEo9KIZsvC5t5GfbxWVIrQ99WW2LJ6OLJnGNnUFBwRneLAMj1oopT3wp3mvkfrSIs2cEVpDY4tXRoth8i9_LQwHvWLGYYu3ivDI1RKrhiOF4d1EIPoh_bRPXwSV_kwLvMZ7altr0bxhT8wyyUwcqSjsDY4WpQVXV1AX025y8aXxv7_wm6hTNU7uxZPl4nd4Dsgc-WFbklhyjvufYvE0ZjplLjhiVwtU3wVekLpgEhTVACEde4lpOXjxmfao5Lz" alt="Corredores en la Media Hipereventos 21K en Caracas" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-background/90 via-background/25 to-background/40"></div>
+            <div class="absolute top-gutter-md left-gutter-md">
+              <span class="bg-on-surface text-background font-label text-label-sm px-gutter-md py-gutter-xs rounded-full uppercase" data-design-text-token="label-sm">RUNNING</span>
+            </div>
+            <div class="absolute top-gutter-md right-gutter-md flex items-center gap-gutter-sm">
+              <span class="bg-primary text-on-primary font-label text-label-sm px-gutter-md py-gutter-xs rounded-full tabular-nums" data-design-text-token="label-sm">Faltan 8 días</span>
+              <button type="button" aria-label="Guardar evento" class="w-8 h-8 rounded-full bg-background/80 border border-outline flex items-center justify-center text-on-surface hover:text-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+              </button>
+            </div>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">La Media Hipereventos 21K</h3>
+              <div class="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">calendar_today</span>
+                <span>Dom 29 Nov · 6:00 a.m.</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface-muted">
+                <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">location_on</span>
+                <span>Av. Río de Janeiro, Caracas</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="bg-surface-elevated border border-outline text-on-surface font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full tabular-nums">5K</span>
+                <span class="bg-surface-elevated border border-outline text-on-surface font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full tabular-nums">10K</span>
+                <span class="bg-surface-elevated border border-outline text-on-surface font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full tabular-nums">21K</span>
+              </div>
+              <span class="font-headline text-title-md text-primary tabular-nums">Desde $35</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Event Card 2 -->
+        <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline rounded-lg overflow-hidden flex flex-col">
+          <div class="relative aspect-video bg-surface-elevated overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA9n5twCWoiNwnq5jH20W5bGrw8bCkA8EENUXhOt_zIs5tFaVE-N--Yml1BmXo5AhrrK0LS9Dna3wZee33lYG6ZgSTVrIpUASjjVpILbCwR2gyKkOgNTz71li0k1U9PjNrv4EZMFG3PDqhr9uNgtPuq18yjBbrV5zSq4MFITjBaCaVIj1hZvRKrKvKmimU4-E5MYuVj8fvG5lLdiIfnTS31adXV_PH2BqGiOhW1pNcaW0g-8roaXKYk4n9tHp86" alt="Corredor de trail en el Waraira Repano" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-background/90 via-background/25 to-background/40"></div>
+            <div class="absolute top-gutter-md left-gutter-md">
+              <span class="bg-on-surface text-background font-label text-label-sm px-gutter-md py-gutter-xs rounded-full uppercase" data-design-text-token="label-sm">TRAIL</span>
+            </div>
+            <div class="absolute top-gutter-md right-gutter-md flex items-center gap-gutter-sm">
+              <span class="bg-surface-elevated border border-outline text-on-surface font-label text-label-sm px-gutter-md py-gutter-xs rounded-full tabular-nums" data-design-text-token="label-sm">Faltan 14 días</span>
+              <button type="button" aria-label="Guardar evento" class="w-8 h-8 rounded-full bg-background/80 border border-outline flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bookmark</span>
+              </button>
+            </div>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">VerticalRUN Nocturna — Waraira Repano</h3>
+              <div class="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">calendar_today</span>
+                <span>Vie 4 Dic · 5:30 p.m.</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface-muted">
+                <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">location_on</span>
+                <span>Sabas Nieves, El Ávila, Caracas</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="bg-surface-elevated border border-outline text-on-surface font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full tabular-nums">7K</span>
+                <span class="bg-surface-elevated border border-outline text-on-surface font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full tabular-nums">14K</span>
+              </div>
+              <span class="font-headline text-title-md text-primary tabular-nums">Desde $30</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Event Card 3 (Free Run Club) -->
+        <article data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface border border-outline rounded-lg overflow-hidden flex flex-col">
+          <div class="relative aspect-video bg-surface-elevated overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-PS4wN915dF5v_U30v_lfco6MzWqEkR9DcaY8fko9zq6V4Yt3X2A5tmpU6KP65u5uZvoosnY3OpDWiYaHboTXbFJBI58naWyOJ71LnojbZnGSxcSNs8bI_YIBBt91GEPDBUsJZIpAbdus3NLIcgfuBBOMAFBDoFjgdTUrm31CKuZVtqpPBnl1iVbEtxnAwn6mMnfWDPSYvOObAihETmyh2hBctsOUQIfbzcL_nRhYFm4GzjwvtD9H_R0" alt="Sesión nocturna de running urbano" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-background/90 via-background/25 to-background/40"></div>
+            <div class="absolute top-gutter-md left-gutter-md">
+              <span class="bg-secondary text-on-secondary font-label text-label-sm px-gutter-md py-gutter-xs rounded-full uppercase" data-design-text-token="label-sm">RUN CLUB</span>
+            </div>
+            <div class="absolute top-gutter-md right-gutter-md flex items-center gap-gutter-sm">
+              <span class="bg-surface-elevated border border-outline text-on-surface font-label text-label-sm px-gutter-md py-gutter-xs rounded-full tabular-nums" data-design-text-token="label-sm">Faltan 3 días</span>
+              <button type="button" aria-label="Guardar evento" class="w-8 h-8 rounded-full bg-background/80 border border-outline flex items-center justify-center text-on-surface">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">bookmark_border</span>
+              </button>
+            </div>
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Pace 0 Night Shakeout 5K</h3>
+              <div class="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface-muted tabular-nums">
+                <span class="material-symbols-outlined text-title-md text-secondary" aria-hidden="true">calendar_today</span>
+                <span>Jue 26 Nov · 6:30 p.m.</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface-muted">
+                <span class="material-symbols-outlined text-title-md text-on-surface-muted" aria-hidden="true">location_on</span>
+                <span>Plaza Francia, Altamira, Caracas</span>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm border-t border-outline">
+              <div class="flex items-center gap-gutter-xs">
+                <span class="bg-surface-elevated border border-outline text-on-surface font-label text-label-sm px-gutter-sm py-gutter-xs rounded-full tabular-nums">5K</span>
+              </div>
+              <span class="bg-secondary text-on-secondary font-label text-label-sm px-gutter-md py-gutter-xs rounded-full uppercase">GRATIS</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- 5-Tab Bottom Navigation Bar -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 bg-surface border-t border-outline max-w-md mx-auto" aria-label="Navegación principal">
+      <div class="grid grid-cols-5 items-center py-gutter-sm px-gutter-xs">
+        <a href="#explorar" aria-current="page" class="flex flex-col items-center gap-gutter-xs text-primary">
+          <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+          <span class="font-label text-label-sm">Explorar</span>
+        </a>
+        <a href="#run-clubs" class="flex flex-col items-center gap-gutter-xs text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">groups</span>
+          <span class="font-label text-label-sm">Run Clubs</span>
+        </a>
+        <a href="#mapa" class="flex flex-col items-center gap-gutter-xs text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">map</span>
+          <span class="font-label text-label-sm">Mapa</span>
+        </a>
+        <a href="#mis-eventos" class="flex flex-col items-center gap-gutter-xs text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">bookmark</span>
+          <span class="font-label text-label-sm">Mis Eventos</span>
+        </a>
+        <a href="#ajustes" class="flex flex-col items-center gap-gutter-xs text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">settings</span>
+          <span class="font-label text-label-sm">Ajustes</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+
+</body></html>
