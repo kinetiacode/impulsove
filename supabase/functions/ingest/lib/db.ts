@@ -2,6 +2,8 @@
  * Acceso mínimo a la base vía PostgREST con la clave de servicio (sin dependencias).
  * Las tablas de ingesta no son accesibles para anon/authenticated (RLS + sin grants).
  */
+import type { NotifyDb, PendingCandidate } from './notify.ts';
+
 export interface IngestSourceRow {
   slug: string;
   adapter: string;
@@ -15,7 +17,7 @@ export interface IngestDb {
   finishRun(sourceSlug: string, status: string): Promise<void>;
 }
 
-export function createRestDb(supabaseUrl: string, serviceKey: string, fetchImpl: typeof fetch = fetch): IngestDb {
+export function createRestDb(supabaseUrl: string, serviceKey: string, fetchImpl: typeof fetch = fetch): IngestDb & NotifyDb {
   const base = `${supabaseUrl.replace(/\/$/, '')}/rest/v1`;
   const headers = {
     apikey: serviceKey,
@@ -50,6 +52,20 @@ export function createRestDb(supabaseUrl: string, serviceKey: string, fetchImpl:
         method: 'PATCH',
         headers: { Prefer: 'return=minimal' },
         body: JSON.stringify({ last_run_at: new Date().toISOString(), last_status: status.slice(0, 500) }),
+      });
+    },
+    /** Candidatos pendientes que aún no salieron en ningún correo (los más antiguos primero). */
+    async listToNotify(limit) {
+      const select = 'id,review_token,matched_edition_id,payload,source:ingest_sources(name)';
+      const path = `/ingest_candidates?select=${select}&status=eq.pending&notified_at=is.null&order=first_seen_at.asc&limit=${limit}`;
+      return (await call(path, { method: 'GET' })) as PendingCandidate[];
+    },
+    async markNotified(ids) {
+      if (!ids.length) return;
+      await call(`/ingest_candidates?id=in.(${ids.join(',')})`, {
+        method: 'PATCH',
+        headers: { Prefer: 'return=minimal' },
+        body: JSON.stringify({ notified_at: new Date().toISOString() }),
       });
     },
   };
