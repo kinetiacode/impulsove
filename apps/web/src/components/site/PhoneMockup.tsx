@@ -1,4 +1,4 @@
-import { formatShortDate, priceSummary, racesLabel, SPORT_LIST, type EditionCardRow } from '@rutave/shared';
+import { formatShortDate, hexToRgba, priceSummary, racesLabel, SPORT_LIST, type EditionCardRow } from '@rutave/shared';
 import { Bookmark, Compass, Map as MapIcon, Search, Settings, SlidersHorizontal, Users } from 'lucide-react';
 import { PhoneFrame, SportBadge, SportCover, SportGlyph } from '@/components/ui';
 
@@ -9,15 +9,15 @@ import { PhoneFrame, SportBadge, SportCover, SportGlyph } from '@/components/ui'
 export function PhoneMockup({ editions }: { editions: EditionCardRow[] }) {
   const [first, second] = editions;
   return (
-    <div aria-hidden className="relative animate-[rv-float_7s_ease-in-out_infinite] select-none" style={{ ['--rv-tilt' as string]: '-3deg' }}>
-      <PhoneFrame tilt={-3}>
+    <div aria-hidden className="relative select-none">
+      <PhoneFrame>
         <div className="flex h-full flex-col bg-bg pt-10 text-[11px]">
           <div className="px-4">
-            <p className="font-display text-[13px] font-extrabold">Ruta<span className="text-primary">VE</span></p>
+            <p className="font-display text-[13px] font-extrabold">impulso<span className="text-primary">VE</span></p>
             <p className="font-display text-lg font-extrabold">Caracas ▾</p>
             <div className="mt-2 flex items-center gap-2">
               <div className="flex h-8 flex-1 items-center gap-1.5 rounded-full border border-outline bg-surface px-3 text-muted">
-                <Search size={12} /> Buscar carreras
+                <Search size={12} /> Buscar eventos
               </div>
               <div className="flex h-8 w-8 items-center justify-center rounded-full border border-outline bg-surface"><SlidersHorizontal size={12} /></div>
             </div>
@@ -31,8 +31,13 @@ export function PhoneMockup({ editions }: { editions: EditionCardRow[] }) {
             </div>
           </div>
           <div className="mt-3 flex-1 space-y-2.5 overflow-hidden px-4">
-            {[first, second].filter(Boolean).map((e) => (
-              <div key={e!.id} className="overflow-hidden rounded-xl border border-hairline bg-surface">
+            {[first, second].filter(Boolean).map((e, i) => (
+              <div
+                key={e!.id}
+                className="overflow-hidden rounded-xl border border-hairline bg-surface"
+                // El primer evento es el de la tarjeta flotante "Próxima salida": mismo color, para que se vea la conexión.
+                style={i === 0 ? { borderColor: e!.sport_color, boxShadow: `0 0 0 1px ${e!.sport_color}, 0 0 26px ${hexToRgba(e!.sport_color, 0.4)}` } : undefined}
+              >
                 <SportCover sportSlug={e!.sport_slug} seed={e!.slug} className="h-16">
                   <div className="flex justify-between p-2">
                     <SportBadge slug={e!.sport_slug} appearance="glass" />

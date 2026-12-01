@@ -72,7 +72,8 @@ export async function getPrerenderSlugs(): Promise<string[]> {
 
 export interface Stats {
   events: number;
-  clubs: number;
+  /** Eventos deportivos gratuitos: ediciones 100 % gratis + run clubs (gratuitos por definición). */
+  free: number;
   cities: number;
 }
 
@@ -84,21 +85,26 @@ export async function getStats(): Promise<Stats | null> {
 
   const db = supabase();
   if (db) {
-    const [count, clubs, cities] = await Promise.all([
+    const [count, freeEditions, clubs, cities] = await Promise.all([
       db.rpc('count_editions', {}),
+      db.rpc('count_editions', { p_cost: 'free' }),
       db.from('run_club_cards').select('id', { count: 'exact', head: true }),
       db.rpc('search_editions', { p_limit: 100, p_offset: 0 }),
     ]);
-    if (count.error || clubs.error || cities.error) return null;
+    if (count.error || freeEditions.error || clubs.error || cities.error) return null;
     return {
       events: count.data ?? 0,
-      clubs: clubs.count ?? 0,
+      free: (freeEditions.data ?? 0) + (clubs.count ?? 0),
       cities: new Set((cities.data ?? []).map((e) => e.city).filter(Boolean)).size,
     };
   }
   if (isDemoMode) {
     const upcoming = await getUpcomingEditions(100);
-    return { events: upcoming.length, clubs: demoClubs.length, cities: new Set(upcoming.map((e) => e.city)).size };
+    return {
+      events: upcoming.length,
+      free: upcoming.filter((e) => e.is_free).length + demoClubs.length,
+      cities: new Set(upcoming.map((e) => e.city)).size,
+    };
   }
   return null;
 }

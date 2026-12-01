@@ -3,6 +3,31 @@ import { z } from 'zod';
 import { SPORT_SLUGS } from './sports';
 import { VENEZUELA_STATES } from './geo';
 
+// Todos los mensajes de validación llegan al usuario en español (venezolano, neutro):
+// idioma `es` de Zod como base + mensajes propios para los casos que el usuario realmente ve.
+z.config({
+  ...z.locales.es(),
+  customError: (iss) => {
+    switch (iss.code) {
+      case 'invalid_type':
+        // Campo vacío (el formulario omite los vacíos) o tipo equivocado.
+        return iss.input === undefined ? 'Este campo es obligatorio' : 'Valor inválido';
+      case 'invalid_value':
+        return 'Selecciona una opción válida';
+      case 'too_small':
+        return iss.origin === 'string' ? `Escribe al menos ${String(iss.minimum)} caracteres` : 'Valor demasiado pequeño';
+      case 'too_big':
+        return iss.origin === 'string' ? `Máximo ${String(iss.maximum)} caracteres` : 'Valor demasiado grande';
+      case 'invalid_format':
+        if (iss.format === 'email') return 'Correo inválido';
+        if (iss.format === 'url') return 'Enlace inválido';
+        return 'Formato inválido';
+      default:
+        return undefined;
+    }
+  },
+});
+
 const trimmed = (max: number) => z.string().trim().max(max);
 const optionalText = (max: number) =>
   z
@@ -39,10 +64,15 @@ export type WaitlistInput = z.input<typeof waitlistSchema>;
 // -----------------------------------------------------------------------------
 // "Publica tu evento o Run Club gratis" (landing) y "Sugerir" (app)
 // -----------------------------------------------------------------------------
-export const eventSubmissionSchema = z.object({
+/** Valor de `sport` para deportes que no están en el catálogo; el nombre va en `otherSport`. */
+export const OTHER_SPORT = 'otro';
+
+export const eventSubmissionSchema = z
+  .object({
   kind: z.literal('new_event'),
   title: trimmed(140).min(3, 'Escribe el nombre del evento'),
-  sport: z.enum(SPORT_SLUGS),
+  sport: z.enum([...SPORT_SLUGS, OTHER_SPORT], { error: 'Selecciona el deporte' }),
+  otherSport: optionalText(60),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Fecha inválida'),
   time: z
     .string()
@@ -58,7 +88,13 @@ export const eventSubmissionSchema = z.object({
   instagram: instagramHandleSchema.optional().or(z.literal('').transform(() => undefined)),
   organizerName: optionalText(120),
   notes: optionalText(1000),
-});
+  })
+  .refine((d) => d.sport !== OTHER_SPORT || (d.otherSport?.length ?? 0) >= 2, {
+    path: ['otherSport'],
+    message: 'Cuéntanos qué deporte es',
+    // Por defecto Zod omite esta regla si otro campo ya falló; así el error sale junto a los demás.
+    when: () => true,
+  });
 
 export const clubSubmissionSchema = z.object({
   kind: z.literal('new_club'),

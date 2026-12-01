@@ -35,7 +35,7 @@ function Brand() {
   return (
     <div style={{ display: 'flex', alignItems: 'baseline', gap: 14 }}>
       <div style={{ display: 'flex', fontFamily: 'Jakarta', fontSize: 34, color: '#F5F6F7' }}>
-        Ruta<span style={{ color: '#FF5A1F' }}>VE</span>
+        impulso<span style={{ color: '#FF5A1F', marginLeft: 8 }}>VE</span>
       </div>
       <div style={{ fontFamily: 'Mono', fontSize: 20, color: '#A3ABB6' }}>by Kinetia</div>
     </div>
@@ -111,7 +111,7 @@ export async function siteOgImage() {
           <Brand />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', fontFamily: 'Jakarta', fontSize: 84, lineHeight: 0.95, letterSpacing: -3, color: '#F5F6F7', maxWidth: 1000 }}>
-              Todas las carreras de Venezuela en una sola app.
+              Todos los eventos deportivos de Venezuela en una sola app.
             </div>
             <div style={{ display: 'flex', fontFamily: 'Mono', fontSize: 28, color: '#C8F135' }}>Running · Trail · Hyrox · Ciclismo · Run clubs gratis</div>
           </div>

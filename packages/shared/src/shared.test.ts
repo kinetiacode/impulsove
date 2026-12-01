@@ -166,6 +166,28 @@ describe('schemas', () => {
     expect(waitlistSchema.safeParse({ email: 'a@b.co' }).success).toBe(false);
     expect(waitlistSchema.parse({ email: ' A@B.co ', deviceOs: 'ios' }).email).toBe('a@b.co');
   });
+  it('los mensajes de validación están en español', () => {
+    const r = publishSubmissionSchema.safeParse({ kind: 'new_event' });
+    expect(r.success).toBe(false);
+    if (!r.success) {
+      const messages = r.error.issues.map((i) => i.message);
+      expect(messages).toContain('Este campo es obligatorio');
+      expect(messages.join(' ')).not.toMatch(/Invalid|expected|received/i);
+    }
+  });
+  it('el deporte es obligatorio (clasifica el evento)', () => {
+    const r = publishSubmissionSchema.safeParse({ kind: 'new_event', title: 'Evento sin deporte', date: '2027-01-10', city: 'Caracas' });
+    expect(r.success).toBe(false);
+    if (!r.success) expect(r.error.issues.find((i) => i.path[0] === 'sport')?.message).toBe('Selecciona el deporte');
+  });
+  it('deporte "otro" exige describirlo', () => {
+    const base = { kind: 'new_event', title: 'Clase abierta de yoga', sport: 'otro', date: '2027-01-10', city: 'Caracas' };
+    expect(publishSubmissionSchema.safeParse(base).success).toBe(false);
+    expect(publishSubmissionSchema.safeParse({ ...base, otherSport: ' ' }).success).toBe(false);
+    const ok = publishSubmissionSchema.safeParse({ ...base, otherSport: ' Yoga ' });
+    expect(ok.success).toBe(true);
+    if (ok.success && ok.data.kind === 'new_event') expect(ok.data.otherSport).toBe('Yoga');
+  });
   it('publicar evento', () => {
     const r = publishSubmissionSchema.safeParse({
       kind: 'new_event',

@@ -1,6 +1,6 @@
 'use client';
 
-import { SPORT_LIST, VENEZUELA_STATES, WEEKDAYS } from '@rutave/shared';
+import { OTHER_SPORT, SPORT_LIST, VENEZUELA_STATES, WEEKDAYS } from '@rutave/shared';
 import { CheckCircle2, Send } from 'lucide-react';
 import { useActionState, useState, type ReactNode } from 'react';
 import { publishEvent } from '@/app/actions';
@@ -27,6 +27,9 @@ function Field({ label, name, error, children, className }: { label: string; nam
 export function PublishForm() {
   const [state, action, pending] = useActionState(publishEvent, IDLE);
   const [kind, setKind] = useState<'new_event' | 'new_club'>('new_event');
+  // Vacío a propósito: el deporte clasifica el evento en la app, así que se elige de forma explícita
+  // (con "Running" prellenado, un trail o un ciclismo podía publicarse mal clasificado sin querer).
+  const [sport, setSport] = useState<string>('');
   const e = state.status === 'error' ? (state.fieldErrors ?? {}) : {};
   const v = state.status === 'error' ? (state.values ?? {}) : {};
 
@@ -48,7 +51,7 @@ export function PublishForm() {
       <div role="radiogroup" aria-label="Tipo de publicación" className="grid grid-cols-2 gap-1 rounded-full border border-outline bg-lowest p-1">
         {(
           [
-            ['new_event', 'Evento / carrera'],
+            ['new_event', 'Evento deportivo'],
             ['new_club', 'Run club gratis'],
           ] as const
         ).map(([value, label]) => (
@@ -75,12 +78,28 @@ export function PublishForm() {
       {kind === 'new_event' ? (
         <>
           <Field label="Deporte" name="sport" error={e.sport}>
-            <select id="pub-sport" name="sport" defaultValue={v.sport ?? 'running'} className={input}>
+            <select id="pub-sport" name="sport" value={sport} onChange={(ev) => setSport(ev.target.value)} required className={input}>
+              <option value="" disabled>Selecciona el deporte</option>
               {SPORT_LIST.filter((s) => s.slug !== 'run-clubs').map((s) => (
                 <option key={s.slug} value={s.slug}>{s.name}</option>
               ))}
+              <option value={OTHER_SPORT}>Otro (descríbelo)</option>
             </select>
           </Field>
+          {sport === OTHER_SPORT ? (
+            <Field label="¿Qué deporte es?" name="otherSport" error={e.otherSport}>
+              <input
+                id="pub-otherSport"
+                name="otherSport"
+                defaultValue={v.otherSport}
+                required
+                maxLength={60}
+                autoFocus
+                className={input}
+                placeholder="Ej.: Yoga, pádel, escalada, patinaje…"
+              />
+            </Field>
+          ) : null}
           <div className="grid grid-cols-2 gap-4">
             <Field label="Fecha" name="date" error={e.date}>
               <input id="pub-date" name="date" defaultValue={v.date} type="date" required className={input} />

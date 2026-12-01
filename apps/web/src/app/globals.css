@@ -123,14 +123,115 @@
 @keyframes rv-float {
   0%,
   100% {
-    transform: translateY(0) rotate(var(--rv-tilt, 0deg));
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translateY(-10px) rotate(var(--rv-tilt, 0deg));
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+/* Entrada del hero al cargar: sube y aparece, escalonada con --rv-delay. */
+@utility rise {
+  animation: rv-rise 0.8s var(--ease-surface) backwards;
+  animation-delay: var(--rv-delay, 0ms);
+}
+
+@keyframes rv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* El teléfono entra desde la derecha y luego sigue flotando. */
+@keyframes rv-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(60px) rotate(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Cinta de deportes que se desplaza sin fin (contenido duplicado → -50 %). */
+@keyframes rv-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility marquee-track {
+  animation: rv-marquee 90s linear infinite;
+}
+
+/* Barra de progreso de lectura (scroll-driven; sin soporte, simplemente no aparece). */
+@keyframes rv-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@utility scroll-progress {
+  transform-origin: left;
+  transform: scaleX(0);
+  @supports (animation-timeline: scroll()) {
+    animation: rv-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* Líneas de velocidad diagonales que corren detrás del hero (solo fondo, no tocan el texto). */
+@keyframes rv-speed {
+  to {
+    background-position: 340px 0;
+  }
+}
+
+@utility speed-lines {
+  background-image: repeating-linear-gradient(
+    -62deg,
+    transparent 0 38px,
+    color-mix(in srgb, var(--rv-primary) 16%, transparent) 38px 40px,
+    transparent 40px 96px,
+    color-mix(in srgb, var(--rv-primary) 8%, transparent) 96px 97px
+  );
+  background-size: 340px 100%;
+  mask-image: radial-gradient(ellipse 70% 80% at 78% 30%, #000 0%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 80% at 78% 30%, #000 0%, transparent 72%);
+  animation: rv-speed 14s linear infinite;
+}
+
+/* Destello que cruza la pantalla del teléfono (solo opacidad/posición de un overlay: no desenfoca el texto). */
+@keyframes rv-sheen {
+  0%,
+  55% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(130%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .speed-lines,
+  .phone-sheen,
+  .marquee-track,
+  .scroll-progress {
+    animation: none !important;
+    transform: none;
+  }
+  .scroll-progress {
+    display: none;
+  }
   *,
   *::before,
   *::after {

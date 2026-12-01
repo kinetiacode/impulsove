@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Instrument_Sans, Plus_Jakarta_Sans, Red_Hat_Mono } from 'next/font/google';
+import { ThemeScript } from '@/components/site/ThemeScript';
 import { siteUrl } from '@/lib/env';
 import './globals.css';
 
@@ -27,20 +28,23 @@ const redHatMono = Red_Hat_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: 'RutaVE by Kinetia — Todas las carreras y run clubs de Venezuela',
-    template: '%s | RutaVE',
+    default: 'Impulso VE by Kinetia — Todos los eventos deportivos de Venezuela',
+    template: '%s | Impulso VE',
   },
   description:
-    'Calendario neutral de carreras, trail, Hyrox, ciclismo, triatlón, natación y run clubs gratuitos en Venezuela. Filtra por ciudad, agenda y comparte por WhatsApp.',
-  applicationName: 'RutaVE',
+    'Calendario neutral de eventos deportivos en Venezuela: running, trail, Hyrox, ciclismo, triatlón, natación, run clubs gratuitos y más. Filtra por ciudad, agenda y comparte por WhatsApp.',
+  applicationName: 'Impulso VE',
   authors: [{ name: 'Kinetia', url: 'https://kinetiacode.com' }],
-  openGraph: { type: 'website', locale: 'es_VE', siteName: 'RutaVE' },
+  openGraph: { type: 'website', locale: 'es_VE', siteName: 'Impulso VE' },
   twitter: { card: 'summary_large_image' },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0D0F12',
-  colorScheme: 'dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#0D0F12' },
+    { media: '(prefers-color-scheme: light)', color: '#F6F5F3' },
+  ],
+  colorScheme: 'dark light',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -48,8 +52,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="es-VE"
       data-theme="dark"
+      // ThemeScript cambia data-theme antes de hidratar (elección guardada o tema del sistema).
+      suppressHydrationWarning
       className={`${jakarta.variable} ${instrument.variable} ${redHatMono.variable} h-full antialiased`}
     >
+      <head>
+        <ThemeScript />
+      </head>
       <body className="min-h-full bg-bg text-fg">{children}</body>
     </html>
   );
