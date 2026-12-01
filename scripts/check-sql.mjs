@@ -6,7 +6,7 @@
  * aplica `supabase/migrations/*.sql` y `supabase/seed.sql`, y corre aserciones como `anon`.
  * No toca ningún proyecto de Supabase.
  *
- * Nota: las aserciones de conteo asumen la fecha de hoy ≤ 2026-11-28 (primera edición del seed).
+ * Nota: las fechas del seed son relativas a hoy (pg_temp.seed_ts), así que los conteos no envejecen.
  */
 import { PGlite } from '@electric-sql/pglite';
 import { unaccent } from '@electric-sql/pglite/contrib/unaccent';
@@ -99,7 +99,8 @@ check('búsqueda sin acentos ("lecheria")', await sql(`select public.count_editi
 check('búsqueda por organizador', await sql(`select public.count_editions(p_query => 'HIPEREVENTOS');`, anon), 4);
 check('destacados', await sql(`select public.count_editions(p_featured_only => true);`, anon), 2);
 check('paginación', await sql('select count(*) from public.search_editions(p_limit => 5, p_offset => 15);', anon), 2);
-check('rango de fechas (dic 2026)', await sql(`select public.count_editions(p_from => '2026-12-01T00:00:00-04', p_to => '2027-01-01T00:00:00-04');`, anon), 5);
+// Ventana equivalente a dic-2026 visto desde el ancla del seed (28-nov-2026): días +3 a +34.
+check('rango de fechas (ventana +3..+34 días)', await sql(`select public.count_editions(p_from => ((now() at time zone 'America/Caracas')::date + 3)::timestamp at time zone 'America/Caracas', p_to => ((now() at time zone 'America/Caracas')::date + 34)::timestamp at time zone 'America/Caracas');`, anon), 5);
 check('precio mínimo calculado', await sql(`select min_price_usd from public.edition_cards where slug = 'reto-impronta-2026';`, anon), '25.00');
 check('run clubs activos', await sql('select count(*) from public.run_club_cards;', anon), 7);
 check('geom generado en venues', await sql('select count(*) from public.venues where geom is null;'), 0);
