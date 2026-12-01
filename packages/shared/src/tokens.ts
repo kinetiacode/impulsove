@@ -1,5 +1,5 @@
 /**
- * RutaVE design tokens — fuente única para mobile (StyleSheet/NativeWind) y web (Tailwind).
+ * Impulso VE design tokens — fuente única para mobile (StyleSheet/NativeWind) y web (Tailwind).
  * Basado en `design/stitch/rutave_paleta_rojo_deportivo.md` (Naranja & Lima deportivo).
  * El modo oscuro es la experiencia principal; `light` existe para el selector de Ajustes.
  */

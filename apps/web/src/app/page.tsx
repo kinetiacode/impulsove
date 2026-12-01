@@ -1,4 +1,4 @@
-import { buildWhatsAppShareMessage, formatShortDate, hexToRgba, SPORT_LIST, type EditionCardRow } from '@rutave/shared';
+import { buildWhatsAppShareMessage, formatShortDate, hexToRgba, SPORT_LIST, type EditionCardRow } from '@impulsove/shared';
 import { BarChart3, BellRing, CalendarRange, CalendarX2, Check, MapPinned, MessageCircle, Timer, Users } from 'lucide-react';
 import type { Metadata } from 'next';
 import { EventsExplorer } from '@/components/site/EventsExplorer';

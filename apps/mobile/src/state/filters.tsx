@@ -1,4 +1,4 @@
-import { EMPTY_FILTERS, type EventFilters } from '@rutave/shared';
+import { EMPTY_FILTERS, type EventFilters } from '@impulsove/shared';
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { usePreferences } from './preferences';
 

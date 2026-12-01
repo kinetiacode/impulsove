@@ -1,4 +1,4 @@
-import { KINETIA_URL } from '@rutave/shared';
+import { KINETIA_URL } from '@impulsove/shared';
 import { ArrowUpRight, Smartphone } from 'lucide-react';
 import Link from 'next/link';
 import { ButtonLink, Container, KinetiaMark, Logo } from '@/components/ui';

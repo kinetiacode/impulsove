@@ -1,4 +1,4 @@
-# RutaVE by Kinetia
+# Impulso VE by Kinetia
 
 Calendario neutral de carreras, trail, Hyrox, ciclismo, triatlón, natación y run clubs de Venezuela.
 App móvil (Expo) + web pública (Next.js) + backend (Supabase). No procesamos inscripciones ni pagos:
@@ -56,7 +56,7 @@ design/          Referencias (Stitch, escaneo de competencia, fuentes de ingesta
 ```bash
 pnpm install
 pnpm typecheck     # TypeScript estricto en todo el monorepo
-pnpm test          # tests de @rutave/shared
+pnpm test          # tests de @impulsove/shared
 pnpm db:check      # migraciones + seed en Postgres/PostGIS embebido (PGlite), valida RLS
 pnpm test:ingest   # tests de los lectores de la ingesta
 pnpm dev:web       # web en http://localhost:3000
@@ -83,7 +83,7 @@ pnpm dev:web       # web en http://localhost:3000
 3. Desde la raíz del repo:
    ```bash
    pnpm install
-   pnpm --filter @rutave/mobile exec expo start
+   pnpm --filter @impulsove/mobile exec expo start
    ```
 4. Escanea el QR (Android: desde Expo Go · iPhone: desde la cámara). Si la red bloquea la conexión: `expo start --tunnel`.
 5. Sin `.env.local` verás la etiqueta **· demo** junto al logo: son los datos del seed. Con `.env.local` usa Supabase real.
@@ -112,14 +112,14 @@ npx expo start --dev-client
 ## Desplegar la web (`apps/web`)
 
 **Opción A — Vercel (recomendada, es lo más simple para Next 16)**
-1. Importa `kinetiacode/rutave` en Vercel.
+1. Importa `kinetiacode/impulsove` en Vercel.
 2. *Root Directory*: `apps/web`. Activa *Include source files outside of the Root Directory* (usa `packages/shared`).
 3. *Install Command*: `cd ../.. && pnpm install` · *Build Command*: `pnpm build`.
 4. Añade las variables de `apps/web/.env.example`. Conecta el dominio.
 
 **Opción B — Netlify / Cloudflare Pages / Railway:** mismo esquema (directorio `apps/web`, instalar desde la raíz). Next 16 con Cache Components necesita runtime Node (no export estático).
 
-**Opción C — VPS con Docker/PM2:** `pnpm install && pnpm --filter @rutave/web build && pnpm --filter @rutave/web start` detrás de Nginx.
+**Opción C — VPS con Docker/PM2:** `pnpm install && pnpm --filter @impulsove/web build && pnpm --filter @impulsove/web start` detrás de Nginx.
 
 Tras desplegar, comprueba con [opengraph.xyz](https://www.opengraph.xyz) o pegando un enlace `/e/<slug>` en WhatsApp que la tarjeta se vea bien.
 

@@ -1,4 +1,4 @@
-import { formatShortDate, hexToRgba, priceSummary, racesLabel, SPORT_LIST, type EditionCardRow } from '@rutave/shared';
+import { formatShortDate, hexToRgba, priceSummary, racesLabel, SPORT_LIST, type EditionCardRow } from '@impulsove/shared';
 import { Bookmark, Compass, Map as MapIcon, Search, Settings, SlidersHorizontal, Users } from 'lucide-react';
 import { PhoneFrame, SportBadge, SportCover, SportGlyph } from '@/components/ui';
 

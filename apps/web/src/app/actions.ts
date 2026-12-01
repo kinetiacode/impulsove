@@ -1,6 +1,6 @@
 'use server';
 
-import { publishSubmissionSchema, waitlistSchema } from '@rutave/shared';
+import { publishSubmissionSchema, waitlistSchema } from '@impulsove/shared';
 import type { FormState } from '@/lib/form-state';
 import { isDemoMode } from '@/lib/env';
 import { supabase } from '@/lib/supabase';

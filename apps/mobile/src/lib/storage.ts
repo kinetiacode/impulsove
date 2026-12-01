@@ -20,10 +20,10 @@ export async function writeJson(key: string, value: unknown): Promise<void> {
 }
 
 export const STORAGE_KEYS = {
-  preferences: 'rutave:preferences:v1',
-  favorites: 'rutave:favorites:v1',
-  deviceId: 'rutave:device-id',
-  queryCache: 'rutave:query-cache:v1',
+  preferences: 'impulsove:preferences:v1',
+  favorites: 'impulsove:favorites:v1',
+  deviceId: 'impulsove:device-id',
+  queryCache: 'impulsove:query-cache:v1',
 } as const;
 
 let deviceIdPromise: Promise<string> | null = null;

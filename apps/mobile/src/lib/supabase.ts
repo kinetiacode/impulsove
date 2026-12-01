@@ -1,5 +1,5 @@
 import 'react-native-url-polyfill/auto';
-import type { Database } from '@rutave/shared';
+import type { Database } from '@impulsove/shared';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { env, hasSupabase } from './env';
 

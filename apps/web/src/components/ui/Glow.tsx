@@ -1,4 +1,4 @@
-import { hexToRgba } from '@rutave/shared';
+import { hexToRgba } from '@impulsove/shared';
 import { cn } from '@/lib/cn';
 
 /** Resplandor radial ambiental (10–15 % del primario). Decorativo, sin eventos. */

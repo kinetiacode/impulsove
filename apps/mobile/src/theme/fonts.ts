@@ -10,7 +10,7 @@ import { RedHatMono_400Regular } from '@expo-google-fonts/red-hat-mono/400Regula
 import { RedHatMono_500Medium } from '@expo-google-fonts/red-hat-mono/500Medium';
 import { RedHatMono_600SemiBold } from '@expo-google-fonts/red-hat-mono/600SemiBold';
 import { RedHatMono_700Bold } from '@expo-google-fonts/red-hat-mono/700Bold';
-import type { TypeStyle } from '@rutave/shared';
+import type { TypeStyle } from '@impulsove/shared';
 
 /** Solo los pesos que usa el design system (menos peso de bundle en gama baja). */
 export const fontAssets = {

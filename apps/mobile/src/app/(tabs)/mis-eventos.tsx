@@ -1,4 +1,4 @@
-import { formatDateBlock, formatEventDateTime, getCountdown, getSport, racesLabel, type EditionCardRow } from '@rutave/shared';
+import { formatDateBlock, formatEventDateTime, getCountdown, getSport, racesLabel, type EditionCardRow } from '@impulsove/shared';
 import { router } from 'expo-router';
 import { Bookmark, CalendarPlus, Compass, MapPin, Share2, Smartphone } from 'lucide-react-native';
 import { useEffect, useMemo } from 'react';

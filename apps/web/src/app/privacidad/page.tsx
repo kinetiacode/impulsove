@@ -1,4 +1,4 @@
-import { KINETIA_URL } from '@rutave/shared';
+import { KINETIA_URL } from '@impulsove/shared';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { SiteFooter, SiteHeader } from '@/components/site/SiteChrome';

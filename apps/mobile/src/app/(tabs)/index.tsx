@@ -1,5 +1,5 @@
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { countActiveFilters, SPORT_LIST, type EditionCardRow, type SportSlug } from '@rutave/shared';
+import { countActiveFilters, SPORT_LIST, type EditionCardRow, type SportSlug } from '@impulsove/shared';
 import { FlashList } from '@shopify/flash-list';
 import { router } from 'expo-router';
 import { ChevronDown, MapPin, Search, SearchX, SlidersHorizontal, X } from 'lucide-react-native';

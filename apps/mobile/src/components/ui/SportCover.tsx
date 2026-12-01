@@ -1,4 +1,4 @@
-import { contourOpacity, contourPaths, getSport } from '@rutave/shared';
+import { contourOpacity, contourPaths, getSport } from '@impulsove/shared';
 import { Image } from 'expo-image';
 import { LinearGradient } from 'expo-linear-gradient';
 import { memo, useMemo, type ReactNode } from 'react';

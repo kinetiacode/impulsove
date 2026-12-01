@@ -1,4 +1,4 @@
-import { contourOpacity, contourPaths, getSport, hexToRgba, seededRandom } from '@rutave/shared';
+import { contourOpacity, contourPaths, getSport, hexToRgba, seededRandom } from '@impulsove/shared';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { SportGlyph } from './SportIcon';

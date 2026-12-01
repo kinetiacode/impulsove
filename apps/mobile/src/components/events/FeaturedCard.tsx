@@ -1,4 +1,4 @@
-import { formatShortDate, getCountdown, priceSummary, type EditionCardRow } from '@rutave/shared';
+import { formatShortDate, getCountdown, priceSummary, type EditionCardRow } from '@impulsove/shared';
 import { ChevronRight } from 'lucide-react-native';
 import { StyleSheet, View } from 'react-native';
 import { AmbientGlow, CountdownBadge, FeaturedBadge, PressableScale, SportBadge, SportCover, Text, withAlpha } from '@/components/ui';

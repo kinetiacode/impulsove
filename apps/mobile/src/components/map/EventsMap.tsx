@@ -1,4 +1,4 @@
-import { getSport, VENEZUELA_CENTER, type EditionCardRow } from '@rutave/shared';
+import { getSport, VENEZUELA_CENTER, type EditionCardRow } from '@impulsove/shared';
 import * as Location from 'expo-location';
 import { LocateFixed } from 'lucide-react-native';
 import { forwardRef, useImperativeHandle, useMemo, useRef, useState } from 'react';

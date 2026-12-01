@@ -1,4 +1,4 @@
-import { formatEventDateTime, getCountdown, priceSummary, type EditionCardRow } from '@rutave/shared';
+import { formatEventDateTime, getCountdown, priceSummary, type EditionCardRow } from '@impulsove/shared';
 import { router } from 'expo-router';
 import { CalendarDays, MapPin } from 'lucide-react-native';
 import { memo } from 'react';

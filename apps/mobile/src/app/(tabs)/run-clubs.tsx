@@ -1,4 +1,4 @@
-import { caracasParts, statesForCities, WEEKDAYS_SHORT, type RunClubCardRow } from '@rutave/shared';
+import { caracasParts, statesForCities, WEEKDAYS_SHORT, type RunClubCardRow } from '@impulsove/shared';
 import { FlashList } from '@shopify/flash-list';
 import { router } from 'expo-router';
 import { Globe2, PlusCircle, Users } from 'lucide-react-native';

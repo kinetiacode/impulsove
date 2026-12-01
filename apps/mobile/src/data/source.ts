@@ -1,4 +1,4 @@
-import type { ClickAction, Database, DeviceOs, EditionCardRow, Json, RunClubCardRow, SubmissionType } from '@rutave/shared';
+import type { ClickAction, Database, DeviceOs, EditionCardRow, Json, RunClubCardRow, SubmissionType } from '@impulsove/shared';
 
 export type FilterArgs = Database['public']['Functions']['count_editions']['Args'];
 

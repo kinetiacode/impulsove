@@ -1,4 +1,4 @@
-/** Deep links externos (Maps, Waze, Instagram, WhatsApp) y URLs públicas de RutaVE. */
+/** Deep links externos (Maps, Waze, Instagram, WhatsApp) y URLs públicas de Impulso VE. */
 
 export const KINETIA_URL = 'https://kinetiacode.com';
 

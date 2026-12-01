@@ -1,6 +1,6 @@
 'use client';
 
-import { OTHER_SPORT, SPORT_LIST, VENEZUELA_STATES, WEEKDAYS } from '@rutave/shared';
+import { OTHER_SPORT, SPORT_LIST, VENEZUELA_STATES, WEEKDAYS } from '@impulsove/shared';
 import { CheckCircle2, Send } from 'lucide-react';
 import { useActionState, useState, type ReactNode } from 'react';
 import { publishEvent } from '@/app/actions';

@@ -1,4 +1,4 @@
-import { getSport, hexToRgba } from '@rutave/shared';
+import { getSport, hexToRgba } from '@impulsove/shared';
 import { Flame } from 'lucide-react';
 import type { CSSProperties, ReactNode } from 'react';
 import { cn } from '@/lib/cn';

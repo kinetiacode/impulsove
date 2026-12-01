@@ -1,4 +1,4 @@
-import { formatEventDateTime, formatShortDate, priceSummary, racesLabel, type EditionCardRow } from '@rutave/shared';
+import { formatEventDateTime, formatShortDate, priceSummary, racesLabel, type EditionCardRow } from '@impulsove/shared';
 import { MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { Card, CountdownLabel, FreeBadge, SportBadge, SportCover } from '@/components/ui';

@@ -1,4 +1,4 @@
-import { DEFAULT_WEB_URL, normalizeBaseUrl } from '@rutave/shared';
+import { DEFAULT_WEB_URL, normalizeBaseUrl } from '@impulsove/shared';
 
 /** URL pública del sitio (Open Graph, enlaces de WhatsApp, canonical). */
 export function siteUrl(): string {
@@ -13,7 +13,7 @@ export const supabaseEnv = {
 
 export const hasSupabase = supabaseEnv.url.length > 0 && supabaseEnv.anonKey.length > 0;
 
-/** Modo demo: solo en desarrollo sin Supabase (usa el seed exportado en @rutave/shared/demo). */
+/** Modo demo: solo en desarrollo sin Supabase (usa el seed exportado en @impulsove/shared/demo). */
 export const isDemoMode = !hasSupabase && process.env.NODE_ENV !== 'production';
 
 /** Enlaces de tiendas: vacíos → la web muestra "Únete a la beta" (nunca un botón muerto). */

@@ -1,5 +1,5 @@
 import { BottomSheetBackdrop, BottomSheetModal, BottomSheetView, type BottomSheetBackdropProps } from '@gorhom/bottom-sheet';
-import { FEATURED_CITIES } from '@rutave/shared';
+import { FEATURED_CITIES } from '@impulsove/shared';
 import { Check, Globe2, MapPin } from 'lucide-react-native';
 import { useCallback, type RefObject } from 'react';
 import { StyleSheet, View } from 'react-native';

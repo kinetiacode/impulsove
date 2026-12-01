@@ -1,12 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { motion, radii, spacing, themes, typography, type ThemeColors, type ThemeName } from '@rutave/shared';
+import { motion, radii, spacing, themes, typography, type ThemeColors, type ThemeName } from '@impulsove/shared';
 import * as SystemUI from 'expo-system-ui';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 
 export type ThemePreference = ThemeName | 'system';
 
-const STORAGE_KEY = 'rutave:theme';
+const STORAGE_KEY = 'impulsove:theme';
 
 export interface Theme {
   name: ThemeName;

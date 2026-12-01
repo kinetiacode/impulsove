@@ -16,7 +16,7 @@ import {
   type DistanceBucket,
   type EventFilters,
   type SportSlug,
-} from '@rutave/shared';
+} from '@impulsove/shared';
 import { useCallback, useState, type RefObject } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

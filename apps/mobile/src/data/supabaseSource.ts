@@ -1,4 +1,4 @@
-import type { EditionCardRow, RunClubCardRow } from '@rutave/shared';
+import type { EditionCardRow, RunClubCardRow } from '@impulsove/shared';
 import { supabase } from '@/lib/supabase';
 import { DataError, type DataSource } from './source';
 

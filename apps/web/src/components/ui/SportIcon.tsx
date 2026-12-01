@@ -1,4 +1,4 @@
-import { getSport } from '@rutave/shared';
+import { getSport } from '@impulsove/shared';
 import { Bike, Dumbbell, Footprints, Medal, Mountain, Users, Waves, type LucideProps } from 'lucide-react';
 
 /**

@@ -6,7 +6,7 @@ import {
   registrationTarget,
   whatsappShareUrl,
   type ClickAction,
-} from '@rutave/shared';
+} from '@impulsove/shared';
 import { getEditionBySlug } from '@/lib/data';
 import { siteUrl } from '@/lib/env';
 import { supabase } from '@/lib/supabase';

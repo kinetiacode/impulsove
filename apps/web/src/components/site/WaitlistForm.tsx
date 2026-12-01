@@ -1,6 +1,6 @@
 'use client';
 
-import { FEATURED_CITIES } from '@rutave/shared';
+import { FEATURED_CITIES } from '@impulsove/shared';
 import { Apple, CheckCircle2, Smartphone } from 'lucide-react';
 import { useActionState, useState } from 'react';
 import { joinWaitlist } from '@/app/actions';

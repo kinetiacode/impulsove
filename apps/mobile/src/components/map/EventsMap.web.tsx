@@ -1,4 +1,4 @@
-import { getSport, VENEZUELA_CENTER, type EditionCardRow } from '@rutave/shared';
+import { getSport, VENEZUELA_CENTER, type EditionCardRow } from '@impulsove/shared';
 import { forwardRef, useImperativeHandle } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Path } from 'react-native-svg';

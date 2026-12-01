@@ -56,7 +56,7 @@ export function buildRunClubShareMessage(club: ShareableClub, appUrl: string): s
     `📍 ${club.meeting_point}, ${club.city}`,
     details ? `⚡ ${details}` : null,
     '',
-    'Encuentra más eventos deportivos y run clubs en RutaVE:',
+    'Encuentra más eventos deportivos y run clubs en Impulso VE:',
     appUrl,
   ]
     .filter((l): l is string => l !== null)
@@ -65,7 +65,7 @@ export function buildRunClubShareMessage(club: ShareableClub, appUrl: string): s
 
 export function buildAppShareMessage(appUrl: string): string {
   return [
-    '🏁 Todos los eventos deportivos de Venezuela en una sola app: *RutaVE*.',
+    '🏁 Todos los eventos deportivos de Venezuela en una sola app: *Impulso VE*.',
     'Filtra por ciudad y deporte, guarda tus eventos y recibe alertas.',
     '',
     appUrl,

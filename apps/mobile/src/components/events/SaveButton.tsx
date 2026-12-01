@@ -1,4 +1,4 @@
-import type { EditionCardRow } from '@rutave/shared';
+import type { EditionCardRow } from '@impulsove/shared';
 import { Bookmark } from 'lucide-react-native';
 import { IconButton } from '@/components/ui';
 import { useToast } from '@/components/feedback/Toast';

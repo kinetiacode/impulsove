@@ -1,6 +1,6 @@
 'use client';
 
-import { getSport, type EditionCardRow } from '@rutave/shared';
+import { getSport, type EditionCardRow } from '@impulsove/shared';
 import { useMemo, useState } from 'react';
 import { SportGlyph } from '@/components/ui';
 import { cn } from '@/lib/cn';

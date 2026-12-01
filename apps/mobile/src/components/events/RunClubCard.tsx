@@ -1,4 +1,4 @@
-import { formatNextSession, formatWeeklySchedule, type RunClubCardRow } from '@rutave/shared';
+import { formatNextSession, formatWeeklySchedule, type RunClubCardRow } from '@impulsove/shared';
 import { AtSign, Gauge, MapPin, Navigation, Share2 } from 'lucide-react-native';
 import { memo } from 'react';
 import { StyleSheet, View } from 'react-native';

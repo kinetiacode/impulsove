@@ -1,4 +1,4 @@
-import { getCity, type SportSlug } from '@rutave/shared';
+import { getCity, type SportSlug } from '@impulsove/shared';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { readJson, STORAGE_KEYS, writeJson } from '@/lib/storage';
 

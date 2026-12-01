@@ -1,4 +1,4 @@
-import { FEATURED_CITIES, SPORT_LIST, type SportSlug } from '@rutave/shared';
+import { FEATURED_CITIES, SPORT_LIST, type SportSlug } from '@impulsove/shared';
 import { router } from 'expo-router';
 import { ArrowRight, BellRing, Check, MapPin } from 'lucide-react-native';
 import { useState } from 'react';

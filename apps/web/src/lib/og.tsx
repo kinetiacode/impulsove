@@ -1,5 +1,5 @@
 import 'server-only';
-import { contourOpacity, contourPaths, formatLongDate, formatTime, getSport, hexToRgba, priceSummary, racesLabel, type EditionCardRow } from '@rutave/shared';
+import { contourOpacity, contourPaths, formatLongDate, formatTime, getSport, hexToRgba, priceSummary, racesLabel, type EditionCardRow } from '@impulsove/shared';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';

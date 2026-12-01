@@ -1,4 +1,4 @@
-# CLAUDE.md — RutaVE by Kinetia
+# CLAUDE.md — Impulso VE by Kinetia
 
 Plataforma móvil **neutral** de eventos deportivos en Venezuela (running, trail, Hyrox/funcional,
 ciclismo, triatlón, natación y run clubs gratuitos). Directorio + calendario unificado con alertas
@@ -29,13 +29,13 @@ IA/chatbot (v2).
 ```
 apps/mobile      Expo + Expo Router + TanStack Query + Reanimated + expo-haptics + expo-blur
 apps/web         Next.js (App Router) + Tailwind — landing, /publicar, /e/[slug] (OG), /privacidad
-packages/shared  @rutave/shared — tipos DB, Zod, tokens de diseño, deportes/estados, formateadores,
+packages/shared  @impulsove/shared — tipos DB, Zod, tokens de diseño, deportes/estados, formateadores,
                  mensaje de WhatsApp, deep links (Maps/Waze/Instagram)
 supabase/        migrations/ (Postgres + PostGIS + RLS) y seed.sql
 design/          Stitch (referencia) + escaneo de competencia
 ```
 
-`@rutave/shared` se consume como **fuente TypeScript** (sin build): Metro lo resuelve directo y
+`@impulsove/shared` se consume como **fuente TypeScript** (sin build): Metro lo resuelve directo y
 Next lo compila con `transpilePackages`. Nunca importes `react`/`react-native` en `shared`.
 
 Comandos: `pnpm typecheck` · `pnpm test` · `pnpm db:check` (valida migraciones+seed contra

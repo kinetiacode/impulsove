@@ -1,4 +1,4 @@
-import { DEFAULT_WEB_URL, normalizeBaseUrl } from '@rutave/shared';
+import { DEFAULT_WEB_URL, normalizeBaseUrl } from '@impulsove/shared';
 import { Platform } from 'react-native';
 
 /**

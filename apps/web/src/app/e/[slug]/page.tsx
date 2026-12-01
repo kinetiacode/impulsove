@@ -10,7 +10,7 @@ import {
   SURFACE_LABELS,
   type EditionCardRow,
   type SurfaceType,
-} from '@rutave/shared';
+} from '@impulsove/shared';
 import { AtSign, BadgeCheck, Ban, CalendarDays, CalendarPlus, ExternalLink, MapPin, Navigation, Share2, Trophy } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';

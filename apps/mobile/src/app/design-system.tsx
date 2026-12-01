@@ -1,4 +1,4 @@
-import { FEATURED_CITIES, formatEventDateTime, getCountdown, SPORT_LIST } from '@rutave/shared';
+import { FEATURED_CITIES, formatEventDateTime, getCountdown, SPORT_LIST } from '@impulsove/shared';
 import { router } from 'expo-router';
 import { Bookmark, CalendarPlus, ExternalLink, Filter, Moon, Search, Share2, Sun } from 'lucide-react-native';
 import { useState } from 'react';
