@@ -145,7 +145,7 @@ await checkFails('payload no-objeto rechazado', () =>
 // ---- Ingesta (cola de revisión): solo service_role ----
 const svc = { role: 'service_role' };
 const authed = { role: 'authenticated' };
-check('fuentes iniciales de ingesta (solo "aptas")', await sql(`select string_agg(slug, ',' order by slug) from public.ingest_sources where enabled;`, svc), 'hipereventos,retosvenezuela');
+check('fuentes iniciales de ingesta (solo "aptas")', await sql(`select string_agg(slug, ',' order by slug) from public.ingest_sources where enabled;`, svc), 'feveda,hipereventos,retosvenezuela');
 check('RLS activo en ingest_*', await sql(`select bool_and(relrowsecurity) from pg_class where relname in ('ingest_sources', 'ingest_candidates');`), 't');
 
 const hash1 = 'a'.repeat(64);
