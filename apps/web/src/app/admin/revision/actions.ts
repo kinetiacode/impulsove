@@ -1,6 +1,5 @@
 'use server';
 
-import { revalidateTag } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 
@@ -24,9 +23,5 @@ export async function decideCandidate(formData: FormData): Promise<void> {
   const result = (data as { result?: string } | null)?.result;
   if (error || !result) redirect(`/admin/revision/${token}?e=error`);
 
-  if (result === 'approved') {
-    // Que la landing y las fichas muestren el evento ya, sin esperar a que caduque la caché.
-    revalidateTag('editions', 'max');
-  }
   redirect(result === 'needs_sport' || result === 'invalid' ? `/admin/revision/${token}?e=${result}` : `/admin/revision/${token}`);
 }
