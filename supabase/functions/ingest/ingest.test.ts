@@ -504,7 +504,8 @@ describe('clasificación de deporte', () => {
     assert.equal(guessSport('21K', 'Trail del Ávila'), 'trail');
     assert.equal(guessSport('Triatlón Sprint', '5K'), 'triatlon');
   });
-  it('sin pistas devuelve null', () => {
-    assert.equal(guessSport('Concierto', null), null);
+  it('sin pistas claras NO asume running: va a otros', () => {
+    assert.equal(guessSport('Concierto', null), 'otros');
+    assert.equal(guessSport(), 'otros');
   });
 });

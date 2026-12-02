@@ -8,6 +8,7 @@ export const SPORT_SLUGS = [
   'triatlon',
   'natacion',
   'run-clubs',
+  'otros',
 ] as const;
 
 export type SportSlug = (typeof SPORT_SLUGS)[number];
@@ -33,6 +34,7 @@ export const SPORTS: Record<SportSlug, SportMeta> = {
   triatlon: { slug: 'triatlon', name: 'Triatlón', badge: 'TRIATLÓN', color: '#FF7A90', onColor: '#0D0F12', icon: 'medal', sortOrder: 5 },
   natacion: { slug: 'natacion', name: 'Natación', badge: 'NATACIÓN', color: '#2DD4BF', onColor: '#0D0F12', icon: 'waves', sortOrder: 6 },
   'run-clubs': { slug: 'run-clubs', name: 'Run Clubs', badge: 'RUN CLUB', color: '#C8F135', onColor: '#0D0F12', icon: 'users', sortOrder: 7 },
+  otros: { slug: 'otros', name: 'Otros', badge: 'OTROS', color: '#8B93A1', onColor: '#0D0F12', icon: 'trophy', sortOrder: 8 },
 };
 
 export const SPORT_LIST: SportMeta[] = Object.values(SPORTS).sort((a, b) => a.sortOrder - b.sortOrder);
@@ -42,7 +44,7 @@ export function isSportSlug(value: string): value is SportSlug {
 }
 
 export function getSport(slug: string | null | undefined): SportMeta {
-  return slug && isSportSlug(slug) ? SPORTS[slug] : SPORTS.running;
+  return slug && isSportSlug(slug) ? SPORTS[slug] : SPORTS.otros;
 }
 
 export const SURFACE_TYPES = ['asfalto', 'trail', 'pista', 'indoor', 'aguas_abiertas', 'mixto'] as const;

@@ -1,8 +1,9 @@
 import { getSport } from '@impulsove/shared';
-import { Bike, Dumbbell, Footprints, Medal, Mountain, Users, Waves, type LucideIcon } from 'lucide-react-native';
+import { Bike, Dumbbell, Footprints, Medal, Mountain, Trophy, Users, Waves, type LucideIcon } from 'lucide-react-native';
 
 const ICONS: Record<string, LucideIcon> = {
   footprints: Footprints,
+  trophy: Trophy,
   mountain: Mountain,
   dumbbell: Dumbbell,
   bike: Bike,
