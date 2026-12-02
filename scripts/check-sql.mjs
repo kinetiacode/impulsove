@@ -304,6 +304,19 @@ for (const [who, opts] of [['anon', anon], ['authenticated', authed]]) {
   check('envío con datos raros no rompe el formulario', await sql("select count(*) from public.submissions where payload ->> 'title' = 'X';"), '1');
 }
 
+// --- Run clubs enviados por el formulario (migración 20261202000007) ---
+{
+  const payload = JSON.stringify({ kind: 'new_club', title: 'Club Nocturno Prueba', dayOfWeek: 4, time: '19:00', city: 'Caracas', state: 'Miranda', meetingPoint: 'Plaza de Prueba', instagram: '@club.prueba' });
+  await sql("insert into public.submissions (type, source, payload, contact_info) values ('new_club', 'web', '" + payload + "'::jsonb, 'club@ejemplo.org');", { role: 'anon' });
+  const tok = await sql("select review_token from public.ingest_candidates where payload ->> 'title' = 'Club Nocturno Prueba' and status = 'pending';");
+  check('run club → candidato pendiente', tok.length > 0, true);
+  const approve = "select public.ingest_approve_candidate('" + tok + "'::uuid) ->> 'result';";
+  check('aprobar run club', await sql(approve, { role: 'service_role' }), 'approved');
+  check('run club publicado', await sql("select day_of_week || ' ' || start_time || ' ' || instagram_handle from public.recurring_sessions where title = 'Club Nocturno Prueba';"), '4 19:00:00 club.prueba');
+  check('aprobar dos veces no duplica', await sql(approve, { role: 'service_role' }), 'already_approved');
+  await checkFails('anon NO aprueba run clubs', () => sql(approve, { role: 'anon' }));
+}
+
 await db.close();
 
 if (failures) {

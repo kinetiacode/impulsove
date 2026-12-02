@@ -10,6 +10,11 @@ export interface PendingCandidate {
   review_token: string;
   matched_edition_id: string | null;
   payload: {
+    /** 'club' en los run clubs enviados por el formulario. */
+    kind?: string;
+    day_of_week?: number;
+    time?: string;
+    meeting_point?: string;
     title?: string;
     starts_at?: string;
     city?: string | null;
@@ -54,6 +59,15 @@ export function reviewUrl(baseUrl: string, token: string): string {
 
 function describe(c: PendingCandidate): { title: string; meta: string; kind: string } {
   const p = c.payload;
+  if (p.kind === 'club') {
+    const days = ['domingos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados'];
+    const when = ['Todos los', days[p.day_of_week ?? -1], p.time].filter(Boolean).join(' ');
+    return {
+      title: p.title?.trim() || 'Run club sin nombre',
+      meta: [when, p.meeting_point, p.city].filter(Boolean).join(' · '),
+      kind: 'Run club nuevo',
+    };
+  }
   const place = [p.venue_name, p.city].filter(Boolean).join(', ');
   const price = p.price_min_usd != null ? `desde $${p.price_min_usd}` : null;
   return {
