@@ -9,11 +9,13 @@ import { cn } from '@/lib/cn';
 import { IDLE } from '@/lib/form-state';
 
 const input =
-  'h-12 w-full rounded-xl border border-outline bg-lowest px-4 text-sm text-fg placeholder:text-muted outline-none transition-colors focus:border-primary';
+  'h-12 w-full min-w-0 max-w-full rounded-xl border border-outline bg-lowest px-4 text-sm text-fg placeholder:text-muted outline-none transition-colors focus:border-primary ' +
+  // iOS Safari da a fecha y hora un ancho propio que ignora w-full: sin la apariencia nativa respetan la columna.
+  '[&[type=date]]:appearance-none [&[type=time]]:appearance-none [&::-webkit-date-and-time-value]:text-left';
 
 function Field({ label, name, error, children, className }: { label: string; name: string; error?: string; children: ReactNode; className?: string }) {
   return (
-    <div className={cn('space-y-1.5', className)}>
+    <div className={cn('min-w-0 space-y-1.5', className)}>
       <label htmlFor={`pub-${name}`} className="font-display text-xs font-bold tracking-wide text-muted uppercase">
         {label}
       </label>
