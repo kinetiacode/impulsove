@@ -1,6 +1,7 @@
 'use server';
 
 import { publishSubmissionSchema, waitlistSchema } from '@impulsove/shared';
+import { headers } from 'next/headers';
 import type { FormState } from '@/lib/form-state';
 import { welcomeEmail } from '@/lib/emails';
 import { isDemoMode, siteUrl } from '@/lib/env';
@@ -63,6 +64,9 @@ export async function joinWaitlist(_prev: FormState, formData: FormData): Promis
     return { status: 'error', message: 'Revisa los datos del formulario.', fieldErrors: fieldErrors(parsed.error.issues), values: echo(formData) };
   }
   const { email, deviceOs, city } = parsed.data;
+  // País de la visita según Cloudflare ('XX' = desconocido, 'T1' = Tor).
+  const geo = (await headers()).get('cf-ipcountry')?.toUpperCase() ?? '';
+  const country = /^[A-Z]{2}$/.test(geo) && geo !== 'XX' ? geo : null;
 
   const db = supabase();
   if (!db) {
@@ -71,7 +75,7 @@ export async function joinWaitlist(_prev: FormState, formData: FormData): Promis
     return { status: 'success', message: '¡Listo! Te avisaremos apenas lancemos.' };
   }
 
-  const { data: isNew, error } = await db.rpc('join_waitlist', { p_email: email, p_device_os: deviceOs, p_city: city ?? null });
+  const { data: isNew, error } = await db.rpc('join_waitlist', { p_email: email, p_device_os: deviceOs, p_city: city ?? null, p_country: country });
   if (error) return { status: 'error', message: 'No pudimos registrarte. Inténtalo de nuevo en un momento.', values: echo(formData) };
   if (isNew) await sendWelcomeEmail(email, deviceOs);
   return {

@@ -54,7 +54,7 @@ export default function PrivacyPage() {
             <Section title="2. Qué datos usamos y para qué">
               <Table
                 rows={[
-                  ['Lista de espera (web)', 'Correo, tipo de teléfono (iPhone o Android) y ciudad opcional.', 'Avisarte del lanzamiento y decidir en qué plataformas publicar primero.'],
+                  ['Lista de espera (web)', 'Correo, tipo de teléfono (iPhone o Android), ciudad opcional y el país desde donde te inscribes (detectado automáticamente; no guardamos tu dirección IP).', 'Avisarte del lanzamiento y decidir en qué plataformas publicar primero.'],
                   ['Publicar un evento o sugerencia', 'Datos del evento y el contacto que nos dejes (correo o WhatsApp).', 'Verificar la información con el organizador antes de publicarla.'],
                   ['Reportar un error (app)', 'El mensaje y, si lo deseas, un contacto.', 'Corregir la información del evento.'],
                   ['Notificaciones push (app, opcional)', 'Un identificador aleatorio del dispositivo, el token de notificaciones, la ciudad y los deportes que elegiste.', 'Enviarte alertas de eventos de tu ciudad y deportes. No está asociado a tu nombre ni a tu correo.'],

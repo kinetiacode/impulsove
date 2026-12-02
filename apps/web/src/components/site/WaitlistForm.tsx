@@ -25,6 +25,11 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
       {/* Honeypot: invisible para personas, tentador para bots */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
+      <div className="space-y-1 px-1">
+        <p className="font-display text-base font-extrabold">Te avisamos cuando lancemos la app</p>
+        <p className="text-sm text-muted">Todavía no está publicada. Déjanos tu correo y te escribimos el día que llegue a la tienda de tu teléfono.</p>
+      </div>
+
       <div>
         <label htmlFor="wl-email" className="sr-only">Tu correo electrónico</label>
         <input
