@@ -153,7 +153,7 @@ function EditionDetail({ edition: e }: { edition: EditionCardRow }) {
           {/* Distancias y precios */}
           {e.races.length > 0 ? (
             <View style={{ gap: 10 }}>
-              <SectionTitle index="01" title="Distancias" />
+              <SectionTitle title="Distancias" />
               <View style={styles.races}>
                 {e.races.map((r) => (
                   <Surface key={r.id} style={[styles.race, { minWidth: (width - 32 - 20) / 3 }]}>
@@ -224,7 +224,7 @@ function EditionDetail({ edition: e }: { edition: EditionCardRow }) {
 
           {e.description ? (
             <View style={{ gap: 8 }}>
-              <SectionTitle index="02" title="Sobre el evento" />
+              <SectionTitle title="Sobre el evento" />
               <Text variant="bodyLg" tone="muted">{e.description}</Text>
             </View>
           ) : null}
@@ -276,10 +276,9 @@ function EditionDetail({ edition: e }: { edition: EditionCardRow }) {
   );
 }
 
-function SectionTitle({ index, title }: { index: string; title: string }) {
+function SectionTitle({ title }: { title: string }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
-      <Text variant="monoSm" tone="primary">{index} —</Text>
       <Text variant="headlineSm">{title}</Text>
     </View>
   );

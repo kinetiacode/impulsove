@@ -21,6 +21,7 @@ import {
   parseRetosEventPage,
   retosvenezuela,
 } from './adapters/retosvenezuela.ts';
+import { feveda, parseFeveda } from './adapters/feveda.ts';
 import { ADAPTERS } from './adapters/index.ts';
 import type { IngestDb, IngestSourceRow, UpsertResult } from './lib/db.ts';
 import { PoliteFetcher, RobotsDisallowedError, USER_AGENT } from './lib/http.ts';
@@ -507,5 +508,29 @@ describe('clasificación de deporte', () => {
   it('sin pistas claras NO asume running: va a otros', () => {
     assert.equal(guessSport('Concierto', null), 'otros');
     assert.equal(guessSport(), 'otros');
+  });
+});
+
+describe('adaptador feveda', () => {
+  it('lee solo las competencias futuras del JSON-LD', () => {
+    const events = parseFeveda(fixture('feveda-resultados.html'), '2026-12-02');
+    assert.equal(events.length, 1);
+    const [e] = events;
+    assert.match(e!.title, /Pasión Acuática 2026/);
+    assert.equal(e!.sport_guess, 'natacion');
+    assert.equal(e!.starts_at, '2026-12-08T00:00:00-04:00');
+    assert.deepEqual([e!.city, e!.state], ['Puerto Ordaz', 'Bolívar']);
+    assert.ok(e!.source_url.startsWith('https://feveda.org/'));
+  });
+  it('cada competencia tiene su propia URL', () => {
+    const events = parseFeveda(fixture('feveda-resultados.html'), '2026-01-01');
+    assert.ok(events.length >= 5);
+    assert.equal(new Set(events.map((e) => e.source_url)).size, events.length);
+  });
+  it('collect pide una sola página; sin datos no inventa eventos', async () => {
+    const f = fixtureFetcher({ 'https://feveda.org/resultados/': 'feveda-resultados.html' });
+    await feveda.collect(f, { today: TODAY });
+    assert.equal(f.calls.length, 1);
+    assert.deepEqual(parseFeveda('<html></html>', TODAY), []);
   });
 });

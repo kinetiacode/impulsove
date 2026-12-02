@@ -33,7 +33,7 @@ export default async function Home() {
           <Container className="relative grid grid-cols-1 items-center gap-14 pt-10 pb-20 lg:grid-cols-[1.15fr_0.85fr] lg:pt-20">
             <div className="min-w-0 space-y-7 text-center lg:text-left">
               <div className="rise" style={{ ['--rv-delay' as string]: '0ms' }}>
-                <SectionLabel index="00">Tu próximo impulso · 100 % gratis</SectionLabel>
+                <SectionLabel>Tu próximo impulso · 100 % gratis</SectionLabel>
               </div>
               <h1
                 className="rise font-display text-[44px] leading-[0.95] font-extrabold tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl"
@@ -132,7 +132,7 @@ export default async function Home() {
         <section id="como-funciona" className="scroll-mt-20 py-24">
           <Container>
             <div className="reveal max-w-2xl space-y-3 max-md:mx-auto max-md:text-center">
-              <SectionLabel index="01">Cómo funciona</SectionLabel>
+              <SectionLabel>Cómo funciona</SectionLabel>
               <h2 className="font-display text-4xl leading-none font-extrabold tracking-[-0.03em] sm:text-5xl">
                 Un calendario neutral para todo el deporte en Venezuela.
               </h2>
@@ -188,7 +188,7 @@ export default async function Home() {
             <Container>
               <div className="reveal flex flex-wrap items-end justify-between gap-4 max-md:flex-col max-md:items-center max-md:text-center">
                 <div className="space-y-3">
-                  <SectionLabel index="02">Próximos eventos</SectionLabel>
+                  <SectionLabel>Próximos eventos</SectionLabel>
                   <h2 className="font-display text-4xl leading-none font-extrabold tracking-[-0.03em]">Lo que viene en Venezuela</h2>
                 </div>
                 <StoreButtons />
@@ -203,7 +203,7 @@ export default async function Home() {
           <Glow className="top-20 -left-40 h-[500px] w-[600px]" intensity={0.1} />
           <Container className="relative grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr]">
             <div className="reveal min-w-0 space-y-6 max-lg:text-center lg:sticky lg:top-24 lg:self-start">
-              <SectionLabel index="03">Para organizadores</SectionLabel>
+              <SectionLabel>Para organizadores</SectionLabel>
               <h2 className="font-display text-4xl leading-none font-extrabold tracking-[-0.03em] sm:text-5xl">
                 ¿Organizas eventos deportivos o lideras un club?
               </h2>

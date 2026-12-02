@@ -21,10 +21,9 @@ export function Card({ className, interactive, ...rest }: ComponentProps<'div'> 
 }
 
 /** Etiqueta índice editorial: "01 — EXPLORA". */
-export function SectionLabel({ index, children, className }: { index?: string; children: ReactNode; className?: string }) {
+export function SectionLabel({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <p className={cn('font-mono text-xs font-medium tracking-[0.08em] text-primary uppercase', className)}>
-      {index ? <span className="text-primary">{index} — </span> : null}
       <span className="text-muted">{children}</span>
     </p>
   );

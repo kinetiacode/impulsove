@@ -62,7 +62,7 @@ export default function SettingsScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
       <ScrollView contentContainerStyle={{ paddingBottom: TAB_BAR_HEIGHT + insets.bottom + 24, gap: 24 }} showsVerticalScrollIndicator={false}>
-        <ScreenHeader eyebrow="05 — PREFERENCIAS" title="Ajustes" />
+        <ScreenHeader eyebrow="PREFERENCIAS" title="Ajustes" />
 
         <Group title="Alertas y preferencias">
           <Row icon={Bell} label="Notificaciones push" hint="Aperturas de inscripción y recordatorios">

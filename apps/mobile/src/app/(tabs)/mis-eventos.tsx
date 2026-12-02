@@ -62,7 +62,7 @@ export default function MyEventsScreen() {
   if (ids.length === 0) {
     return (
       <View style={{ flex: 1, backgroundColor: theme.colors.background }}>
-        <ScreenHeader eyebrow="04 — TU CALENDARIO" title="Mis Eventos" />
+        <ScreenHeader eyebrow="TU CALENDARIO" title="Mis Eventos" />
         <View style={{ flex: 1, justifyContent: 'center', paddingBottom: TAB_BAR_HEIGHT }}>
           <EmptyState
             icon={Bookmark}
@@ -82,7 +82,7 @@ export default function MyEventsScreen() {
       refreshControl={<RefreshControl refreshing={fresh.isRefetching} onRefresh={() => void fresh.refetch()} tintColor={theme.colors.primary} colors={[theme.colors.primary]} />}
       showsVerticalScrollIndicator={false}
     >
-      <ScreenHeader eyebrow="04 — TU CALENDARIO" title="Mis Eventos" />
+      <ScreenHeader eyebrow="TU CALENDARIO" title="Mis Eventos" />
 
       {next ? (
         <Animated.View entering={FadeInDown.duration(350)} style={{ paddingHorizontal: 16 }}>
@@ -107,7 +107,7 @@ export default function MyEventsScreen() {
 
       {upcoming.length > 0 ? (
         <View style={{ paddingHorizontal: 16, gap: 12 }}>
-          <SectionHeader index="01" title="Guardados" meta={`${upcoming.length}`} />
+          <SectionHeader title="Guardados" meta={`${upcoming.length}`} />
           {upcoming.map((e) => (
             <SavedRow key={e.id} edition={e} onAgendar={() => agendar(e)} onRemove={() => { toggle(e); toast('Quitado de Mis Eventos', 'info'); }} />
           ))}
@@ -127,7 +127,7 @@ export default function MyEventsScreen() {
 
       {past.length > 0 ? (
         <View style={{ paddingHorizontal: 16, gap: 12, opacity: 0.7 }}>
-          <SectionHeader index="02" title="Finalizados o cancelados" meta={`${past.length}`} />
+          <SectionHeader title="Finalizados o cancelados" meta={`${past.length}`} />
           {past.map((e) => (
             <SavedRow key={e.id} edition={e} finished onRemove={() => { toggle(e); toast('Quitado de Mis Eventos', 'info'); }} />
           ))}

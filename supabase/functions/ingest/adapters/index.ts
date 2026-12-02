@@ -1,4 +1,5 @@
 import type { Adapter } from '../lib/types.ts';
+import { feveda } from './feveda.ts';
 import { hipereventos } from './hipereventos.ts';
 import { retosvenezuela } from './retosvenezuela.ts';
 
@@ -9,4 +10,5 @@ import { retosvenezuela } from './retosvenezuela.ts';
 export const ADAPTERS: Record<string, Adapter> = {
   hipereventos,
   retosvenezuela,
+  feveda,
 };

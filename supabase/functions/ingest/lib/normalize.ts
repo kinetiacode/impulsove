@@ -96,6 +96,8 @@ const PLACES: [RegExp, string, string | null][] = [
   [/higuerote/i, 'Higuerote', 'Miranda'],
   [/lecher[ií]a/i, 'Lechería', 'Anzoátegui'],
   [/puerto la cruz/i, 'Puerto La Cruz', 'Anzoátegui'],
+  [/puerto cabello/i, 'Puerto Cabello', 'Carabobo'],
+  [/puerto ordaz|ciudad guayana/i, 'Puerto Ordaz', 'Bolívar'],
   [/valencia/i, 'Valencia', 'Carabobo'],
   [/maracay/i, 'Maracay', 'Aragua'],
   [/maracaibo/i, 'Maracaibo', 'Zulia'],

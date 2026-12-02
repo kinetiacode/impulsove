@@ -64,7 +64,6 @@ export default function OnboardingScreen() {
 
         <Animated.View entering={FadeInDown.delay(80).duration(400)} style={{ gap: 12 }}>
           <View style={styles.sectionTitle}>
-            <Text variant="monoSm" tone="primary">01 —</Text>
             <Text variant="headlineSm">Tu ciudad</Text>
           </View>
           <View style={styles.wrap}>
@@ -77,7 +76,6 @@ export default function OnboardingScreen() {
 
         <Animated.View entering={FadeInDown.delay(160).duration(400)} style={{ gap: 12 }}>
           <View style={styles.sectionTitle}>
-            <Text variant="monoSm" tone="primary">02 —</Text>
             <Text variant="headlineSm">Tus deportes</Text>
             <Text variant="bodySm" tone="muted">Puedes elegir varios</Text>
           </View>
