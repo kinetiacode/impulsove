@@ -36,22 +36,27 @@ Deno.serve(async (req: Request) => {
   }
 
   let only: string[] | undefined;
+  let notifyOnly = false;
   try {
     const body = await req.json();
     if (Array.isArray(body?.only)) only = body.only.filter((s: unknown): s is string => typeof s === 'string');
+    // Modo aviso: lo usa el trigger de "Publica tu evento" para mandar el correo en el acto, sin recorrer fuentes.
+    notifyOnly = body?.notify_only === true;
   } catch {
     // Cuerpo vacío o no-JSON → todas las fuentes.
   }
 
   const db = createRestDb(supabaseUrl, serviceKey);
-  const reports = await runIngest({
-    db,
-    fetcher: new PoliteFetcher(),
-    adapters: ADAPTERS,
-    today: caracasToday(),
-    only,
-  });
-  console.log(JSON.stringify({ event: 'ingest_run', reports }));
+  const reports = notifyOnly
+    ? []
+    : await runIngest({
+        db,
+        fetcher: new PoliteFetcher(),
+        adapters: ADAPTERS,
+        today: caracasToday(),
+        only,
+      });
+  console.log(JSON.stringify({ event: notifyOnly ? 'ingest_notify_only' : 'ingest_run', reports }));
 
   // Aviso al equipo (solo si el correo está configurado). Nunca rompe la ingesta.
   const notified = await notifyReviewers({ db, config: mailConfigFromEnv((k) => Deno.env.get(k)), reports });

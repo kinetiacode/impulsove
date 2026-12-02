@@ -29,6 +29,14 @@ interface Candidate {
     state?: string | null;
     registration_url?: string;
     source_url?: string;
+    /** Solo en envíos del formulario "Publica tu evento". */
+    from_submission?: boolean;
+    time_assumed?: boolean;
+    other_sport?: string;
+    organizer_name?: string;
+    instagram?: string;
+    contact?: string;
+    notes?: string;
     races?: { label: string; distance_km: number | null; price_usd: number | null; is_free: boolean }[];
   };
   source: { name: string } | null;
@@ -136,6 +144,17 @@ async function ReviewBody({ params, searchParams }: Props) {
               {p.registration_url} <ExternalLink size={14} aria-hidden />
             </a>
           </Row>
+        ) : null}
+        {!p.registration_url ? <Row label="Inscripción oficial">Sin enlace: se publicará sin botón de inscripción.</Row> : null}
+        {p.from_submission ? (
+          <>
+            {p.time_assumed ? <Row label="Hora">No la indicaron: se publicará a las 7:00 a.m.</Row> : null}
+            {p.other_sport ? <Row label="Deporte indicado">{p.other_sport}</Row> : null}
+            {p.organizer_name ? <Row label="Organizador">{p.organizer_name}</Row> : null}
+            {p.instagram ? <Row label="Instagram">@{p.instagram.replace(/^@/, '')}</Row> : null}
+            {p.contact ? <Row label="Contacto">{p.contact}</Row> : null}
+            {p.notes ? <Row label="Notas">{p.notes}</Row> : null}
+          </>
         ) : null}
         {c.matched ? (
           <Row label="Ya publicado como">

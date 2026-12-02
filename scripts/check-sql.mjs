@@ -277,6 +277,29 @@ for (const [who, opts] of [['anon', anon], ['authenticated', authed]]) {
   await checkFails(`${who} NO lee review_token`, () => sql('select review_token from public.ingest_candidates;', opts));
 }
 
+// --- "Publica tu evento" entra a la cola de revisión (migración 20261201000004) ---
+{
+  const anonRole = { role: 'anon' };
+  const payload = JSON.stringify({
+    kind: 'new_event', title: 'Carrera Vecinos 2099', sport: 'otro', otherSport: 'Patinaje', date: '2099-03-14',
+    city: 'Valencia', state: 'Carabobo', venue: 'Parque Fernando Peñalver', distances: '5K, 10 km', price: 'Desde $12,50',
+    registrationUrl: 'https://ejemplo.org/vecinos', organizerName: 'Club Vecinos',
+  });
+  await sql("insert into public.submissions (type, source, payload, contact_info) values ('new_event', 'web', '" + payload + "'::jsonb, 'club@ejemplo.org');", anonRole);
+  const cand = "select payload from public.ingest_candidates c join public.ingest_sources s on s.id = c.source_id where s.slug = 'comunidad'";
+  check('submission → candidato pendiente de la fuente comunidad', await sql("select count(*) || ' ' || min(c.status::text) from public.ingest_candidates c join public.ingest_sources s on s.id = c.source_id where s.slug = 'comunidad';"), '1 pending');
+  check('candidato: deporte "otro" pasa a otros', await sql(cand + " limit 1;").then(() => sql("select payload ->> 'sport_guess' from public.ingest_candidates c join public.ingest_sources s on s.id = c.source_id where s.slug = 'comunidad';")), 'otros');
+  check('candidato: fecha con hora asumida de Caracas', await sql("select payload ->> 'starts_at' || ' ' || (payload ->> 'time_assumed') from public.ingest_candidates c join public.ingest_sources s on s.id = c.source_id where s.slug = 'comunidad';"), '2099-03-14T07:00:00-04:00 true');
+  check('candidato: una modalidad por distancia con el precio', await sql("select string_agg((r ->> 'label') || '=' || (r ->> 'price_usd'), ' ' order by ord) from public.ingest_candidates c join public.ingest_sources s on s.id = c.source_id, jsonb_array_elements(c.payload -> 'races') with ordinality t(r, ord) where s.slug = 'comunidad';"), '5K=12.50 10K=12.50');
+  check('candidato: guarda contacto', await sql("select payload ->> 'contact' from public.ingest_candidates c join public.ingest_sources s on s.id = c.source_id where s.slug = 'comunidad';"), 'club@ejemplo.org');
+  const tok = await sql("select review_token from public.ingest_candidates c join public.ingest_sources s on s.id = c.source_id where s.slug = 'comunidad';");
+  check('aprobar candidato de comunidad publica la edición', await sql("select (public.ingest_approve_candidate('" + tok + "'::uuid)) ->> 'result';"), 'approved');
+  check('edición publicada con deporte otros', await sql("select s.slug from public.edition_cards ec join public.sports s on s.slug = ec.sport_slug where ec.title = 'Carrera Vecinos 2099';"), 'otros');
+  // Un envío con fecha rota no debe romper el formulario.
+  await sql("insert into public.submissions (type, source, payload) values ('new_event', 'web', '{\"kind\":\"new_event\",\"title\":\"X\",\"date\":\"no-es-fecha\"}'::jsonb);", anonRole);
+  check('envío con datos raros no rompe el formulario', await sql("select count(*) from public.submissions where payload ->> 'title' = 'X';"), '1');
+}
+
 await db.close();
 
 if (failures) {
