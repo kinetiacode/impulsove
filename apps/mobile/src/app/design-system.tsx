@@ -65,7 +65,7 @@ export default function DesignSystemScreen() {
 
         {/* Tipografía */}
         <View style={{ gap: 8 }}>
-          <SectionHeader index="01" title="Tipografía" />
+          <SectionHeader title="Tipografía" />
           <Text variant="headlineLg">Plus Jakarta Sans 800</Text>
           <Text variant="headlineMd">Titular medio · 22/28</Text>
           <Text variant="bodyLg">Instrument Sans para el cuerpo: legible en pantallas pequeñas y con datos móviles.</Text>
@@ -75,7 +75,7 @@ export default function DesignSystemScreen() {
 
         {/* Color */}
         <View style={{ gap: 12 }}>
-          <SectionHeader index="02" title="Deportes" meta={`${SPORT_LIST.length} colores`} />
+          <SectionHeader title="Deportes" meta={`${SPORT_LIST.length} colores`} />
           <View style={styles.wrap}>
             {SPORT_LIST.map((s) => {
               const Icon = sportIcon(s.slug);
@@ -94,7 +94,7 @@ export default function DesignSystemScreen() {
 
         {/* Chips */}
         <View style={{ gap: 12 }}>
-          <SectionHeader index="03" title="Chips y filtros" />
+          <SectionHeader title="Chips y filtros" />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
             {SPORT_LIST.map((s) => (
               <Chip
@@ -126,7 +126,7 @@ export default function DesignSystemScreen() {
 
         {/* Botones */}
         <View style={{ gap: 12 }}>
-          <SectionHeader index="04" title="Acciones" />
+          <SectionHeader title="Acciones" />
           <Button label="Inscribirme / Más info" trailingIcon={ExternalLink} onPress={() => undefined} fullWidth />
           <Button label="Compartir por WhatsApp" icon={Share2} variant="whatsapp" onPress={() => undefined} fullWidth />
           <View style={styles.row}>
@@ -150,7 +150,7 @@ export default function DesignSystemScreen() {
 
         {/* Tarjeta + countdown */}
         <View style={{ gap: 12 }}>
-          <SectionHeader index="05" title="Tarjetas" meta="portada generativa" />
+          <SectionHeader title="Tarjetas" meta="portada generativa" />
           <Surface accentBorder="rgba(255,90,31,0.35)">
             <SportCover sportSlug="running" seed="la-media-hipereventos-2026" style={{ height: 170 }}>
               <View style={styles.coverBadges}>
@@ -178,13 +178,13 @@ export default function DesignSystemScreen() {
 
         {/* Skeleton */}
         <View style={{ gap: 12 }}>
-          <SectionHeader index="06" title="Carga (shimmer)" />
+          <SectionHeader title="Carga (shimmer)" />
           <FeedSkeleton count={1} />
         </View>
 
         {/* Vacío */}
         <View style={{ gap: 12 }}>
-          <SectionHeader index="07" title="Estado vacío" />
+          <SectionHeader title="Estado vacío" />
           <Surface>
             <EmptyState
               icon={Bookmark}

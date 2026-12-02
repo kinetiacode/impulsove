@@ -106,7 +106,7 @@ export function FiltersSheet({ sheetRef, includeSports = true }: { sheetRef: Ref
         </PressableScale>
       </View>
       <BottomSheetScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 140, gap: 26 }}>
-        <Section index="01" title="Estado">
+        <Section title="Estado">
           <Chip size="sm" label="Todos" selected={local.states.length === 0} onPress={() => set({ states: [] })} />
           {STATE_OPTIONS.map((s) => (
             <Chip key={s} size="sm" label={s} selected={local.states.includes(s)} onPress={() => set({ states: toggle(local.states, s) })} />
@@ -114,7 +114,7 @@ export function FiltersSheet({ sheetRef, includeSports = true }: { sheetRef: Ref
         </Section>
 
         {includeSports ? (
-          <Section index="02" title="Deporte">
+          <Section title="Deporte">
             {SPORT_LIST.filter((s) => s.slug !== 'run-clubs').map((s) => (
               <Chip
                 key={s.slug}
@@ -130,7 +130,7 @@ export function FiltersSheet({ sheetRef, includeSports = true }: { sheetRef: Ref
           </Section>
         ) : null}
 
-        <Section index="03" title="Costo">
+        <Section title="Costo">
           <View style={[styles.segment, { backgroundColor: theme.colors.surfaceLowest, borderColor: theme.colors.outline }]}>
             {COST_OPTIONS.map((o) => {
               const active = local.cost === o.value;
@@ -152,7 +152,7 @@ export function FiltersSheet({ sheetRef, includeSports = true }: { sheetRef: Ref
           </View>
         </Section>
 
-        <Section index="04" title="Distancia">
+        <Section title="Distancia">
           {DISTANCE_BUCKETS.map((d) => (
             <Chip
               key={d.value}
@@ -164,7 +164,7 @@ export function FiltersSheet({ sheetRef, includeSports = true }: { sheetRef: Ref
           ))}
         </Section>
 
-        <Section index="05" title="Fecha">
+        <Section title="Fecha">
           {DATE_RANGES.map((d) => (
             <Chip key={d.value} size="sm" label={d.label} selected={local.dateRange === d.value} onPress={() => set({ dateRange: d.value as DateRange })} />
           ))}
@@ -174,11 +174,10 @@ export function FiltersSheet({ sheetRef, includeSports = true }: { sheetRef: Ref
   );
 }
 
-function Section({ index, title, children }: { index: string; title: string; children: React.ReactNode }) {
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <View style={{ gap: 12 }}>
       <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
-        <Text variant="monoSm" tone="primary">{index}</Text>
         <Text variant="titleMd">{title}</Text>
       </View>
       <View style={styles.wrap}>{children}</View>

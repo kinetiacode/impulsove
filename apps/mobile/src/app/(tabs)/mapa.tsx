@@ -1,5 +1,5 @@
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { formatShortDate, getCity, getCountdown, getSport, priceSummary, racesLabel, SPORT_LIST, type SportSlug } from '@impulsove/shared';
+import { countActiveFilters, formatShortDate, getCity, getCountdown, getSport, priceSummary, racesLabel, SPORT_LIST, type SportSlug } from '@impulsove/shared';
 import { ChevronRight, MapPinOff, SlidersHorizontal } from 'lucide-react-native';
 import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -75,7 +75,11 @@ export default function MapScreen() {
       {editions.isSuccess && editions.data.length === 0 ? (
         <View style={[styles.emptyWrap, { bottom: bottomInset + 16 }]}>
           <Surface level="elevated">
-            <EmptyState icon={MapPinOff} title="Sin eventos en el mapa" body="No hay eventos próximos con estos filtros." action={{ label: 'Quitar filtros de deporte', onPress: () => set({ sports: [] }) }} />
+            {countActiveFilters(filters) > 0 ? (
+              <EmptyState icon={MapPinOff} title="Sin eventos en el mapa" body="No hay eventos con ubicación para estos filtros." action={{ label: 'Quitar filtros de deporte', onPress: () => set({ sports: [] }) }} />
+            ) : (
+              <EmptyState icon={MapPinOff} title="Todavía no hay pines" body="Los eventos publicados aún no tienen ubicación exacta. Los encuentras en Explorar." />
+            )}
           </Surface>
         </View>
       ) : null}

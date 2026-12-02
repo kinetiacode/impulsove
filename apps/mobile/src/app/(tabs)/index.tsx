@@ -76,7 +76,6 @@ export default function ExploreScreen() {
       ) : null}
       <View style={{ paddingHorizontal: theme.spacing.page }}>
         <SectionHeader
-          index="01"
           title={filters.query ? 'Resultados' : 'Próximos eventos'}
           meta={count.data != null ? `${count.data} en ${cityLabel === 'Todo el país' ? 'Venezuela' : cityLabel}` : undefined}
         />

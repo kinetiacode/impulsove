@@ -36,7 +36,7 @@ export default function RunClubsScreen() {
 
   const header = (
     <View style={{ gap: 14, paddingBottom: 16 }}>
-      <ScreenHeader eyebrow="02 — COMUNIDAD" title="Run Clubs" subtitle="Entrena en comunidad cada semana, 100 % gratis." glowColor={lime} />
+      <ScreenHeader eyebrow="COMUNIDAD" title="Run Clubs" subtitle="Entrena en comunidad cada semana, 100 % gratis." glowColor={lime} />
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: 16 }}>
         <Chip size="sm" label="Todos" accent={lime} onAccent={theme.colors.onSecondary} selected={day == null} onPress={() => setDay(null)} />
         {DAY_ORDER.map((d) => (

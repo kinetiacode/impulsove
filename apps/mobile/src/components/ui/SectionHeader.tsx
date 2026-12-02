@@ -6,22 +6,16 @@ import { useTheme } from '@/theme';
 export interface SectionHeaderProps {
   title: string;
   /** Índice editorial en mono ("01"), estilo estudio. */
-  index?: string;
   /** Metadato a la derecha del título ("24 en Venezuela"). */
   meta?: string;
   action?: { label: string; onPress: () => void };
 }
 
-export function SectionHeader({ title, index, meta, action }: SectionHeaderProps) {
+export function SectionHeader({ title, meta, action }: SectionHeaderProps) {
   const theme = useTheme();
   return (
     <View style={styles.row}>
       <View style={{ flex: 1, gap: 2 }}>
-        {index ? (
-          <Text variant="monoSm" tone="primary">
-            {index} —
-          </Text>
-        ) : null}
         <View style={styles.titleRow}>
           <Text variant="headlineSm" accessibilityRole="header">
             {title}
