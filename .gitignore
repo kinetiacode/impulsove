@@ -35,3 +35,7 @@ supabase/.temp
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+
+# OpenNext / Cloudflare
+.open-next/
+.wrangler/
