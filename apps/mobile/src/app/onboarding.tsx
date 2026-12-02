@@ -50,21 +50,21 @@ export default function OnboardingScreen() {
           <AmbientGlow cy={0.2} intensity={0.2} />
           <View style={styles.brandRow}>
             <Text variant="titleMd">
-              Ruta<Text variant="titleMd" tone="primary">VE</Text>
+              impulso <Text variant="titleMd" tone="primary">VE</Text>
             </Text>
             <Text variant="monoSm" tone="muted">by Kinetia</Text>
           </View>
           <Text variant="displayMd" style={{ marginTop: 20 }}>
-            No te pierdas ni una carrera en <Text variant="displayMd" tone="primary">Venezuela</Text>
+            No te pierdas ningún evento deportivo en <Text variant="displayMd" tone="primary">Venezuela</Text>
           </Text>
           <Text variant="bodyLg" tone="muted" style={{ marginTop: 8 }}>
-            Elige tu ciudad y tus deportes para avisarte cuando abran inscripciones. Sin crear cuenta.
+            Elige los deportes que te interesan y, si quieres, una ciudad. Puedes cambiarlo cuando quieras. Sin crear cuenta.
           </Text>
         </Animated.View>
 
         <Animated.View entering={FadeInDown.delay(80).duration(400)} style={{ gap: 12 }}>
           <View style={styles.sectionTitle}>
-            <Text variant="headlineSm">Tu ciudad</Text>
+            <Text variant="headlineSm">¿Dónde quieres ver eventos?</Text>
           </View>
           <View style={styles.wrap}>
             {FEATURED_CITIES.map((c) => (

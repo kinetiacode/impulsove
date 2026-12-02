@@ -23,13 +23,13 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     supportsTablet: false,
     infoPlist: {
       NSLocationWhenInUseUsageDescription:
-        'Impulso VE usa tu ubicación solo para centrar el mapa y mostrarte carreras y run clubs cercanos.',
+        'Impulso VE usa tu ubicación solo para centrar el mapa y mostrarte eventos deportivos y run clubs cercanos.',
       NSCalendarsUsageDescription:
         'Necesitamos permiso para agendar esta carrera en tu calendario y avisarte antes del evento.',
       NSCalendarsFullAccessUsageDescription:
         'Necesitamos permiso para agendar esta carrera en tu calendario y avisarte antes del evento.',
       NSRemindersUsageDescription:
-        'Necesitamos permiso para crear recordatorios antes de tus carreras guardadas.',
+        'Necesitamos permiso para crear recordatorios antes de tus eventos guardados.',
       ITSAppUsesNonExemptEncryption: false,
     },
   },

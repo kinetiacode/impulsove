@@ -30,7 +30,7 @@ export function CitySheet({ sheetRef }: { sheetRef: RefObject<BottomSheetModal |
     >
       <BottomSheetView style={{ paddingHorizontal: 20, paddingBottom: insets.bottom + 16, gap: 4 }}>
         <Text variant="headlineMd" style={{ marginBottom: 12 }}>
-          ¿Dónde corres?
+          ¿Dónde quieres ver eventos?
         </Text>
         {options.map((o) => {
           const active = prefs.city === o.slug;

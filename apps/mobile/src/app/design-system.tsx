@@ -52,7 +52,7 @@ export default function DesignSystemScreen() {
           <AmbientGlow cy={0.1} />
           <Text variant="monoSm" tone="primary">00 — DESIGN SYSTEM</Text>
           <Text variant="displayMd" style={{ marginTop: 8 }}>
-            Ruta<Text variant="displayMd" tone="primary">VE</Text>
+            impulso <Text variant="displayMd" tone="primary">VE</Text>
           </Text>
           <Text variant="bodyLg" tone="muted" style={{ marginTop: 4 }}>
             Tokens, tipografía y componentes base. Oscuro deportivo por defecto.

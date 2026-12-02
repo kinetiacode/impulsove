@@ -91,7 +91,7 @@ export default function ExploreScreen() {
         <View style={[styles.row, { paddingHorizontal: theme.spacing.page }]}>
           <View style={{ flex: 1 }}>
             <Text variant="titleMd">
-              Ruta<Text variant="titleMd" tone="primary">VE</Text>
+              impulso <Text variant="titleMd" tone="primary">VE</Text>
               {isDemoMode ? <Text variant="monoSm" tone="tertiary">  · demo</Text> : null}
             </Text>
             <PressableScale
