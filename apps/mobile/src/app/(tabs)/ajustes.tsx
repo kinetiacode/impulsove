@@ -18,7 +18,7 @@ import {
 import { useRef, useState, type ReactNode } from 'react';
 import { ScrollView, Share, StyleSheet, Switch, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { CitySheet } from '@/components/events/CitySheet';
+import { PlaceSheet } from '@/components/events/PlaceSheet';
 import { SportsSheet } from '@/components/events/SportsSheet';
 import { useToast } from '@/components/feedback/Toast';
 import { ScreenHeader } from '@/components/layout/ScreenHeader';
@@ -34,7 +34,7 @@ export default function SettingsScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const toast = useToast();
-  const { prefs, update, cities, cityLabel } = usePreferences();
+  const { prefs, update, placeLabel } = usePreferences();
   const { preference, setPreference } = useThemePreference();
   const cityRef = useRef<BottomSheetModal>(null);
   const sportsRef = useRef<BottomSheetModal>(null);
@@ -44,16 +44,16 @@ export default function SettingsScreen() {
   async function togglePush(next: boolean) {
     if (!next) {
       update({ pushEnabled: false });
-      syncPushPreferences(false, cities, prefs.sports);
+      syncPushPreferences(false, prefs.states, prefs.sports);
       toast('Alertas desactivadas', 'info');
       return;
     }
     setPushBusy(true);
-    const result = await enablePush(cities, prefs.sports);
+    const result = await enablePush(prefs.states, prefs.sports);
     setPushBusy(false);
     if (result === 'enabled') {
       update({ pushEnabled: true });
-      toast('Alertas activadas para tu ciudad y deportes');
+      toast('Alertas activadas para tus estados y deportes');
     } else if (result === 'denied') toast('Activa las notificaciones de Impulso VE en los ajustes del teléfono', 'info');
     else if (result === 'unsupported') toast('Las alertas estarán disponibles en la versión de tienda', 'info');
     else toast('No pudimos activar las alertas. Inténtalo de nuevo', 'error');
@@ -75,7 +75,7 @@ export default function SettingsScreen() {
               accessibilityLabel="Notificaciones push"
             />
           </Row>
-          <Row icon={MapPin} label="Mi ciudad" hint={cityLabel} onPress={() => cityRef.current?.present()} />
+          <Row icon={MapPin} label="Dónde ver eventos" hint={placeLabel} onPress={() => cityRef.current?.present()} />
           <Row icon={Activity} label="Mis deportes" hint={sportsLabel} onPress={() => sportsRef.current?.present()} />
           <View style={styles.rowPad}>
             <View style={styles.rowHead}>
@@ -146,7 +146,7 @@ export default function SettingsScreen() {
         </Text>
       </ScrollView>
 
-      <CitySheet sheetRef={cityRef} />
+      <PlaceSheet sheetRef={cityRef} />
       <SportsSheet sheetRef={sportsRef} />
     </View>
   );

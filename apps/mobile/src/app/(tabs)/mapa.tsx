@@ -1,5 +1,5 @@
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { countActiveFilters, formatShortDate, getCity, getCountdown, getSport, priceSummary, racesLabel, SPORT_LIST, type SportSlug } from '@impulsove/shared';
+import { countActiveFilters, formatShortDate, FEATURED_CITIES, getCountdown, getSport, priceSummary, racesLabel, SPORT_LIST, type SportSlug } from '@impulsove/shared';
 import { ChevronRight, MapPinOff, SlidersHorizontal } from 'lucide-react-native';
 import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -26,7 +26,8 @@ export default function MapScreen() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const mapRef = useRef<EventsMapHandle>(null);
   const filtersRef = useRef<BottomSheetModal>(null);
-  const city = getCity(prefs.city);
+  // Con un solo estado elegido, el mapa arranca centrado en él.
+  const city = prefs.states.length === 1 ? FEATURED_CITIES.find((c) => (c.states as readonly string[]).includes(prefs.states[0]!)) : undefined;
   const selected = editions.data?.find((e) => e.id === selectedId) ?? null;
   const bottomInset = TAB_BAR_HEIGHT + insets.bottom;
   const counts = SPORT_LIST.reduce<Record<string, number>>((acc, s) => {
@@ -75,7 +76,7 @@ export default function MapScreen() {
       {editions.isSuccess && editions.data.length === 0 ? (
         <View style={[styles.emptyWrap, { bottom: bottomInset + 16 }]}>
           <Surface level="elevated">
-            {countActiveFilters(filters) > 0 ? (
+            {countActiveFilters(draft) > 0 ? (
               <EmptyState icon={MapPinOff} title="Sin eventos en el mapa" body="No hay eventos con ubicación para estos filtros." action={{ label: 'Quitar filtros de deporte', onPress: () => set({ sports: [] }) }} />
             ) : (
               <EmptyState icon={MapPinOff} title="Todavía no hay pines" body="Los eventos publicados aún no tienen ubicación exacta. Los encuentras en Explorar." />

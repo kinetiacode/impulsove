@@ -1,4 +1,4 @@
-import { FEATURED_CITIES, SPORT_LIST, type SportSlug } from '@impulsove/shared';
+import { SPORT_LIST, type SportSlug } from '@impulsove/shared';
 import { router } from 'expo-router';
 import { ArrowRight, BellRing, Check, MapPin } from 'lucide-react-native';
 import { useState } from 'react';
@@ -6,19 +6,22 @@ import { ScrollView, StyleSheet, Switch, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AmbientGlow, Button, Chip, PressableScale, sportIcon, Surface, Text, withAlpha } from '@/components/ui';
+import { useStateCounts } from '@/data';
 import { enablePush } from '@/lib/push';
 import { usePreferences } from '@/state/preferences';
 import { useTheme } from '@/theme';
 
 /**
- * Onboarding sin cuenta: ciudad + deportes favoritos + permiso de push explicado antes
+ * Onboarding sin cuenta: estados + deportes favoritos + permiso de push explicado antes
  * de que aparezca el diálogo del sistema. Todo queda en el teléfono.
  */
 export default function OnboardingScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { prefs, update } = usePreferences();
-  const [city, setCity] = useState(prefs.city === 'all' ? 'caracas' : prefs.city);
+  const [states, setStates] = useState<string[]>(prefs.states);
+  const stateCounts = useStateCounts();
+  const toggleState = (s: string) => setStates((prev) => (prev.includes(s) ? prev.filter((v) => v !== s) : [...prev, s]));
   const [sports, setSports] = useState<SportSlug[]>(prefs.sports.length ? prefs.sports : ['running']);
   const [wantsPush, setWantsPush] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -28,15 +31,14 @@ export default function OnboardingScreen() {
 
   async function finish() {
     setBusy(true);
-    const cities = city === 'all' ? [] : [city];
     let pushEnabled = false;
-    if (wantsPush) pushEnabled = (await enablePush(cities, sports)) === 'enabled';
-    update({ onboarded: true, city, sports, pushEnabled });
+    if (wantsPush) pushEnabled = (await enablePush(states, sports)) === 'enabled';
+    update({ onboarded: true, states, sports, pushEnabled });
     router.replace('/');
   }
 
   function skip() {
-    update({ onboarded: true, city: 'all', sports: [], pushEnabled: false });
+    update({ onboarded: true, states: [], sports: [], pushEnabled: false });
     router.replace('/');
   }
 
@@ -58,7 +60,7 @@ export default function OnboardingScreen() {
             No te pierdas ningún evento deportivo en <Text variant="displayMd" tone="primary">Venezuela</Text>
           </Text>
           <Text variant="bodyLg" tone="muted" style={{ marginTop: 8 }}>
-            Elige los deportes que te interesan y, si quieres, una ciudad. Puedes cambiarlo cuando quieras. Sin crear cuenta.
+            Elige los deportes que te interesan y, si quieres, tus estados. Puedes cambiarlo cuando quieras. Sin crear cuenta.
           </Text>
         </Animated.View>
 
@@ -67,10 +69,10 @@ export default function OnboardingScreen() {
             <Text variant="headlineSm">¿Dónde quieres ver eventos?</Text>
           </View>
           <View style={styles.wrap}>
-            {FEATURED_CITIES.map((c) => (
-              <Chip key={c.slug} label={c.name} icon={MapPin} selected={city === c.slug} onPress={() => setCity(c.slug)} />
+            <Chip label="Todo el país" selected={states.length === 0} onPress={() => setStates([])} />
+            {(stateCounts.data ?? []).map((o) => (
+              <Chip key={o.state} label={o.state} icon={MapPin} selected={states.includes(o.state)} onPress={() => toggleState(o.state)} />
             ))}
-            <Chip label="Todo el país" selected={city === 'all'} onPress={() => setCity('all')} />
           </View>
         </Animated.View>
 
@@ -119,7 +121,7 @@ export default function OnboardingScreen() {
             <View style={{ flex: 1, gap: 2 }}>
               <Text variant="titleMd">Avísame de nuevos eventos</Text>
               <Text variant="bodySm" tone="muted">
-                Solo de tu ciudad y deportes: aperturas de inscripción y recordatorios. Puedes cambiarlo en Ajustes.
+                Solo de tus estados y deportes: aperturas de inscripción y recordatorios. Puedes cambiarlo en Ajustes.
               </Text>
             </View>
             <Switch

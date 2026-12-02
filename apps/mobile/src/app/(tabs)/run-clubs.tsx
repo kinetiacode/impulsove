@@ -1,4 +1,4 @@
-import { caracasParts, statesForCities, WEEKDAYS_SHORT, type RunClubCardRow } from '@impulsove/shared';
+import { caracasParts, WEEKDAYS_SHORT, type RunClubCardRow } from '@impulsove/shared';
 import { FlashList } from '@shopify/flash-list';
 import { router } from 'expo-router';
 import { Globe2, PlusCircle, Users } from 'lucide-react-native';
@@ -21,15 +21,15 @@ export default function RunClubsScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const lime = theme.colors.secondary;
-  const { cities, cityLabel } = usePreferences();
+  const { prefs, placeLabel } = usePreferences();
   const clubs = useRunClubs();
   const today = caracasParts(new Date()).weekday;
   const [day, setDay] = useState<number | null>(null);
-  const [nationwide, setNationwide] = useState(cities.length === 0);
+  const [nationwide, setNationwide] = useState(prefs.states.length === 0);
 
-  const states = useMemo(() => (nationwide ? [] : statesForCities(cities)), [nationwide, cities]);
+  const states = useMemo(() => (nationwide ? [] : prefs.states), [nationwide, prefs.states]);
   const rows = useMemo(() => {
-    const list = (clubs.data ?? []).filter((c) => (states.length ? states.includes(c.state as never) : true) && (day == null || c.day_of_week === day));
+    const list = (clubs.data ?? []).filter((c) => (states.length ? states.includes(c.state) : true) && (day == null || c.day_of_week === day));
     // Primero la sesión más cercana a hoy.
     return list.sort((a, b) => (a.day_of_week - today + 7) % 7 - (b.day_of_week - today + 7) % 7 || a.start_time.localeCompare(b.start_time));
   }, [clubs.data, states, day, today]);
@@ -51,9 +51,9 @@ export default function RunClubsScreen() {
           />
         ))}
       </ScrollView>
-      {cities.length > 0 ? (
+      {prefs.states.length > 0 ? (
         <View style={{ flexDirection: 'row', gap: 8, paddingHorizontal: 16 }}>
-          <Chip size="sm" label={`Solo ${cityLabel}`} selected={!nationwide} onPress={() => setNationwide(false)} />
+          <Chip size="sm" label={`Solo ${placeLabel}`} selected={!nationwide} onPress={() => setNationwide(false)} />
           <Chip size="sm" label="Todo el país" icon={Globe2} selected={nationwide} onPress={() => setNationwide(true)} />
         </View>
       ) : null}
@@ -115,7 +115,7 @@ export default function RunClubsScreen() {
               icon={Users}
               accent={lime}
               title={day == null ? 'Aún no hay run clubs aquí' : `Sin run clubs los ${WEEKDAYS_SHORT[day]?.toLowerCase()}`}
-              body={nationwide ? 'Prueba con otro día de la semana.' : `Mira los run clubs de todo el país o sugiere uno de ${cityLabel}.`}
+              body={nationwide ? 'Prueba con otro día de la semana.' : `Mira los run clubs de todo el país o sugiere uno de ${placeLabel}.`}
               action={nationwide ? { label: 'Ver todos los días', onPress: () => setDay(null) } : { label: 'Ver todo el país', onPress: () => setNationwide(true) }}
             />
           }

@@ -6,7 +6,7 @@ import { ChevronDown, MapPin, Search, SearchX, SlidersHorizontal, X } from 'luci
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, TextInput, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { CitySheet } from '@/components/events/CitySheet';
+import { PlaceSheet } from '@/components/events/PlaceSheet';
 import { EventCard } from '@/components/events/EventCard';
 import { FeaturedCard } from '@/components/events/FeaturedCard';
 import { FiltersSheet } from '@/components/events/FiltersSheet';
@@ -35,7 +35,7 @@ export default function ExploreScreen() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const { filters, draft, set, reset } = useFilters();
-  const { cityLabel } = usePreferences();
+  const { placeLabel } = usePreferences();
   const filtersRef = useRef<BottomSheetModal>(null);
   const cityRef = useRef<BottomSheetModal>(null);
 
@@ -77,7 +77,7 @@ export default function ExploreScreen() {
       <View style={{ paddingHorizontal: theme.spacing.page }}>
         <SectionHeader
           title={filters.query ? 'Resultados' : 'Próximos eventos'}
-          meta={count.data != null ? `${count.data} en ${cityLabel === 'Todo el país' ? 'Venezuela' : cityLabel}` : undefined}
+          meta={count.data != null ? `${count.data} en ${placeLabel === 'Todo el país' ? 'Venezuela' : placeLabel}` : undefined}
         />
       </View>
     </View>
@@ -97,11 +97,11 @@ export default function ExploreScreen() {
             <PressableScale
               onPress={() => cityRef.current?.present()}
               style={styles.cityBtn}
-              accessibilityLabel={`Ciudad activa: ${cityLabel}. Cambiar ciudad`}
+              accessibilityLabel={`Viendo eventos de: ${placeLabel}. Cambiar lugar`}
               hitSlop={8}
             >
               <MapPin size={16} color={theme.colors.primary} strokeWidth={2.5} />
-              <Text variant="headlineSm">{cityLabel}</Text>
+              <Text variant="headlineSm">{placeLabel}</Text>
               <ChevronDown size={18} color={theme.colors.onSurfaceMuted} strokeWidth={2.5} />
             </PressableScale>
           </View>
@@ -205,7 +205,7 @@ export default function ExploreScreen() {
       )}
 
       <FiltersSheet sheetRef={filtersRef} />
-      <CitySheet sheetRef={cityRef} />
+      <PlaceSheet sheetRef={cityRef} />
     </View>
   );
 }
