@@ -1,4 +1,4 @@
-import { motion } from '@rutave/shared';
+import { motion } from '@impulsove/shared';
 import type { ReactNode } from 'react';
 import { Pressable, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';

@@ -16,7 +16,7 @@ const variants: Record<ButtonVariant, string> = {
   secondary: 'bg-secondary text-on-secondary border-secondary hover:brightness-105',
   whatsapp: 'bg-whatsapp text-[#0D0F12] border-whatsapp hover:brightness-105',
   surface: 'bg-elevated text-fg border-hairline hover:border-outline-strong',
-  outline: 'bg-transparent text-fg border-outline-strong hover:border-fg/40 hover:bg-white/[0.03]',
+  outline: 'bg-transparent text-fg border-outline-strong hover:border-fg/40 hover:bg-fg/[0.04]',
   ghost: 'bg-transparent text-primary border-transparent hover:bg-primary/10',
 };
 

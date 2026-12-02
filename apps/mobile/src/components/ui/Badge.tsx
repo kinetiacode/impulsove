@@ -1,4 +1,4 @@
-import { getSport, hexToRgba } from '@rutave/shared';
+import { getSport, hexToRgba } from '@impulsove/shared';
 import { Flame, type LucideIcon } from 'lucide-react-native';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { useTheme } from '@/theme';

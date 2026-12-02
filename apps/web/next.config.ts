@@ -3,8 +3,8 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  // @rutave/shared se consume como fuente TypeScript (sin build propio).
-  transpilePackages: ['@rutave/shared'],
+  // @impulsove/shared se consume como fuente TypeScript (sin build propio).
+  transpilePackages: ['@impulsove/shared'],
   typedRoutes: true,
   poweredByHeader: false,
   turbopack: {

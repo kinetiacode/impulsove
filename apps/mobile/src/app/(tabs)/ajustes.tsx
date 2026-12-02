@@ -1,5 +1,5 @@
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { buildAppShareMessage, getSport, KINETIA_URL } from '@rutave/shared';
+import { buildAppShareMessage, getSport, KINETIA_URL } from '@impulsove/shared';
 import * as Application from 'expo-application';
 import { router } from 'expo-router';
 import {
@@ -54,7 +54,7 @@ export default function SettingsScreen() {
     if (result === 'enabled') {
       update({ pushEnabled: true });
       toast('Alertas activadas para tu ciudad y deportes');
-    } else if (result === 'denied') toast('Activa las notificaciones de RutaVE en los ajustes del teléfono', 'info');
+    } else if (result === 'denied') toast('Activa las notificaciones de Impulso VE en los ajustes del teléfono', 'info');
     else if (result === 'unsupported') toast('Las alertas estarán disponibles en la versión de tienda', 'info');
     else toast('No pudimos activar las alertas. Inténtalo de nuevo', 'error');
   }
@@ -128,7 +128,7 @@ export default function SettingsScreen() {
         </Group>
 
         {/* Sello Kinetia */}
-        <PressableScale onPress={() => openInAppBrowser(KINETIA_URL)} style={{ paddingHorizontal: 16 }} accessibilityRole="link" accessibilityLabel="Conoce Kinetia, creadores de RutaVE">
+        <PressableScale onPress={() => openInAppBrowser(KINETIA_URL)} style={{ paddingHorizontal: 16 }} accessibilityRole="link" accessibilityLabel="Conoce Kinetia, creadores de Impulso VE">
           <Surface level="elevated" style={styles.kinetia}>
             <AmbientGlow intensity={0.2} cx={0.85} cy={0.1} bleed={0} />
             <Text variant="labelSm" tone="muted">Diseñado y desarrollado por</Text>
@@ -142,7 +142,7 @@ export default function SettingsScreen() {
         </PressableScale>
 
         <Text variant="monoSm" tone="muted" align="center">
-          RutaVE v{Application.nativeApplicationVersion ?? '0.1.0'}
+          Impulso VE v{Application.nativeApplicationVersion ?? '0.1.0'}
         </Text>
       </ScrollView>
 

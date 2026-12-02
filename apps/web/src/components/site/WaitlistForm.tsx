@@ -1,6 +1,6 @@
 'use client';
 
-import { FEATURED_CITIES } from '@rutave/shared';
+import { FEATURED_CITIES } from '@impulsove/shared';
 import { Apple, CheckCircle2, Smartphone } from 'lucide-react';
 import { useActionState, useState } from 'react';
 import { joinWaitlist } from '@/app/actions';
@@ -21,7 +21,7 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
         <CheckCircle2 className="shrink-0 text-secondary" size={28} aria-hidden />
         <div>
           <p className="font-display font-bold">{state.message}</p>
-          <p className="text-sm text-muted">Mientras tanto, comparte RutaVE con tu grupo de running.</p>
+          <p className="text-sm text-muted">Mientras tanto, comparte Impulso VE con tu grupo de running.</p>
         </div>
       </div>
     );

@@ -2,7 +2,7 @@
 
 Ingesta **diaria** de eventos desde webs públicas de promotoras → cola de revisión
 `ingest_candidates`. **Nunca publica**: aprobar un candidato y crear/actualizar la edición es un
-paso humano. Fuentes y criterios: [`design/fuentes-ingesta.md`](../../../design/fuentes-ingesta.md).
+paso humano (enlace del correo → botón Aprobar/Rechazar). Fuentes y criterios: [`design/fuentes-ingesta.md`](../../../design/fuentes-ingesta.md).
 
 ```
 index.ts                 Deno.serve: auth + runIngest (único archivo que usa APIs de Deno)
@@ -11,6 +11,7 @@ lib/robots.ts            Parser RFC 9309 (grupos, Allow/Disallow, * y $)
 lib/normalize.ts         Fechas en America/Caracas, distancias, USD, deporte/ciudad sugeridos, hash SHA-256
 lib/run.ts               Recorre fuentes habilitadas, hashea y llama a ingest_upsert_candidate
 lib/db.ts                PostgREST con la clave de servicio (sin dependencias)
+lib/notify.ts            Correo resumen (Resend) con enlaces de revisión; marca los candidatos avisados
 adapters/hipereventos.ts JSON Inertia (`data-page`) del listado + fichas
 adapters/retosvenezuela.ts Calendario por pestañas + banners con `data-end-date` + fichas WooCommerce
 fixtures/                HTML real reducido (2026-11-22) para tests sin red
@@ -87,18 +88,51 @@ jobs:
             -H "Content-Type: application/json" -d '{"trigger":"github"}'
 ```
 
-## Revisar la cola
+## Revisar la cola: aviso por correo + aprobar/rechazar
+
+Tras cada corrida la función envía **un correo resumen** al buzón del equipo con un enlace por evento
+nuevo o cambiado (y avisa si alguna fuente falló). El enlace abre `/admin/revision/<token>` en la web:
+muestra fecha, lugar, modalidades y el enlace oficial, y tiene dos botones, **Aprobar y publicar** y
+**Rechazar**. Abrir el enlace nunca decide nada (solo el botón, por POST).
+
+- **Aprobar** (`ingest_approve_candidate`): crea evento + edición + modalidades (+ sede si hay ciudad
+  y estado) y la publica; si el candidato coincide con una edición existente, la **actualiza** y la
+  re-verifica. Sin deporte reconocido o con fecha inválida no publica y lo avisa.
+- **Rechazar** (`ingest_reject_candidate`): lo descarta para siempre aunque la fuente cambie.
+- Ambas son idempotentes: si dos personas pulsan, la segunda ve el resultado de la primera.
+- El token es un uuid aleatorio por candidato (`ingest_candidates.review_token`); quien tenga el correo
+  puede decidir, así que el buzón debe ser el del equipo. Para invalidar un enlace:
+  `update ingest_candidates set review_token = gen_random_uuid() where id = '…';`
+- Cada candidato se avisa una sola vez (`notified_at`); si la fuente lo cambia, se avisa de nuevo.
+  Máximo 25 por correo: el resto queda pendiente para el siguiente.
+
+### Configuración
+
+Secretos de la Edge Function (`supabase secrets set …`):
+
+| Variable | Qué es |
+|---|---|
+| `RESEND_API_KEY` | Clave de Resend |
+| `RESEND_FROM` | Remitente con dominio verificado en Resend, p. ej. `Impulso VE <avisos@tudominio>` |
+| `REVIEW_EMAIL_TO` | Correo(s) del equipo, separados por coma |
+| `REVIEW_BASE_URL` | URL pública de la web, p. ej. `https://impulsove.com` |
+
+Si falta alguna, la ingesta funciona igual pero **no avisa** (queda registrado en los logs).
+En la web (`apps/web`, solo servidor): `SUPABASE_SERVICE_ROLE_KEY` (sin prefijo `NEXT_PUBLIC_`) y
+`NEXT_PUBLIC_SUPABASE_URL`. Sin la clave, la página de revisión muestra un aviso de configuración.
+
+### Alternativa manual (dashboard de Supabase)
 
 ```sql
 select id, payload->>'title' as title, payload->>'starts_at' as starts_at,
        payload->>'registration_url' as url, matched_edition_id, status
 from ingest_candidates where status = 'pending' order by (payload->>'starts_at');
 
-update ingest_candidates set status = 'approved', reviewed_at = now() where id = '…';
+select ingest_approve_candidate(review_token) from ingest_candidates where id = '…';
+select ingest_reject_candidate(review_token)  from ingest_candidates where id = '…';
 ```
 
-Aprobar **no** crea la edición: el revisor la carga/actualiza en `events` / `event_editions` /
-`event_races` verificando los datos en la web oficial.
+Verifica siempre los datos en la web oficial antes de aprobar.
 
 ## Añadir una fuente
 

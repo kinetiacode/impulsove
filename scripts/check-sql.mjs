@@ -200,6 +200,83 @@ await db.exec('grant select on public.ingest_candidates to anon;');
 check('grant accidental: RLS sigue ocultando filas', await sql('select count(*) from public.ingest_candidates;', anon), 0);
 await db.exec('revoke select on public.ingest_candidates from anon;');
 
+// --- Revisión por enlace: aprobar / rechazar por token (migración ..._ingest_review) ---
+const reviewPayload = (extra = {}) =>
+  JSON.stringify({
+    title: 'Gran Fondo Los Andes 2030',
+    sport_guess: 'ciclismo',
+    starts_at: '2030-03-09T06:30:00-04:00',
+    venue_name: 'Plaza Bolívar de Mérida',
+    city: 'Mérida',
+    state: 'Mérida',
+    // URL oficial distinta por título: si no, el emparejamiento lo trataría como la misma edición.
+    registration_url: `https://ejemplo.org/${encodeURIComponent(extra.title ?? 'gran-fondo')}`,
+    races: [
+      { label: '60K', distance_km: 60, price_usd: 25, is_free: false },
+      { label: 'Recreativa', distance_km: 20, price_usd: null, is_free: true },
+    ],
+    ...extra,
+  });
+const reviewHash = (n) => String(n).repeat(64).slice(0, 64);
+async function newCandidate(n, payload) {
+  const url = `https://ejemplo.org/candidato-${n}`;
+  await sql(`select public.ingest_upsert_candidate('hipereventos', '${url}', '${reviewHash(n)}', '${payload.replace(/'/g, "''")}'::jsonb);`, svc);
+  return await sql(`select review_token from public.ingest_candidates where source_url = '${url}';`, svc);
+}
+const call = async (fn, token) => JSON.parse(await sql(`select public.${fn}('${token}'::uuid)::text;`, svc));
+
+const tNew = await newCandidate(1, reviewPayload());
+check('candidato nuevo sin avisar', await sql(`select notified_at is null from public.ingest_candidates where review_token = '${tNew}';`, svc), 't');
+const approved = await call('ingest_approve_candidate', tNew);
+check('aprobar crea la edición', approved.result + ':' + approved.created, 'approved:true');
+check('slug de la edición', approved.slug, 'gran-fondo-los-andes-2030');
+check('edición publicada con sede', await sql(`select status || ':' || (venue_id is not null) from public.event_editions where slug = 'gran-fondo-los-andes-2030';`, svc), 'published:true');
+check('modalidades creadas', await sql(`select count(*) from public.event_races r join public.event_editions e on e.id = r.edition_id where e.slug = 'gran-fondo-los-andes-2030';`, svc), 2);
+check('modalidad gratis sin precio', await sql(`select bool_and(is_free and price_usd is null) from public.event_races r join public.event_editions e on e.id = r.edition_id where e.slug = 'gran-fondo-los-andes-2030' and r.label = 'Recreativa';`, svc), 't');
+check('aparece en edition_cards (landing y app)', await sql(`select count(*) from public.edition_cards where slug = 'gran-fondo-los-andes-2030';`, svc), 1);
+check('aprobar dos veces es idempotente', (await call('ingest_approve_candidate', tNew)).result, 'already_approved');
+check('no se puede rechazar lo aprobado', (await call('ingest_reject_candidate', tNew)).result, 'already_approved');
+check('no se duplica la edición', await sql(`select count(*) from public.event_editions where slug like 'gran-fondo-los-andes-2030%';`, svc), 1);
+
+const tRej = await newCandidate(2, reviewPayload({ title: 'Evento Que No Va' }));
+check('rechazar', (await call('ingest_reject_candidate', tRej)).result, 'rejected');
+check('rechazar dos veces es idempotente', (await call('ingest_reject_candidate', tRej)).result, 'already_rejected');
+check('rechazado no se puede aprobar', (await call('ingest_approve_candidate', tRej)).result, 'already_rejected');
+check('rechazado no crea nada', await sql(`select count(*) from public.event_editions where title = 'Evento Que No Va';`, svc), 0);
+
+const tNoSport = await newCandidate(3, reviewPayload({ title: 'Sin Deporte', sport_guess: null }));
+check('sin deporte no se publica', (await call('ingest_approve_candidate', tNoSport)).result, 'needs_sport');
+check('sin deporte sigue pendiente', await sql(`select status from public.ingest_candidates where review_token = '${tNoSport}';`, svc), 'pending');
+
+const tBad = await newCandidate(4, reviewPayload({ title: 'Fecha Mala' }));
+await sql(`update public.ingest_candidates set payload = jsonb_set(payload, '{starts_at}', '"no-es-fecha"') where review_token = '${tBad}';`, svc);
+check('fecha inválida no se publica', (await call('ingest_approve_candidate', tBad)).result, 'invalid');
+check('token desconocido', (await call('ingest_approve_candidate', '00000000-0000-4000-8000-000000000000')).result, 'not_found');
+
+// Candidato que coincide con una edición existente (misma URL oficial): actualiza, no duplica.
+const existing = (await sql(`select registration_url from public.event_editions where registration_url is not null order by starts_at limit 1;`, svc));
+const before = await sql('select count(*) from public.event_editions;', svc);
+const tUpd = await newCandidate(5, reviewPayload({ title: 'Titulo Actualizado Por La Fuente', registration_url: existing }));
+const upd = await call('ingest_approve_candidate', tUpd);
+check('coincidencia actualiza la edición existente', upd.result + ':' + upd.created, 'approved:false');
+check('actualizar no crea ediciones', await sql('select count(*) from public.event_editions;', svc), before);
+check('edición actualizada', await sql(`select count(*) from public.event_editions where title = 'Titulo Actualizado Por La Fuente' and registration_url = '${existing}';`, svc), 1);
+
+// Si la fuente cambia un candidato ya avisado, se vuelve a avisar.
+const tNote = await newCandidate(6, reviewPayload({ title: 'Para Avisar' }));
+await sql(`update public.ingest_candidates set notified_at = now() where review_token = '${tNote}';`, svc);
+await sql(
+  `select public.ingest_upsert_candidate('hipereventos', 'https://ejemplo.org/candidato-6', '${'c'.repeat(64)}', '${reviewPayload({ title: 'Para Avisar (cambió)' }).replace(/'/g, "''")}'::jsonb);`,
+  svc,
+);
+check('cambio en la fuente vuelve a avisar', await sql(`select notified_at is null from public.ingest_candidates where review_token = '${tNote}';`, svc), 't');
+
+for (const [who, opts] of [['anon', anon], ['authenticated', authed]]) {
+  await checkFails(`${who} NO aprueba por token`, () => sql(`select public.ingest_approve_candidate('${tNoSport}'::uuid);`, opts));
+  await checkFails(`${who} NO rechaza por token`, () => sql(`select public.ingest_reject_candidate('${tNoSport}'::uuid);`, opts));
+  await checkFails(`${who} NO lee review_token`, () => sql('select review_token from public.ingest_candidates;', opts));
+}
+
 await db.close();
 
 if (failures) {

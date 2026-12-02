@@ -1,6 +1,6 @@
 'use client';
 
-import { caracasParts, formatVerified, MONTHS_SHORT } from '@rutave/shared';
+import { caracasParts, formatVerified, MONTHS_SHORT } from '@impulsove/shared';
 import { useNow } from '@/lib/use-now';
 
 /**

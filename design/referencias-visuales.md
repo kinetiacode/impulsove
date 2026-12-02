@@ -11,7 +11,7 @@
 - Bloques editoriales: título grande + metadatos pequeños en columnas, acento amarillo/lima sobre negro.
 - Bento grids y mockups de producto en contexto; portadas tipo póster con títulos de 2–3 palabras.
 
-## Qué aplicamos a RutaVE
+## Qué aplicamos a Impulso VE
 1. **Números como protagonistas:** countdown y fechas en Red Hat Mono a gran tamaño (estilo "03").
 2. **Etiquetas índice/meta** en mono pequeño y mayúsculas (`01 — EXPLORA`, `29 NOV · 6:00`).
 3. **Glow y textura de grano** sutil sobre el naranja `#FF5A1F` (eco de las texturas de fuego de Moxen) sin usar fotos de terceros.

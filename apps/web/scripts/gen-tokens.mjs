@@ -1,5 +1,5 @@
 /**
- * Genera src/styles/tokens.css desde @rutave/shared/tokens (fuente única de diseño).
+ * Genera src/styles/tokens.css desde @impulsove/shared/tokens (fuente única de diseño).
  * Node ≥ 22.18 ejecuta TypeScript con type stripping, así que importamos el .ts directamente.
  * Se ejecuta en predev / prebuild.
  */

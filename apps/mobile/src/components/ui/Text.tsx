@@ -1,4 +1,4 @@
-import { typography, type TypographyVariant } from '@rutave/shared';
+import { typography, type TypographyVariant } from '@impulsove/shared';
 import { Text as RNText, type TextProps as RNTextProps, type TextStyle } from 'react-native';
 import { fontFamilyFor, useTheme, type Theme } from '@/theme';
 

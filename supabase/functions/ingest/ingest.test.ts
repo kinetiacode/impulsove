@@ -32,8 +32,9 @@ import {
   parseUsd,
   stableStringify,
 } from './lib/normalize.ts';
+import { buildReviewEmail, mailConfigFromEnv, MAX_PER_EMAIL, notifyReviewers, type PendingCandidate } from './lib/notify.ts';
 import { parseRobots } from './lib/robots.ts';
-import { runIngest } from './lib/run.ts';
+import { runIngest, type SourceReport } from './lib/run.ts';
 import type { Fetcher, NormalizedEvent } from './lib/types.ts';
 
 const fixture = (name: string) => readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8');
@@ -388,5 +389,93 @@ describe('runIngest', () => {
     const reports = await runIngest({ db, fetcher: fixtureFetcher({}), adapters: ADAPTERS, today: TODAY });
     assert.equal(reports[0]!.ok, false);
     assert.match(runs.hipereventos!, /^error: HTTP 404/);
+  });
+});
+
+describe('aviso por correo', () => {
+  const cand = (n: number, extra: Partial<PendingCandidate> = {}): PendingCandidate => ({
+    id: `id-${n}`,
+    review_token: `00000000-0000-4000-8000-00000000000${n}`,
+    matched_edition_id: null,
+    payload: { title: `Evento <${n}>`, starts_at: '2026-12-06T06:00:00-04:00', city: 'Caracas', price_min_usd: 25 },
+    source: { name: 'Hipereventos' },
+    ...extra,
+  });
+  const ok = (source: string): SourceReport => ({ source, ok: true, found: 1, counts: { inserted: 1, duplicate: 0, unchanged: 0, updated: 0 } });
+  const bad = (source: string): SourceReport => ({ source, ok: false, found: 0, counts: { inserted: 0, duplicate: 0, unchanged: 0, updated: 0 }, error: 'HTTP 500' });
+  const BASE = 'https://impulsove.example/';
+
+  it('sin candidatos ni errores no hay correo', () => {
+    assert.equal(buildReviewEmail({ candidates: [], baseUrl: BASE, reports: [ok('hipereventos')] }), null);
+  });
+
+  it('un enlace de revisión por evento, con el HTML escapado', () => {
+    const mail = buildReviewEmail({ candidates: [cand(1), cand(2, { matched_edition_id: 'ed-1' })], baseUrl: BASE, reports: [ok('a')] })!;
+    assert.equal(mail.subject, 'Impulso VE · 2 eventos por revisar');
+    assert.match(mail.text, /https:\/\/impulsove\.example\/admin\/revision\/00000000-0000-4000-8000-000000000001/);
+    assert.match(mail.text, /Actualiza un evento que ya está publicado/);
+    assert.match(mail.text, /dom|sáb|lun|mar|mié|jue|vie/i);
+    assert.ok(mail.html.includes('Evento &lt;1&gt;'));
+    assert.ok(!mail.html.includes('Evento <1>'));
+    assert.ok(mail.html.includes('Revisar y decidir'));
+  });
+
+  it('avisa de fuentes con error aunque no haya eventos', () => {
+    const mail = buildReviewEmail({ candidates: [], baseUrl: BASE, reports: [bad('retosvenezuela')] })!;
+    assert.equal(mail.subject, 'Impulso VE · 1 fuente con error');
+    assert.match(mail.text, /retosvenezuela: HTTP 500/);
+  });
+
+  it('limita el correo y deja el resto para el siguiente aviso', () => {
+    const many = Array.from({ length: MAX_PER_EMAIL + 3 }, (_, i) => cand(i % 9, { id: `x-${i}`, review_token: `t-${i}` }));
+    const mail = buildReviewEmail({ candidates: many, baseUrl: BASE, reports: [] })!;
+    assert.match(mail.text, /y 3 más/);
+    assert.equal((mail.text.match(/Revisar: /g) ?? []).length, MAX_PER_EMAIL);
+  });
+
+  it('la configuración exige clave, remitente, destinatarios y URL base', () => {
+    const env = { RESEND_API_KEY: 'k', RESEND_FROM: 'Impulso <a@b.c>', REVIEW_EMAIL_TO: 'x@y.z, w@y.z ', REVIEW_BASE_URL: BASE };
+    assert.deepEqual(mailConfigFromEnv((k) => env[k as keyof typeof env])?.to, ['x@y.z', 'w@y.z']);
+    assert.equal(mailConfigFromEnv((k) => (k === 'REVIEW_BASE_URL' ? undefined : env[k as keyof typeof env])), null);
+  });
+
+  function notifyDb(list: PendingCandidate[]) {
+    const marked: string[] = [];
+    return {
+      marked,
+      db: {
+        listToNotify: async () => list,
+        markNotified: async (ids: string[]) => void marked.push(...ids),
+      },
+    };
+  }
+  const config = { resendKey: 'k', from: 'a@b.c', to: ['x@y.z'], baseUrl: BASE };
+
+  it('marca como avisados solo si el correo salió', async () => {
+    const { db, marked } = notifyDb([cand(1), cand(2)]);
+    const sent: unknown[] = [];
+    const fetchImpl = (async (_url: string, init: RequestInit) => {
+      sent.push(JSON.parse(String(init.body)));
+      return new Response('{}', { status: 200 });
+    }) as unknown as typeof fetch;
+    const r = await notifyReviewers({ db, config, reports: [ok('a')], fetchImpl });
+    assert.deepEqual([r.sent, r.candidates], [true, 2]);
+    assert.deepEqual(marked, ['id-1', 'id-2']);
+    assert.equal((sent[0] as { to: string[] }).to[0], 'x@y.z');
+  });
+
+  it('si Resend falla no marca nada y no lanza', async () => {
+    const { db, marked } = notifyDb([cand(1)]);
+    const fetchImpl = (async () => new Response('boom', { status: 500 })) as unknown as typeof fetch;
+    const r = await notifyReviewers({ db, config, reports: [ok('a')], fetchImpl });
+    assert.equal(r.sent, false);
+    assert.match(r.error ?? '', /Resend 500/);
+    assert.deepEqual(marked, []);
+  });
+
+  it('sin configuración de correo no hace nada', async () => {
+    const { db } = notifyDb([cand(1)]);
+    const r = await notifyReviewers({ db, config: null, reports: [] });
+    assert.deepEqual([r.sent, r.error], [false, 'correo no configurado']);
   });
 });

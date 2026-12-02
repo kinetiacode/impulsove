@@ -9,7 +9,7 @@ import {
   wazeUrl,
   type EditionCardRow,
   type RunClubCardRow,
-} from '@rutave/shared';
+} from '@impulsove/shared';
 import * as Calendar from 'expo-calendar';
 import Constants, { ExecutionEnvironment } from 'expo-constants';
 import * as WebBrowser from 'expo-web-browser';
@@ -113,7 +113,7 @@ async function pickWritableCalendar(): Promise<Calendar.ExpoCalendar | null> {
  */
 export async function addEditionToCalendar(e: EditionCardRow): Promise<CalendarResult> {
   const location = [e.venue_name, e.city].filter(Boolean).join(', ');
-  const details = `${e.title}\nMás info: ${env.webUrl}/e/${e.slug}\n\nAgendado con RutaVE by Kinetia`;
+  const details = `${e.title}\nMás info: ${env.webUrl}/e/${e.slug}\n\nAgendado con Impulso VE by Kinetia`;
 
   // Web y Expo Go: el calendario nativo (API nueva de SDK 58) no está disponible → Google Calendar.
   const inExpoGo = Constants.executionEnvironment === ExecutionEnvironment.StoreClient;

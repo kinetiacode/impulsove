@@ -1,5 +1,5 @@
 import 'server-only';
-import type { Database } from '@rutave/shared';
+import type { Database } from '@impulsove/shared';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { hasSupabase, supabaseEnv } from './env';
 

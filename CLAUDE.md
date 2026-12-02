@@ -1,4 +1,4 @@
-# CLAUDE.md — RutaVE by Kinetia
+# CLAUDE.md — Impulso VE by Kinetia
 
 Plataforma móvil **neutral** de eventos deportivos en Venezuela (running, trail, Hyrox/funcional,
 ciclismo, triatlón, natación y run clubs gratuitos). Directorio + calendario unificado con alertas
@@ -29,13 +29,13 @@ IA/chatbot (v2).
 ```
 apps/mobile      Expo + Expo Router + TanStack Query + Reanimated + expo-haptics + expo-blur
 apps/web         Next.js (App Router) + Tailwind — landing, /publicar, /e/[slug] (OG), /privacidad
-packages/shared  @rutave/shared — tipos DB, Zod, tokens de diseño, deportes/estados, formateadores,
+packages/shared  @impulsove/shared — tipos DB, Zod, tokens de diseño, deportes/estados, formateadores,
                  mensaje de WhatsApp, deep links (Maps/Waze/Instagram)
 supabase/        migrations/ (Postgres + PostGIS + RLS) y seed.sql
 design/          Stitch (referencia) + escaneo de competencia
 ```
 
-`@rutave/shared` se consume como **fuente TypeScript** (sin build): Metro lo resuelve directo y
+`@impulsove/shared` se consume como **fuente TypeScript** (sin build): Metro lo resuelve directo y
 Next lo compila con `transpilePackages`. Nunca importes `react`/`react-native` en `shared`.
 
 Comandos: `pnpm typecheck` · `pnpm test` · `pnpm db:check` (valida migraciones+seed contra
@@ -126,7 +126,8 @@ Convenciones: TypeScript estricto, textos de UI en español de Venezuela, códig
 ### Web pública (Fase 4)
 - Rutas: `/` (landing + waitlist + "Publica tu evento"), `/e/[slug]` (ficha SSR con Open Graph dinámico
   `opengraph-image.tsx` y JSON-LD `SportsEvent`), `/go/[slug]?a=register|whatsapp|calendar|maps|instagram`
-  (registra `click_events` con plataforma `web` y redirige; máx. 1,5 s de espera), `/privacidad`.
+  (registra `click_events` con plataforma `web` y redirige; máx. 1,5 s de espera), `/privacidad`,
+  `/admin/revision/[token]` (enlace del correo de la ingesta: revisar y Aprobar/Rechazar; `noindex`, decide solo por POST).
 - Lecturas en `src/lib/data.ts` con `'use cache'` + `cacheLife('hours')` + `cacheTag('editions')`.
   Sin Supabase: modo demo solo en `next dev`; en producción las secciones de datos se ocultan.
 - `/e/[slug]`: `await params` dentro de `<Suspense>` (App Shell + ISR). `generateStaticParams` nunca vacío

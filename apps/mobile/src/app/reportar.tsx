@@ -6,7 +6,7 @@ import {
   SPORT_LIST,
   WEEKDAYS,
   type SportSlug,
-} from '@rutave/shared';
+} from '@impulsove/shared';
 import { router, useLocalSearchParams } from 'expo-router';
 import { CheckCircle2, Send } from 'lucide-react-native';
 import { useState } from 'react';
@@ -112,7 +112,7 @@ export default function SubmissionScreen() {
         </Animated.View>
         <Text variant="headlineMd" align="center">¡Gracias! Lo recibimos</Text>
         <Text variant="bodyMd" tone="muted" align="center" style={{ maxWidth: 300 }}>
-          {mode === 'error_report' ? 'Revisaremos la información con el organizador.' : 'Lo verificamos y, si todo está bien, aparecerá en RutaVE.'}
+          {mode === 'error_report' ? 'Revisaremos la información con el organizador.' : 'Lo verificamos y, si todo está bien, aparecerá en Impulso VE.'}
         </Text>
         <Button label="Listo" onPress={() => router.back()} style={{ marginTop: 16, alignSelf: 'stretch' }} />
       </View>

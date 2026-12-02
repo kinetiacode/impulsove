@@ -1,6 +1,6 @@
 import { OG_SIZE, siteOgImage } from '@/lib/og';
 
-export const alt = 'RutaVE by Kinetia — Todas las carreras y run clubs de Venezuela';
+export const alt = 'Impulso VE by Kinetia — Todos los eventos deportivos de Venezuela';
 export const size = OG_SIZE;
 export const contentType = 'image/png';
 

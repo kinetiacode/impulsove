@@ -1,5 +1,5 @@
-import type { EditionCardRow, RunClubCardRow } from '@rutave/shared';
-import demo from '@rutave/shared/demo';
+import type { EditionCardRow, RunClubCardRow } from '@impulsove/shared';
+import demo from '@impulsove/shared/demo';
 import type { DataSource, FilterArgs } from './source';
 
 /**

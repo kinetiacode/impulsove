@@ -11,6 +11,7 @@
 import { ADAPTERS } from './adapters/index.ts';
 import { createRestDb } from './lib/db.ts';
 import { PoliteFetcher } from './lib/http.ts';
+import { mailConfigFromEnv, notifyReviewers } from './lib/notify.ts';
 import { caracasToday } from './lib/normalize.ts';
 import { runIngest } from './lib/run.ts';
 
@@ -42,8 +43,9 @@ Deno.serve(async (req: Request) => {
     // Cuerpo vacío o no-JSON → todas las fuentes.
   }
 
+  const db = createRestDb(supabaseUrl, serviceKey);
   const reports = await runIngest({
-    db: createRestDb(supabaseUrl, serviceKey),
+    db,
     fetcher: new PoliteFetcher(),
     adapters: ADAPTERS,
     today: caracasToday(),
@@ -51,5 +53,9 @@ Deno.serve(async (req: Request) => {
   });
   console.log(JSON.stringify({ event: 'ingest_run', reports }));
 
-  return Response.json({ ok: reports.every((r) => r.ok), reports }, { status: reports.every((r) => r.ok) ? 200 : 207 });
+  // Aviso al equipo (solo si el correo está configurado). Nunca rompe la ingesta.
+  const notified = await notifyReviewers({ db, config: mailConfigFromEnv((k) => Deno.env.get(k)), reports });
+  console.log(JSON.stringify({ event: 'ingest_notify', ...notified }));
+
+  return Response.json({ ok: reports.every((r) => r.ok), reports, notified }, { status: reports.every((r) => r.ok) ? 200 : 207 });
 });

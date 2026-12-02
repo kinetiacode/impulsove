@@ -1,4 +1,4 @@
-import { KINETIA_URL } from '@rutave/shared';
+import { KINETIA_URL } from '@impulsove/shared';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { SiteFooter, SiteHeader } from '@/components/site/SiteChrome';
@@ -7,7 +7,7 @@ import { contactEmail } from '@/lib/env';
 
 export const metadata: Metadata = {
   title: 'Política de Privacidad',
-  description: 'Qué datos usa RutaVE, para qué y cómo puedes pedir que los borremos.',
+  description: 'Qué datos usa Impulso VE, para qué y cómo puedes pedir que los borremos.',
   alternates: { canonical: '/privacidad' },
 };
 
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
           <div className="mt-10 space-y-10 leading-relaxed text-fg/90">
             <Section title="En resumen">
               <ul className="list-disc space-y-2 pl-5">
-                <li>RutaVE no requiere crear una cuenta ni iniciar sesión.</li>
+                <li>Impulso VE no requiere crear una cuenta ni iniciar sesión.</li>
                 <li>Tus eventos guardados y preferencias se quedan <strong>en tu teléfono</strong>.</li>
                 <li>No vendemos tus datos ni procesamos pagos o inscripciones: cada inscripción se hace en la página oficial del organizador.</li>
                 <li>Solo pedimos tu correo si te unes voluntariamente a la lista de espera o publicas un evento.</li>
@@ -46,7 +46,7 @@ export default function PrivacyPage() {
 
             <Section title="1. Quién es responsable">
               <p>
-                RutaVE es una aplicación diseñada y desarrollada por Kinetia ({contact}). Para cualquier consulta sobre tus datos
+                Impulso VE es una aplicación diseñada y desarrollada por Kinetia ({contact}). Para cualquier consulta sobre tus datos
                 puedes escribirnos a {contact}.
               </p>
             </Section>
@@ -57,7 +57,7 @@ export default function PrivacyPage() {
                   ['Lista de espera (web)', 'Correo, tipo de teléfono (iPhone o Android) y ciudad opcional.', 'Avisarte del lanzamiento y decidir en qué plataformas publicar primero.'],
                   ['Publicar un evento o sugerencia', 'Datos del evento y el contacto que nos dejes (correo o WhatsApp).', 'Verificar la información con el organizador antes de publicarla.'],
                   ['Reportar un error (app)', 'El mensaje y, si lo deseas, un contacto.', 'Corregir la información del evento.'],
-                  ['Notificaciones push (app, opcional)', 'Un identificador aleatorio del dispositivo, el token de notificaciones, la ciudad y los deportes que elegiste.', 'Enviarte alertas de carreras de tu ciudad y deportes. No está asociado a tu nombre ni a tu correo.'],
+                  ['Notificaciones push (app, opcional)', 'Un identificador aleatorio del dispositivo, el token de notificaciones, la ciudad y los deportes que elegiste.', 'Enviarte alertas de eventos de tu ciudad y deportes. No está asociado a tu nombre ni a tu correo.'],
                   ['Analítica de uso', 'Clics agregados en botones como "Inscribirme", "Compartir", "Cómo llegar" o "Agendar", con la plataforma (Android, iOS o web).', 'Medir el interés por cada evento y mostrar estadísticas a los organizadores. No incluye datos personales.'],
                 ]}
               />
@@ -109,7 +109,7 @@ export default function PrivacyPage() {
             </Section>
 
             <Section title="8. Menores de edad">
-              <p>RutaVE no está dirigida a menores de 13 años y no recopilamos datos de ellos de forma intencional.</p>
+              <p>Impulso VE no está dirigida a menores de 13 años y no recopilamos datos de ellos de forma intencional.</p>
             </Section>
 
             <Section title="9. Cookies">

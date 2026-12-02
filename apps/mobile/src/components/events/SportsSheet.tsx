@@ -1,5 +1,5 @@
 import { BottomSheetBackdrop, BottomSheetModal, BottomSheetView, type BottomSheetBackdropProps } from '@gorhom/bottom-sheet';
-import { SPORT_LIST, type SportSlug } from '@rutave/shared';
+import { SPORT_LIST, type SportSlug } from '@impulsove/shared';
 import { useCallback, useState, type RefObject } from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

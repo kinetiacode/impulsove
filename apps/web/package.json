@@ -1,5 +1,5 @@
 {
-  "name": "@rutave/web",
+  "name": "@impulsove/web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@rutave/shared": "workspace:*",
+    "@impulsove/shared": "workspace:*",
     "@supabase/supabase-js": "^2.119.2",
     "lucide-react": "^1.77.0",
     "next": "16.4.6",

@@ -11,7 +11,7 @@ export function Card({ className, interactive, ...rest }: ComponentProps<'div'> 
   return (
     <div
       className={cn(
-        'card relative overflow-hidden',
+        'card group/card relative overflow-hidden',
         interactive && 'transition-[transform,border-color] duration-200 ease-(--ease-surface) hover:-translate-y-0.5 hover:border-outline-strong',
         className,
       )}
@@ -30,19 +30,21 @@ export function SectionLabel({ index, children, className }: { index?: string; c
   );
 }
 
-/** Wordmark RutaVE + sello "by Kinetia". */
+/** Wordmark Impulso VE + sello "by Kinetia". */
 export function Logo({ withKinetia = true, className }: { withKinetia?: boolean; className?: string }) {
   return (
     <span className={cn('inline-flex items-center gap-2.5', className)}>
       <svg viewBox="0 0 64 64" className="h-8 w-8" aria-hidden>
         <rect width="64" height="64" rx="16" fill="#171A1F" />
-        <path d="M14 46 C24 46 22 28 32 28 S40 18 50 18" fill="none" stroke="#FF5A1F" strokeWidth="7" strokeLinecap="round" />
-        <circle cx="50" cy="18" r="5" fill="#C8F135" />
-        <circle cx="14" cy="46" r="4" fill="#F5F6F7" />
+        <path d="M30 22 L23 29" stroke="#C8F135" strokeOpacity="0.55" strokeWidth="3" strokeLinecap="round" fill="none" />
+        <path d="M27 15 L21 21" stroke="#C8F135" strokeOpacity="0.3" strokeWidth="3" strokeLinecap="round" fill="none" />
+        <line x1="26" y1="35" x2="26" y2="51" stroke="#FF5A1F" strokeWidth="9" strokeLinecap="round" />
+        <circle cx="37" cy="17" r="6.5" fill="#C8F135" />
       </svg>
       <span className="flex items-baseline gap-2">
         <span className="font-display text-lg font-extrabold tracking-tight">
-          Ruta<span className="text-primary">VE</span>
+          impulso
+          <span className="ml-1.5 rounded-md bg-primary px-1.5 py-0.5 align-middle font-mono text-[10px] font-semibold tracking-widest text-[#0D0F12]">VE</span>
         </span>
         {withKinetia ? <span className="font-mono text-[11px] text-muted">by Kinetia</span> : null}
       </span>
@@ -54,7 +56,7 @@ export function Logo({ withKinetia = true, className }: { withKinetia?: boolean;
 export function Skeleton({ className }: { className?: string }) {
   return (
     <div className={cn('relative overflow-hidden rounded-md bg-elevated', className)} aria-hidden>
-      <div className="absolute inset-0 -translate-x-full animate-[rv-shimmer_1.3s_ease-in-out_infinite] bg-linear-to-r from-transparent via-white/[0.06] to-transparent" />
+      <div className="absolute inset-0 -translate-x-full animate-[rv-shimmer_1.3s_ease-in-out_infinite] bg-linear-to-r from-transparent via-fg/[0.06] to-transparent" />
     </div>
   );
 }
@@ -67,11 +69,16 @@ export function PhoneFrame({ children, className, tilt = 0 }: { children: ReactN
         'relative w-[300px] rounded-[44px] border border-white/10 bg-[#050607] p-2.5 shadow-[0_40px_120px_-30px_rgba(255,90,31,0.35),inset_0_1px_0_rgba(255,255,255,0.08)]',
         className,
       )}
-      style={{ ['--rv-tilt' as string]: `${tilt}deg`, transform: `rotate(${tilt}deg)` }}
+      // Sin inclinación por defecto: cualquier rotación/animación de la capa suaviza el texto.
+      style={tilt ? { transform: `rotate(${tilt}deg)` } : undefined}
     >
-      <div className="relative h-[610px] overflow-hidden rounded-[36px] bg-bg">
+      {/* La pantalla del mockup es siempre oscura (como la app por defecto), también en tema claro. */}
+      <div data-theme="dark" className="relative h-[610px] overflow-hidden rounded-[36px] bg-bg text-fg">
         <div aria-hidden className="absolute top-2 left-1/2 z-20 h-6 w-24 -translate-x-1/2 rounded-full bg-black" />
         {children}
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-30 overflow-hidden rounded-[36px]">
+          <div className="phone-sheen absolute inset-y-0 -left-1/2 w-1/2 animate-[rv-sheen_7s_ease-in-out_infinite] bg-linear-to-r from-transparent via-white/[0.07] to-transparent" />
+        </div>
       </div>
     </div>
   );

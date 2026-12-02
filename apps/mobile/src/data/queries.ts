@@ -1,4 +1,4 @@
-import { toRpcArgs, type EditionCardRow, type EventFilters } from '@rutave/shared';
+import { toRpcArgs, type EditionCardRow, type EventFilters } from '@impulsove/shared';
 import { keepPreviousData, useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { data } from './dataSource';

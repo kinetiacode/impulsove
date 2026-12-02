@@ -8,10 +8,10 @@ const BACKGROUND = '#0D0F12';
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  name: 'RutaVE',
-  slug: 'rutave',
+  name: 'Impulso VE',
+  slug: 'impulsove',
   owner: process.env.EXPO_OWNER || undefined,
-  scheme: 'rutave',
+  scheme: 'impulsove',
   version: '0.1.0',
   orientation: 'portrait',
   icon: './assets/icon.png',
@@ -19,11 +19,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   userInterfaceStyle: 'automatic',
   backgroundColor: BACKGROUND,
   ios: {
-    bundleIdentifier: 'com.kinetia.rutave',
+    bundleIdentifier: 'com.kinetia.impulsove',
     supportsTablet: false,
     infoPlist: {
       NSLocationWhenInUseUsageDescription:
-        'RutaVE usa tu ubicación solo para centrar el mapa y mostrarte carreras y run clubs cercanos.',
+        'Impulso VE usa tu ubicación solo para centrar el mapa y mostrarte carreras y run clubs cercanos.',
       NSCalendarsUsageDescription:
         'Necesitamos permiso para agendar esta carrera en tu calendario y avisarte antes del evento.',
       NSCalendarsFullAccessUsageDescription:
@@ -34,7 +34,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     },
   },
   android: {
-    package: 'com.kinetia.rutave',
+    package: 'com.kinetia.impulsove',
     adaptiveIcon: {
       backgroundColor: BACKGROUND,
       foregroundImage: './assets/android-icon-foreground.png',

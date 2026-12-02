@@ -1,12 +1,12 @@
-import { buildWhatsAppShareMessage, formatShortDate, type EditionCardRow } from '@rutave/shared';
+import { buildWhatsAppShareMessage, formatShortDate, hexToRgba, SPORT_LIST, type EditionCardRow } from '@impulsove/shared';
 import { BarChart3, BellRing, CalendarRange, CalendarX2, Check, MapPinned, MessageCircle, Timer, Users } from 'lucide-react';
 import type { Metadata } from 'next';
-import { EventTile } from '@/components/site/EventTile';
+import { EventsExplorer } from '@/components/site/EventsExplorer';
 import { PhoneMockup } from '@/components/site/PhoneMockup';
 import { PublishForm } from '@/components/site/PublishForm';
 import { SiteFooter, SiteHeader, StoreButtons } from '@/components/site/SiteChrome';
 import { WaitlistForm } from '@/components/site/WaitlistForm';
-import { Card, Container, Glow, SectionLabel, SportCover } from '@/components/ui';
+import { Card, Container, Countdown, CountUp, Glow, SectionLabel, SportCover, SportGlyph } from '@/components/ui';
 import { getStats, getUpcomingEditions } from '@/lib/data';
 import { siteUrl } from '@/lib/env';
 
@@ -26,46 +26,97 @@ export default async function Home() {
         <section className="relative">
           <Glow className="-top-48 left-1/2 h-[640px] w-[1100px] -translate-x-1/2" intensity={0.16} />
           <div aria-hidden className="grain pointer-events-none absolute inset-0 opacity-40" />
+          <div aria-hidden className="speed-lines pointer-events-none absolute inset-0" />
           <Container className="relative grid items-center gap-14 pt-14 pb-20 lg:grid-cols-[1.15fr_0.85fr] lg:pt-20">
             <div className="space-y-7">
-              <SectionLabel index="00">100 % gratis · Venezuela</SectionLabel>
-              <h1 className="font-display text-[44px] leading-[0.95] font-extrabold tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl">
-                Todas las carreras y run clubs de Venezuela <span className="text-primary">en una sola app.</span>
+              <div className="rise" style={{ ['--rv-delay' as string]: '0ms' }}>
+                <SectionLabel index="00">Tu próximo impulso · 100 % gratis</SectionLabel>
+              </div>
+              <h1
+                className="rise font-display text-[44px] leading-[0.95] font-extrabold tracking-[-0.035em] text-balance sm:text-6xl lg:text-7xl"
+                style={{ ['--rv-delay' as string]: '120ms' }}
+              >
+                Todos los eventos deportivos de Venezuela <span className="text-primary">en una sola app.</span>
               </h1>
-              <p className="max-w-xl text-lg text-muted">
-                Deja de depender del algoritmo de Instagram. Filtra por ciudad, deporte o distancia, agenda tus carreras y compártelas por WhatsApp.
+              <p className="rise max-w-xl text-lg text-muted" style={{ ['--rv-delay' as string]: '260ms' }}>
+                Deja de depender del algoritmo de Instagram. Filtra por ciudad, deporte o distancia, agenda tus eventos deportivos y compártelos por WhatsApp.
               </p>
-              <div id="beta" className="max-w-md scroll-mt-24">
+              <div id="beta" className="rise max-w-md scroll-mt-24" style={{ ['--rv-delay' as string]: '400ms' }}>
                 <WaitlistForm />
               </div>
             </div>
             <div className="relative flex justify-center lg:justify-end">
               <Glow className="top-10 left-1/2 h-[520px] w-[420px] -translate-x-1/2" intensity={0.22} />
-              <PhoneMockup editions={upcoming} />
+              <div className="animate-[rv-slide-in_1s_var(--ease-surface)_200ms_backwards]">
+                <PhoneMockup editions={upcoming} />
+              </div>
               {first ? (
-                <div className="absolute bottom-16 -left-2 hidden rotate-[-4deg] sm:block lg:-left-16">
-                  <div className="card px-4 py-3 shadow-2xl">
-                    <p className="font-mono text-[11px] text-muted">Tu próximo desafío</p>
-                    <p className="font-display text-sm font-bold">{first.title}</p>
-                    <p className="font-mono text-xs text-primary">{formatShortDate(first.starts_at)}</p>
-                  </div>
+                // Tarjeta quieta (sin rotar ni flotar: el texto se mantiene nítido); el movimiento
+                // lo pone el contador en vivo y el brillo del borde.
+                <div className="rise absolute bottom-10 -left-16 hidden w-52 lg:block xl:-left-28" style={{ ['--rv-delay' as string]: '900ms' }}>
+                  <a
+                    href={`/e/${first.slug}`}
+                    className="card glass relative block space-y-2.5 overflow-hidden rounded-2xl px-4 py-3 shadow-2xl transition-colors"
+                    style={{ borderColor: first.sport_color, boxShadow: `0 0 0 1px ${first.sport_color}, 0 0 30px ${hexToRgba(first.sport_color, 0.35)}` }}
+                  >
+                    <p className="flex items-center gap-2 font-mono text-[11px] tracking-wider text-muted uppercase">
+                      <span className="relative h-2 w-2" aria-hidden>
+                        <span className="absolute inset-0 animate-ping rounded-full" style={{ backgroundColor: first.sport_color }} />
+                        <span className="absolute inset-0 rounded-full" style={{ backgroundColor: first.sport_color }} />
+                      </span>
+                      Próxima salida · {formatShortDate(first.starts_at)}
+                    </p>
+                    <div className="flex items-center gap-3">
+                      <span
+                        aria-hidden
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                        style={{ backgroundColor: hexToRgba(first.sport_color, 0.2) }}
+                      >
+                        <SportGlyph slug={first.sport_slug} size={24} color={first.sport_color} />
+                      </span>
+                      <p className="line-clamp-2 font-display text-sm leading-snug font-bold">{first.title}</p>
+                    </div>
+                    <Countdown startsAt={first.starts_at} size="md" />
+                  </a>
                 </div>
               ) : null}
             </div>
           </Container>
         </section>
 
-        {/* CIFRAS REALES */}
+        {/* CINTA DE DEPORTES */}
+        <div aria-hidden className="overflow-hidden border-t border-outline/60 py-4">
+          <div className="marquee-track flex w-max gap-3 pr-3">
+            {/* 2 mitades idénticas × 4 copias: cada mitad (~3500 px) cubre incluso pantallas ultra anchas,
+                así al desplazar -50 % nunca queda un hueco a la derecha. */}
+            {Array.from({ length: 8 }, (_, copy) => copy).flatMap((copy) =>
+              SPORT_LIST.map((s) => (
+                <span
+                  key={`${copy}-${s.slug}`}
+                  className="flex items-center gap-2 rounded-full border border-outline bg-surface px-4 py-2 font-display text-sm font-bold whitespace-nowrap"
+                >
+                  <SportGlyph slug={s.slug} size={16} color={s.color} /> {s.name}
+                </span>
+              )),
+            )}
+          </div>
+        </div>
+
+        {/* CIFRAS REALES (cuentan desde 0 al entrar en pantalla) */}
         {stats && stats.events > 0 ? (
-          <section aria-label="RutaVE en cifras" className="border-y border-outline/60 bg-lowest/60">
+          <section aria-label="Impulso VE en cifras" className="border-y border-outline/60 bg-lowest/60">
             <Container className="grid grid-cols-3 divide-x divide-outline/60">
-              {[
-                [stats.events, 'eventos próximos'],
-                [stats.clubs, 'run clubs gratis'],
-                [stats.cities, 'ciudades'],
-              ].map(([n, label]) => (
-                <div key={label as string} className="px-2 py-8 text-center sm:py-10">
-                  <p className="font-mono text-4xl font-semibold tracking-tight tabular sm:text-5xl">{n}</p>
+              {(
+                [
+                  [stats.events, 'eventos próximos'],
+                  [stats.free, 'eventos gratis'],
+                  [stats.cities, 'ciudades'],
+                ] as const
+              ).map(([n, label]) => (
+                <div key={label} className="px-2 py-8 text-center sm:py-10">
+                  <p className="font-mono text-4xl font-semibold tracking-tight tabular sm:text-5xl">
+                    <CountUp value={n} />
+                  </p>
                   <p className="mt-1 font-display text-xs font-bold tracking-widest text-muted uppercase">{label}</p>
                 </div>
               ))}
@@ -79,45 +130,48 @@ export default async function Home() {
             <div className="reveal max-w-2xl space-y-3">
               <SectionLabel index="01">Cómo funciona</SectionLabel>
               <h2 className="font-display text-4xl leading-none font-extrabold tracking-[-0.03em] sm:text-5xl">
-                Un calendario neutral, hecho para correr en Venezuela.
+                Un calendario neutral para todo el deporte en Venezuela.
               </h2>
             </div>
             <div className="mt-12 grid gap-4 md:grid-cols-6">
-              <Card className="reveal p-6 md:col-span-4">
-                <Feature icon={<CalendarRange size={20} />} title="Calendario neutral" body="Running, trail, Hyrox, ciclismo, triatlón y natación de todos los organizadores, ordenado por fecha. Los eventos pasados se ocultan solos." />
+              <Card interactive className="reveal p-6 md:col-span-4">
+                <Feature icon={<CalendarRange size={20} />} title="Calendario neutral" body="Running, trail, Hyrox, ciclismo, triatlón, natación y más deportes, de todos los organizadores y ordenados por fecha. Los eventos pasados se ocultan solos." />
                 <ul className="mt-6 divide-y divide-outline/60 rounded-xl border border-outline/60 bg-lowest">
-                  {upcoming.slice(0, 3).map((e) => (
-                    <MiniRow key={e.id} edition={e} />
+                  {upcoming.slice(0, 3).map((e, i) => (
+                    <MiniRow key={e.id} edition={e} live={i === 0} />
                   ))}
                 </ul>
               </Card>
-              <Card className="reveal relative overflow-hidden p-6 md:col-span-2">
+              <Card interactive className="reveal relative overflow-hidden p-6 md:col-span-2">
                 <Glow color="#C8F135" className="-right-16 -bottom-16 h-56 w-56" intensity={0.18} />
-                <Feature icon={<Users size={20} />} accent="secondary" title="Run clubs gratis" body="Grupos semanales por día, hora y punto de encuentro. Entrena acompañado y a tu ritmo." />
-                <p className="mt-8 font-mono text-5xl font-semibold text-secondary tabular">$0</p>
+                <Feature icon={<Users size={20} />} accent="secondary" title="Eventos deportivos gratis" body="Run clubs, entrenos grupales y eventos sin costo, con día, hora y punto de encuentro. Muévete acompañado y a tu ritmo." />
+                <div className="mt-8 flex items-end gap-3">
+                  <p className="font-mono text-5xl font-semibold text-secondary tabular">$0</p>
+                  <p className="pb-1.5 font-mono text-xs leading-snug text-muted">para participar,<br />filtra por «Gratis»</p>
+                </div>
               </Card>
-              <Card className="reveal p-6 md:col-span-2">
+              <Card interactive className="reveal p-6 md:col-span-2">
                 <Feature icon={<BellRing size={20} />} title="Alertas de tu ciudad" body="Te avisamos cuando abren inscripciones de los deportes que te importan. Sin crear cuenta." />
               </Card>
-              <Card className="reveal p-6 md:col-span-2">
-                <Feature icon={<MessageCircle size={20} />} accent="whatsapp" title="Listo para WhatsApp" body="Cada carrera se comparte con una tarjeta limpia para tu grupo." />
+              <Card interactive className="reveal p-6 md:col-span-2">
+                <Feature icon={<MessageCircle size={20} />} accent="whatsapp" title="Listo para WhatsApp" body="Cada evento se comparte con una tarjeta limpia para tu grupo." />
                 {first ? (
                   <pre className="mt-5 rounded-xl rounded-tl-sm bg-[#103a2b] p-3 font-sans text-xs leading-relaxed whitespace-pre-wrap text-[#e7f8ee]">
                     {buildWhatsAppShareMessage(first, siteUrl())}
                   </pre>
                 ) : null}
               </Card>
-              <Card className="reveal overflow-hidden md:col-span-2">
+              <Card interactive className="reveal overflow-hidden md:col-span-2">
                 <SportCover sportSlug="trail" seed="mapa-rutave" scrim="strong" className="h-full min-h-56">
                   <div className="flex h-full flex-col justify-end p-6">
                     <Feature icon={<MapPinned size={20} />} title="Mapa y cómo llegar" body="Pines por deporte, Google Maps y Waze a un toque." />
                   </div>
                 </SportCover>
               </Card>
-              <Card className="reveal p-6 md:col-span-3">
-                <Feature icon={<Timer size={20} />} title="Cuenta regresiva" body="Guarda tus carreras en el teléfono y mira cuánto falta para la próxima. Sin registro." />
+              <Card interactive className="reveal p-6 md:col-span-3">
+                <Feature icon={<Timer size={20} />} title="Cuenta regresiva" body="Guarda tus eventos en el teléfono y mira cuánto falta para el próximo. Sin registro." />
               </Card>
-              <Card className="reveal p-6 md:col-span-3">
+              <Card interactive className="reveal p-6 md:col-span-3">
                 <Feature icon={<Check size={20} />} title="Inscripción oficial" body="No vendemos inscripciones: te llevamos directo a la página oficial de cada organizador, con la fecha de última verificación visible." />
               </Card>
             </div>
@@ -130,18 +184,12 @@ export default async function Home() {
             <Container>
               <div className="reveal flex flex-wrap items-end justify-between gap-4">
                 <div className="space-y-3">
-                  <SectionLabel index="02">Próximas carreras</SectionLabel>
+                  <SectionLabel index="02">Próximos eventos</SectionLabel>
                   <h2 className="font-display text-4xl leading-none font-extrabold tracking-[-0.03em]">Lo que viene en Venezuela</h2>
                 </div>
                 <StoreButtons />
               </div>
-              <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {upcoming.slice(0, 6).map((e) => (
-                  <div key={e.id} className="reveal">
-                    <EventTile edition={e} />
-                  </div>
-                ))}
-              </div>
+              <EventsExplorer editions={upcoming} />
             </Container>
           </section>
         ) : null}
@@ -153,11 +201,11 @@ export default async function Home() {
             <div className="reveal space-y-6 lg:sticky lg:top-24 lg:self-start">
               <SectionLabel index="03">Para organizadores</SectionLabel>
               <h2 className="font-display text-4xl leading-none font-extrabold tracking-[-0.03em] sm:text-5xl">
-                ¿Organizas carreras o lideras un run club?
+                ¿Organizas eventos deportivos o lideras un club?
               </h2>
-              <p className="text-lg text-muted">Publica tu evento gratis en RutaVE y llega a corredores de todo el país.</p>
+              <p className="text-lg text-muted">Publica tu evento gratis en Impulso VE y llega a deportistas de todo el país.</p>
               <ul className="space-y-4">
-                <Benefit icon={<CalendarX2 size={18} />} title="Evita choques de fecha" body="Revisa qué otras carreras hay en tu ciudad ese fin de semana antes de anunciar." />
+                <Benefit icon={<CalendarX2 size={18} />} title="Evita choques de fecha" body="Revisa qué otros eventos hay en tu ciudad ese fin de semana antes de anunciar." />
                 <Benefit icon={<BarChart3 size={18} />} title="Mide el interés real" body="Contamos los clics a tu enlace de inscripción, guardados y compartidos." />
                 <Benefit icon={<Check size={18} />} title="Tus inscripciones siguen siendo tuyas" body="Enlazamos a tu plataforma (web, WhatsApp o Instagram). No cobramos comisión." />
               </ul>
@@ -177,7 +225,12 @@ function Feature({ icon, title, body, accent = 'primary' }: { icon: React.ReactN
   const color = accent === 'secondary' ? 'text-secondary bg-secondary/10' : accent === 'whatsapp' ? 'text-whatsapp bg-whatsapp/10' : 'text-primary bg-primary/10';
   return (
     <div className="relative space-y-3">
-      <span className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${color}`} aria-hidden>{icon}</span>
+      <span
+        className={`inline-flex h-10 w-10 items-center justify-center rounded-xl transition-transform duration-300 ease-(--ease-surface) group-hover/card:scale-110 group-hover/card:-rotate-6 ${color}`}
+        aria-hidden
+      >
+        {icon}
+      </span>
       <h3 className="font-display text-xl font-bold tracking-tight">{title}</h3>
       <p className="text-sm text-muted">{body}</p>
     </div>
@@ -196,11 +249,14 @@ function Benefit({ icon, title, body }: { icon: React.ReactNode; title: string; 
   );
 }
 
-function MiniRow({ edition: e }: { edition: EditionCardRow }) {
+function MiniRow({ edition: e, live }: { edition: EditionCardRow; live?: boolean }) {
   return (
     <li>
-      <a href={`/e/${e.slug}`} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-white/[0.02]">
-        <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: e.sport_color }} aria-hidden />
+      <a href={`/e/${e.slug}`} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-fg/[0.03]">
+        <span className="relative h-2 w-2 shrink-0" aria-hidden>
+          {live ? <span className="absolute inset-0 animate-ping rounded-full" style={{ backgroundColor: e.sport_color }} /> : null}
+          <span className="absolute inset-0 rounded-full" style={{ backgroundColor: e.sport_color }} />
+        </span>
         <span className="w-16 shrink-0 font-mono text-xs text-muted">{formatShortDate(e.starts_at).slice(4)}</span>
         <span className="flex-1 truncate font-display text-sm font-bold">{e.title}</span>
         <span className="hidden font-mono text-xs text-muted sm:inline">{e.city}</span>

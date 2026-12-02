@@ -1,4 +1,4 @@
-# RutaVE by Kinetia
+# Impulso VE by Kinetia
 
 Calendario neutral de carreras, trail, Hyrox, ciclismo, triatlón, natación y run clubs de Venezuela.
 App móvil (Expo) + web pública (Next.js) + backend (Supabase). No procesamos inscripciones ni pagos:
@@ -47,7 +47,8 @@ design/          Referencias (Stitch, escaneo de competencia, fuentes de ingesta
 ### Contenido y datos
 - [ ] **Verificar con cada organizador** las fechas, precios y enlaces del `seed.sql` (son ilustrativos salvo las sedes).
 - [ ] Desplegar la Edge Function `ingest` y revisar la cola de candidatos a mano antes de publicar (ver `supabase/functions/ingest/README.md`).
-- [ ] Panel mínimo para aprobar `submissions` e `ingest_candidates` (hoy se hace desde el dashboard de Supabase).
+- [x] Aprobar/rechazar `ingest_candidates` desde el correo (`/admin/revision/<token>`); falta configurar Resend y los secretos (ver `supabase/functions/ingest/README.md`).
+- [ ] Panel mínimo para aprobar `submissions` ("Publica tu evento"): hoy se revisan desde el dashboard de Supabase.
 - [ ] Subir portadas WebP (< 150 KB) a Supabase Storage para los eventos principales.
 
 ## Requisitos
@@ -56,7 +57,7 @@ design/          Referencias (Stitch, escaneo de competencia, fuentes de ingesta
 ```bash
 pnpm install
 pnpm typecheck     # TypeScript estricto en todo el monorepo
-pnpm test          # tests de @rutave/shared
+pnpm test          # tests de @impulsove/shared
 pnpm db:check      # migraciones + seed en Postgres/PostGIS embebido (PGlite), valida RLS
 pnpm test:ingest   # tests de los lectores de la ingesta
 pnpm dev:web       # web en http://localhost:3000
@@ -64,7 +65,7 @@ pnpm dev:web       # web en http://localhost:3000
 
 ## Variables de entorno
 - `apps/mobile/.env.local`: `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, `EXPO_PUBLIC_WEB_URL`; en build: `EAS_PROJECT_ID`, `GOOGLE_MAPS_ANDROID_API_KEY`.
-- `apps/web/.env.local`: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`, `RESEND_API_KEY`/`RESEND_FROM`, `NEXT_PUBLIC_PLAY_STORE_URL`, `NEXT_PUBLIC_APP_STORE_URL`.
+- `apps/web/.env.local`: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`, `RESEND_API_KEY`/`RESEND_FROM`, `SUPABASE_SERVICE_ROLE_KEY` (solo servidor; revisión de candidatos), `NEXT_PUBLIC_PLAY_STORE_URL`, `NEXT_PUBLIC_APP_STORE_URL`.
 - **Sin Supabase** ambas apps usan en *desarrollo* un modo demo con el seed (`node scripts/export-demo-data.mjs` lo regenera). En producción nunca se activa.
 
 ## Base de datos (Supabase)
@@ -83,7 +84,7 @@ pnpm dev:web       # web en http://localhost:3000
 3. Desde la raíz del repo:
    ```bash
    pnpm install
-   pnpm --filter @rutave/mobile exec expo start
+   pnpm --filter @impulsove/mobile exec expo start
    ```
 4. Escanea el QR (Android: desde Expo Go · iPhone: desde la cámara). Si la red bloquea la conexión: `expo start --tunnel`.
 5. Sin `.env.local` verás la etiqueta **· demo** junto al logo: son los datos del seed. Con `.env.local` usa Supabase real.
@@ -112,14 +113,14 @@ npx expo start --dev-client
 ## Desplegar la web (`apps/web`)
 
 **Opción A — Vercel (recomendada, es lo más simple para Next 16)**
-1. Importa `kinetiacode/rutave` en Vercel.
+1. Importa `kinetiacode/impulsove` en Vercel.
 2. *Root Directory*: `apps/web`. Activa *Include source files outside of the Root Directory* (usa `packages/shared`).
 3. *Install Command*: `cd ../.. && pnpm install` · *Build Command*: `pnpm build`.
 4. Añade las variables de `apps/web/.env.example`. Conecta el dominio.
 
 **Opción B — Netlify / Cloudflare Pages / Railway:** mismo esquema (directorio `apps/web`, instalar desde la raíz). Next 16 con Cache Components necesita runtime Node (no export estático).
 
-**Opción C — VPS con Docker/PM2:** `pnpm install && pnpm --filter @rutave/web build && pnpm --filter @rutave/web start` detrás de Nginx.
+**Opción C — VPS con Docker/PM2:** `pnpm install && pnpm --filter @impulsove/web build && pnpm --filter @impulsove/web start` detrás de Nginx.
 
 Tras desplegar, comprueba con [opengraph.xyz](https://www.opengraph.xyz) o pegando un enlace `/e/<slug>` en WhatsApp que la tarjeta se vea bien.
 

@@ -10,7 +10,7 @@ import {
   SURFACE_LABELS,
   type EditionCardRow,
   type SurfaceType,
-} from '@rutave/shared';
+} from '@impulsove/shared';
 import { AtSign, BadgeCheck, Ban, CalendarDays, CalendarPlus, ExternalLink, MapPin, Navigation, Share2, Trophy } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -39,12 +39,12 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!e) return { title: 'Evento no encontrado', robots: { index: false } };
   const place = [e.venue_name, e.city].filter(Boolean).join(', ');
   const price = priceSummary(e);
-  const description = `${formatLongDate(e.starts_at)} · ${formatTime(e.starts_at)}${place ? ` · ${place}` : ''}${e.races.length ? ` · ${racesLabel(e.races)}` : ''}${price ? ` · ${price}` : ''}. Detalles e inscripción oficial en RutaVE.`;
+  const description = `${formatLongDate(e.starts_at)} · ${formatTime(e.starts_at)}${place ? ` · ${place}` : ''}${e.races.length ? ` · ${racesLabel(e.races)}` : ''}${price ? ` · ${price}` : ''}. Detalles e inscripción oficial en Impulso VE.`;
   return {
     title: `${e.title} — ${formatShortDate(e.starts_at)}${e.city ? `, ${e.city}` : ''}`,
     description,
     alternates: { canonical: `/e/${e.slug}` },
-    openGraph: { type: 'article', title: e.title, description, url: `/e/${e.slug}`, locale: 'es_VE', siteName: 'RutaVE' },
+    openGraph: { type: 'article', title: e.title, description, url: `/e/${e.slug}`, locale: 'es_VE', siteName: 'Impulso VE' },
     twitter: { card: 'summary_large_image', title: e.title, description },
     robots: e.status === 'cancelled' ? { index: false } : undefined,
   };
@@ -56,7 +56,7 @@ export default function EditionPage(props: Params) {
     <>
       <header className="glass sticky top-0 z-40 border-b border-outline/60">
         <Container className="flex h-16 items-center justify-between gap-3">
-          <Link href="/" aria-label="RutaVE, inicio">
+          <Link href="/" aria-label="Impulso VE, inicio">
             <Logo />
           </Link>
           <Link href="/#beta" className={buttonClasses('primary', 'md')}>
@@ -89,7 +89,7 @@ async function EditionDetail({ params }: Params) {
     <>
       <JsonLd edition={e} />
       <section className="relative">
-        <SportCover sportSlug={e.sport_slug} seed={e.slug} imageUrl={e.cover_image_url} alt={e.title} scrim="strong" className="h-[46vh] max-h-[460px] min-h-[300px]">
+        <SportCover sportSlug={e.sport_slug} seed={e.slug} imageUrl={e.cover_image_url} alt={e.title} scrim="fade" className="h-[46vh] max-h-[460px] min-h-[300px]">
           <Container className="flex h-full flex-col justify-end gap-4 pb-10">
             <div className="flex flex-wrap gap-2">
               <SportBadge slug={e.sport_slug} appearance="solid" />
@@ -149,7 +149,7 @@ async function EditionDetail({ params }: Params) {
 
           {e.description ? (
             <div className="space-y-2 pt-2">
-              <h2 className="font-display text-xl font-bold">Sobre la carrera</h2>
+              <h2 className="font-display text-xl font-bold">Sobre el evento</h2>
               <p className="text-lg leading-relaxed text-muted">{e.description}</p>
             </div>
           ) : null}
@@ -193,8 +193,8 @@ async function EditionDetail({ params }: Params) {
             </a>
           </div>
           <Card className="space-y-3 p-5">
-            <p className="font-display font-bold">Todas las carreras de Venezuela en tu teléfono</p>
-            <p className="text-sm text-muted">Descarga RutaVE para filtrar por ciudad, guardar tus carreras y recibir alertas.</p>
+            <p className="font-display font-bold">Todos los eventos deportivos de Venezuela en tu teléfono</p>
+            <p className="text-sm text-muted">Descarga Impulso VE para filtrar por ciudad, guardar tus eventos y recibir alertas.</p>
             <StoreButtons />
           </Card>
         </aside>

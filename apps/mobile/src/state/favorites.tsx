@@ -1,4 +1,4 @@
-import type { EditionCardRow } from '@rutave/shared';
+import type { EditionCardRow } from '@impulsove/shared';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { haptics } from '@/lib/haptics';
 import { readJson, STORAGE_KEYS, writeJson } from '@/lib/storage';

@@ -1,5 +1,5 @@
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { formatShortDate, getCity, getCountdown, getSport, priceSummary, racesLabel, SPORT_LIST, type SportSlug } from '@rutave/shared';
+import { formatShortDate, getCity, getCountdown, getSport, priceSummary, racesLabel, SPORT_LIST, type SportSlug } from '@impulsove/shared';
 import { ChevronRight, MapPinOff, SlidersHorizontal } from 'lucide-react-native';
 import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';

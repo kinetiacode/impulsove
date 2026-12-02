@@ -16,7 +16,7 @@ export default function NotFound() {
           <p className="max-w-md text-muted">
             Puede que el evento haya sido retirado por el organizador o que el enlace esté incompleto.
           </p>
-          <ButtonLink href="/#proximos">Ver próximas carreras</ButtonLink>
+          <ButtonLink href="/#proximos">Ver próximos eventos</ButtonLink>
         </Container>
       </main>
       <SiteFooter />

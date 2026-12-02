@@ -8,7 +8,7 @@ import {
   SURFACE_LABELS,
   type EditionCardRow,
   type SurfaceType,
-} from '@rutave/shared';
+} from '@impulsove/shared';
 import { router, useLocalSearchParams } from 'expo-router';
 import {
   AtSign,

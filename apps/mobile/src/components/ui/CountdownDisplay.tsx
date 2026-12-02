@@ -1,4 +1,4 @@
-import { getCountdown } from '@rutave/shared';
+import { getCountdown } from '@impulsove/shared';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Text } from './Text';

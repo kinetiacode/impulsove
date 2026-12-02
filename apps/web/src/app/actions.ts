@@ -1,6 +1,6 @@
 'use server';
 
-import { publishSubmissionSchema, waitlistSchema } from '@rutave/shared';
+import { publishSubmissionSchema, waitlistSchema } from '@impulsove/shared';
 import type { FormState } from '@/lib/form-state';
 import { isDemoMode } from '@/lib/env';
 import { supabase } from '@/lib/supabase';
@@ -48,8 +48,8 @@ async function sendWelcomeEmail(email: string, deviceOs: 'ios' | 'android') {
     body: JSON.stringify({
       from,
       to: email,
-      subject: 'Estás en la lista de RutaVE 🏃',
-      text: `¡Gracias por unirte!\n\nTe avisaremos apenas RutaVE esté disponible para ${device}.\nMientras tanto, comparte las fichas de carreras con tu grupo de WhatsApp.\n\n— RutaVE by Kinetia`,
+      subject: 'Estás en la lista de Impulso VE 🏃',
+      text: `¡Gracias por unirte!\n\nTe avisaremos apenas Impulso VE esté disponible para ${device}.\nMientras tanto, comparte las fichas de eventos con tu grupo de WhatsApp.\n\n— Impulso VE by Kinetia`,
     }),
     signal: AbortSignal.timeout(5000),
   }).catch(() => undefined); // El correo es opcional: nunca rompe el alta.
@@ -110,7 +110,7 @@ export async function publishEvent(_prev: FormState, formData: FormData): Promis
   if (!db) {
     if (!isDemoMode) return unavailable(formData);
     console.log('[demo] submission', { kind, title: parsed.data.title });
-    return { status: 'success', message: '¡Gracias! Lo verificamos y lo publicamos en RutaVE.' };
+    return { status: 'success', message: '¡Gracias! Lo verificamos y lo publicamos en Impulso VE.' };
   }
 
   const { error } = await db.from('submissions').insert({
@@ -120,5 +120,5 @@ export async function publishEvent(_prev: FormState, formData: FormData): Promis
     contact_info: contact,
   });
   if (error) return { status: 'error', message: 'No pudimos enviar tu evento. Inténtalo de nuevo.', values: echo(formData) };
-  return { status: 'success', message: '¡Gracias! Lo verificamos con tu contacto y lo publicamos en RutaVE.' };
+  return { status: 'success', message: '¡Gracias! Lo verificamos con tu contacto y lo publicamos en Impulso VE.' };
 }

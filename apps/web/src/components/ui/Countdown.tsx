@@ -1,6 +1,6 @@
 'use client';
 
-import { getCountdown } from '@rutave/shared';
+import { getCountdown } from '@impulsove/shared';
 import { cn } from '@/lib/cn';
 import { useNow } from '@/lib/use-now';
 
