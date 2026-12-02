@@ -8,6 +8,8 @@ import {
   SURFACE_LABELS,
   type EditionCardRow,
   type SurfaceType,
+  APPROXIMATE_PLACE_NOTE,
+  isApproximatePlace,
 } from '@impulsove/shared';
 import { router, useLocalSearchParams } from 'expo-router';
 import {
@@ -193,6 +195,9 @@ function EditionDetail({ edition: e }: { edition: EditionCardRow }) {
             <InfoCard icon={<MapPin size={20} color={theme.colors.primary} strokeWidth={2.25} />} label="Punto de salida">
               <Text variant="titleMd">{e.venue_name}</Text>
               <Text variant="bodyMd" tone="muted">{[e.venue_address, e.city, e.state].filter(Boolean).join(' · ')}</Text>
+              {isApproximatePlace(e.venue_name, e.city) ? (
+                <Text variant="bodySm" tone="muted" style={{ marginTop: 4 }}>{APPROXIMATE_PLACE_NOTE}</Text>
+              ) : null}
               {e.lat != null && e.lng != null ? (
                 <View style={{ marginTop: 10 }}>
                   <MiniMap lat={e.lat} lng={e.lng} color={sport.color} />

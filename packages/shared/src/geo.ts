@@ -62,3 +62,13 @@ export function statesForCities(citySlugs: readonly string[]): VenezuelaState[] 
   for (const slug of citySlugs) getCity(slug)?.states.forEach((s) => set.add(s));
   return [...set];
 }
+
+/**
+ * La "sede" es solo la ciudad (no se conoce el punto de salida): el pin del mapa marca el centro
+ * de la ciudad y la interfaz debe decir que la ubicación es aproximada.
+ */
+export function isApproximatePlace(venueName: string | null | undefined, city: string | null | undefined): boolean {
+  return !!venueName && !!city && venueName.trim().toLowerCase() === city.trim().toLowerCase();
+}
+
+export const APPROXIMATE_PLACE_NOTE = 'Ubicación aproximada: confirma el punto de salida con el organizador.';

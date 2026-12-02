@@ -16,7 +16,8 @@ export const EventCard = memo(function EventCard({ edition: e }: { edition: Edit
   const theme = useTheme();
   const countdown = getCountdown(e.starts_at);
   const price = priceSummary(e);
-  const place = [e.venue_name, e.city].filter(Boolean).join(' · ');
+  // Sin repetir cuando la sede es la propia ciudad ("Higuerote · Higuerote").
+  const place = [...new Set([e.venue_name, e.city].filter(Boolean))].join(' · ');
 
   return (
     <View>
