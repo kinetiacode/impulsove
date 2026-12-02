@@ -96,7 +96,7 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
     </form>
     {state.status === 'success' ? (
       <div className={cn('absolute inset-0 flex items-center', compact && 'max-w-md')}>
-        <div role="status" className="card flex w-full items-center gap-3 p-5">
+        <div role="status" className="card flex w-full items-center gap-3 p-5 text-left">
           <CheckCircle2 className="shrink-0 text-secondary" size={28} aria-hidden />
           <div>
             <p className="font-display font-bold">{state.message}</p>

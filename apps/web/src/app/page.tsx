@@ -30,8 +30,8 @@ export default async function Home() {
           <Glow className="-top-48 left-1/2 h-[640px] w-[1100px] -translate-x-1/2" intensity={0.16} />
           <div aria-hidden className="grain pointer-events-none absolute inset-0 opacity-40" />
           <div aria-hidden className="speed-lines pointer-events-none absolute inset-0" />
-          <Container className="relative grid items-center gap-14 pt-14 pb-20 lg:grid-cols-[1.15fr_0.85fr] lg:pt-20">
-            <div className="space-y-7">
+          <Container className="relative grid grid-cols-1 items-center gap-14 pt-10 pb-20 lg:grid-cols-[1.15fr_0.85fr] lg:pt-20">
+            <div className="min-w-0 space-y-7 text-center lg:text-left">
               <div className="rise" style={{ ['--rv-delay' as string]: '0ms' }}>
                 <SectionLabel index="00">Tu próximo impulso · 100 % gratis</SectionLabel>
               </div>
@@ -41,23 +41,23 @@ export default async function Home() {
               >
                 Todos los eventos deportivos de Venezuela <span className="text-primary">en una sola app.</span>
               </h1>
-              <p className="rise max-w-xl text-lg text-muted" style={{ ['--rv-delay' as string]: '260ms' }}>
+              <p className="rise mx-auto max-w-xl text-lg text-muted lg:mx-0" style={{ ['--rv-delay' as string]: '260ms' }}>
                 Deja de depender del algoritmo de Instagram. Filtra por ciudad, deporte o distancia, agenda tus eventos deportivos y compártelos por WhatsApp.
               </p>
-              <div id="beta" className="rise max-w-md scroll-mt-24" style={{ ['--rv-delay' as string]: '400ms' }}>
+              <div id="beta" className="rise mx-auto max-w-md scroll-mt-24 lg:mx-0" style={{ ['--rv-delay' as string]: '400ms' }}>
                 <WaitlistForm />
               </div>
             </div>
-            <div className="relative flex justify-center lg:justify-end">
+            <div className="relative flex min-w-0 flex-col items-center gap-5 lg:items-end">
               <Glow className="top-10 left-1/2 h-[520px] w-[420px] -translate-x-1/2" intensity={0.22} />
               <div className="animate-[rv-slide-in_1s_var(--ease-surface)_200ms_backwards]">
                 <PhoneMockup editions={upcoming} />
               </div>
               {first ? (
-                // Nunca con desplazamiento negativo: así no se sale de su columna ni pisa el texto del hero.
+                // En el flujo, justo debajo del teléfono: visible en móvil y nunca tapa el mockup ni el texto.
                 // Tarjeta quieta (sin rotar ni flotar: el texto se mantiene nítido); el movimiento
                 // lo pone el contador en vivo y el brillo del borde.
-                <div className="rise absolute bottom-10 left-0 hidden w-52 lg:block xl:left-6" style={{ ['--rv-delay' as string]: '900ms' }}>
+                <div className="rise relative w-full max-w-[300px]" style={{ ['--rv-delay' as string]: '900ms' }}>
                   <a
                     href={`/e/${first.slug}`}
                     className="card glass relative block space-y-2.5 overflow-hidden rounded-2xl px-4 py-3 shadow-2xl transition-colors"
@@ -131,13 +131,13 @@ export default async function Home() {
         {/* CÓMO FUNCIONA — BENTO */}
         <section id="como-funciona" className="scroll-mt-20 py-24">
           <Container>
-            <div className="reveal max-w-2xl space-y-3">
+            <div className="reveal max-w-2xl space-y-3 max-md:mx-auto max-md:text-center">
               <SectionLabel index="01">Cómo funciona</SectionLabel>
               <h2 className="font-display text-4xl leading-none font-extrabold tracking-[-0.03em] sm:text-5xl">
                 Un calendario neutral para todo el deporte en Venezuela.
               </h2>
             </div>
-            <div className="mt-12 grid gap-4 md:grid-cols-6">
+            <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-6">
               <Card interactive className="reveal p-6 md:col-span-4">
                 <Feature icon={<CalendarRange size={20} />} title="Calendario neutral" body="Running, trail, Hyrox, ciclismo, triatlón, natación y más deportes, de todos los organizadores y ordenados por fecha. Los eventos pasados se ocultan solos." />
                 <ul className="mt-6 divide-y divide-outline/60 rounded-xl border border-outline/60 bg-lowest">
@@ -186,7 +186,7 @@ export default async function Home() {
         {upcoming.length > 0 ? (
           <section id="proximos" className="scroll-mt-20 py-12">
             <Container>
-              <div className="reveal flex flex-wrap items-end justify-between gap-4">
+              <div className="reveal flex flex-wrap items-end justify-between gap-4 max-md:flex-col max-md:items-center max-md:text-center">
                 <div className="space-y-3">
                   <SectionLabel index="02">Próximos eventos</SectionLabel>
                   <h2 className="font-display text-4xl leading-none font-extrabold tracking-[-0.03em]">Lo que viene en Venezuela</h2>
@@ -201,20 +201,20 @@ export default async function Home() {
         {/* ORGANIZADORES */}
         <section id="publicar" className="relative scroll-mt-20 py-24">
           <Glow className="top-20 -left-40 h-[500px] w-[600px]" intensity={0.1} />
-          <Container className="relative grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
-            <div className="reveal space-y-6 lg:sticky lg:top-24 lg:self-start">
+          <Container className="relative grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+            <div className="reveal min-w-0 space-y-6 max-lg:text-center lg:sticky lg:top-24 lg:self-start">
               <SectionLabel index="03">Para organizadores</SectionLabel>
               <h2 className="font-display text-4xl leading-none font-extrabold tracking-[-0.03em] sm:text-5xl">
                 ¿Organizas eventos deportivos o lideras un club?
               </h2>
               <p className="text-lg text-muted">Publica tu evento gratis en Impulso VE y llega a deportistas de todo el país.</p>
-              <ul className="space-y-4">
+              <ul className="mx-auto max-w-md space-y-4 text-left lg:mx-0">
                 <Benefit icon={<CalendarX2 size={18} />} title="Evita choques de fecha" body="Revisa qué otros eventos hay en tu ciudad ese fin de semana antes de anunciar." />
                 <Benefit icon={<BarChart3 size={18} />} title="Mide el interés real" body="Contamos los clics a tu enlace de inscripción, guardados y compartidos." />
                 <Benefit icon={<Check size={18} />} title="Tus inscripciones siguen siendo tuyas" body="Enlazamos a tu plataforma (web, WhatsApp o Instagram). No cobramos comisión." />
               </ul>
             </div>
-            <div className="reveal">
+            <div className="reveal min-w-0">
               <PublishForm />
             </div>
           </Container>

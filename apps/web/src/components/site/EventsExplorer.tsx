@@ -59,12 +59,12 @@ export function EventsExplorer({ editions }: { editions: EditionCardRow[] }) {
         </div>
       ) : null}
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((e, i) => (
           <div
             // La key incluye el filtro: al cambiar, las tarjetas se remontan y la entrada se repite.
             key={`${sport}-${e.id}`}
-            className={touched ? 'h-full rise' : 'h-full reveal'}
+            className={touched ? 'h-full min-w-0 rise' : 'h-full min-w-0 reveal'}
             style={touched ? { ['--rv-delay' as string]: `${i * 70}ms` } : undefined}
           >
             <EventTile edition={e} />
