@@ -33,7 +33,7 @@ export function SectionLabel({ index, children, className }: { index?: string; c
 /** Wordmark Impulso VE + sello "by Kinetia". */
 export function Logo({ withKinetia = true, className }: { withKinetia?: boolean; className?: string }) {
   return (
-    <span className={cn('inline-flex items-center gap-2.5', className)}>
+    <span className={cn('inline-flex shrink-0 items-center gap-2.5', className)}>
       <svg viewBox="0 0 64 64" className="h-8 w-8" aria-hidden>
         <rect width="64" height="64" rx="16" fill="#171A1F" />
         <path d="M30 22 L23 29" stroke="#C8F135" strokeOpacity="0.55" strokeWidth="3" strokeLinecap="round" fill="none" />
@@ -41,12 +41,12 @@ export function Logo({ withKinetia = true, className }: { withKinetia?: boolean;
         <line x1="26" y1="35" x2="26" y2="51" stroke="#FF5A1F" strokeWidth="9" strokeLinecap="round" />
         <circle cx="37" cy="17" r="6.5" fill="#C8F135" />
       </svg>
-      <span className="flex items-baseline gap-2">
+      <span className="flex items-baseline gap-2 whitespace-nowrap">
         <span className="font-display text-lg font-extrabold tracking-tight">
           impulso
           <span className="ml-1.5 rounded-md bg-primary px-1.5 py-0.5 align-middle font-mono text-[10px] font-semibold tracking-widest text-[#0D0F12]">VE</span>
         </span>
-        {withKinetia ? <span className="font-mono text-[11px] text-muted">by Kinetia</span> : null}
+        {withKinetia ? <span className="hidden font-mono text-[11px] text-muted min-[420px]:inline">by Kinetia</span> : null}
       </span>
     </span>
   );

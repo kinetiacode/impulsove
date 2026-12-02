@@ -42,7 +42,7 @@ export function EventTile({ edition: e }: { edition: EditionCardRow }) {
               <MapPin size={13} aria-hidden /> {e.city}
             </p>
           ) : null}
-          <div className="mt-auto flex items-center justify-between gap-2 pt-2">
+          <div className="mt-auto flex min-h-9 items-center justify-between gap-2 pt-2">
             <span className="min-w-0 truncate font-mono text-xs">{racesLabel(e.races)}</span>
             {e.is_free ? <FreeBadge /> : price ? <span className="shrink-0 font-mono text-sm font-bold whitespace-nowrap text-primary">{price}</span> : null}
           </div>

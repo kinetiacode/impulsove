@@ -3,24 +3,29 @@ import { ArrowUpRight, Smartphone } from 'lucide-react';
 import Link from 'next/link';
 import { ButtonLink, Container, KinetiaMark, Logo } from '@/components/ui';
 import { storeLinks } from '@/lib/env';
+import { MobileNav } from './MobileNav';
 import { ThemeToggle } from './ThemeToggle';
 
 export function SiteHeader() {
   return (
     <header className="glass sticky top-0 z-40 border-b border-outline/60">
-      <Container className="flex h-16 items-center justify-between gap-4">
+      <Container className="flex h-16 items-center justify-between gap-2 sm:gap-4">
         <Link href="/" aria-label="Impulso VE, inicio">
           <Logo />
         </Link>
-        <nav aria-label="Principal" className="hidden items-center gap-7 font-display text-sm font-semibold text-muted md:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-7 font-display text-sm font-semibold whitespace-nowrap text-muted lg:flex">
           <Link href="/#como-funciona" className="transition-colors hover:text-fg">Cómo funciona</Link>
           <Link href="/#proximos" className="transition-colors hover:text-fg">Próximos eventos</Link>
           <Link href="/#publicar" className="transition-colors hover:text-fg">Publica tu evento</Link>
         </nav>
         <div className="flex items-center gap-2">
-          <ThemeToggle />
+          <div className="hidden sm:block">
+            <ThemeToggle />
+          </div>
+          <MobileNav />
           <ButtonLink href="/#beta" size="md">
-            Unirme a la beta
+            <span className="sm:hidden">Unirme</span>
+            <span className="hidden sm:inline">Unirme a la beta</span>
           </ButtonLink>
         </div>
       </Container>
@@ -68,11 +73,11 @@ export function SiteFooter() {
         </div>
         <div className="space-y-3 text-sm">
           <p className="font-display text-xs font-bold tracking-widest text-muted uppercase">Impulso VE</p>
-          <ul className="space-y-2">
-            <li><Link href="/#como-funciona" className="hover:text-primary">Cómo funciona</Link></li>
-            <li><Link href="/#proximos" className="hover:text-primary">Próximos eventos</Link></li>
-            <li><Link href="/#publicar" className="hover:text-primary">Publica tu evento gratis</Link></li>
-            <li><Link href="/privacidad" className="hover:text-primary">Política de privacidad</Link></li>
+          <ul>
+            <li><Link href="/#como-funciona" className="inline-block py-2.5 hover:text-primary md:py-1.5">Cómo funciona</Link></li>
+            <li><Link href="/#proximos" className="inline-block py-2.5 hover:text-primary md:py-1.5">Próximos eventos</Link></li>
+            <li><Link href="/#publicar" className="inline-block py-2.5 hover:text-primary md:py-1.5">Publica tu evento gratis</Link></li>
+            <li><Link href="/privacidad" className="inline-block py-2.5 hover:text-primary md:py-1.5">Política de privacidad</Link></li>
           </ul>
         </div>
         <a
