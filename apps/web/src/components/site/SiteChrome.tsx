@@ -61,11 +61,11 @@ export function StoreButtons({ className }: { className?: string }) {
 export function SiteFooter() {
   return (
     <footer className="mt-24 border-t border-outline/60 bg-lowest">
-      <Container className="grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
-        <div className="space-y-4">
+      <Container className="grid grid-cols-1 gap-10 py-14 max-md:text-center md:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="space-y-4 max-md:flex max-md:flex-col max-md:items-center">
           <Logo />
           <p className="font-display text-base font-bold tracking-tight">Tu próximo impulso.</p>
-          <p className="max-w-sm text-sm text-muted">
+          <p className="max-w-sm text-sm text-muted max-md:mx-auto">
             El calendario neutral de eventos deportivos de Venezuela: running, trail, Hyrox, ciclismo, triatlón, natación, run clubs y más.
             No vendemos inscripciones: te llevamos al enlace oficial de cada organizador.
           </p>
@@ -84,7 +84,7 @@ export function SiteFooter() {
           href={KINETIA_URL}
           target="_blank"
           rel="noopener"
-          className="card group flex flex-col justify-between gap-6 p-5 transition-colors hover:border-outline-strong"
+          className="card group flex flex-col justify-between gap-6 p-5 transition-colors hover:border-outline-strong max-md:items-center"
         >
           <span className="font-mono text-xs text-muted">Diseñado y desarrollado por</span>
           <span className="flex items-center gap-1 font-display text-3xl font-extrabold tracking-[0.2em]">
@@ -97,7 +97,7 @@ export function SiteFooter() {
           </span>
         </a>
       </Container>
-      <Container className="flex flex-col gap-2 border-t border-outline/60 py-6 font-mono text-xs text-muted sm:flex-row sm:justify-between">
+      <Container className="flex flex-col gap-2 border-t border-outline/60 py-6 font-mono text-xs text-muted max-sm:text-center sm:flex-row sm:justify-between">
         <span>© 2026 Impulso VE by Kinetia · Venezuela</span>
         <span>Información verificada con cada organizador</span>
       </Container>
