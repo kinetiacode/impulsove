@@ -81,11 +81,12 @@ const SPORT_RULES: [RegExp, SportGuess][] = [
   [/marat|carrera|run\b|race\b|corre|caminata|\d+\s*k\b/i, 'running'],
 ];
 
-export function guessSport(...texts: (string | null | undefined)[]): SportGuess | null {
+export function guessSport(...texts: (string | null | undefined)[]): SportGuess {
   const present = texts.filter((t): t is string => !!t);
   // Prioridad por regla (no por orden de texto): un "trail" en el título gana a un "21K" en una modalidad.
   for (const [re, sport] of SPORT_RULES) if (present.some((t) => re.test(t))) return sport;
-  return null;
+  // Sin pistas claras no se asume running: va a "otros" y el equipo lo ajusta al revisar.
+  return 'otros';
 }
 
 /** Diccionario pequeño de sedes/ciudades. El primer match gana (lo específico va primero). */
