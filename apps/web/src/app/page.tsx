@@ -54,9 +54,10 @@ export default async function Home() {
                 <PhoneMockup editions={upcoming} />
               </div>
               {first ? (
+                // Nunca con desplazamiento negativo: así no se sale de su columna ni pisa el texto del hero.
                 // Tarjeta quieta (sin rotar ni flotar: el texto se mantiene nítido); el movimiento
                 // lo pone el contador en vivo y el brillo del borde.
-                <div className="rise absolute bottom-10 -left-16 hidden w-52 lg:block xl:-left-28" style={{ ['--rv-delay' as string]: '900ms' }}>
+                <div className="rise absolute bottom-10 left-0 hidden w-52 lg:block xl:left-6" style={{ ['--rv-delay' as string]: '900ms' }}>
                   <a
                     href={`/e/${first.slug}`}
                     className="card glass relative block space-y-2.5 overflow-hidden rounded-2xl px-4 py-3 shadow-2xl transition-colors"
