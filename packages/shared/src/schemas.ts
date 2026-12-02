@@ -68,6 +68,9 @@ export type WaitlistInput = z.input<typeof waitlistSchema>;
 /** Valor de `sport` para deportes que no están en el catálogo; el nombre va en `otherSport`. */
 export const OTHER_SPORT = 'otro';
 
+/** Valor de `price` cuando el evento es gratis. */
+export const FREE_PRICE = 'Gratis';
+
 export const eventSubmissionSchema = z
   .object({
   kind: z.literal('new_event'),
@@ -84,7 +87,8 @@ export const eventSubmissionSchema = z
   state: z.enum(VENEZUELA_STATES).optional(),
   venue: optionalText(160),
   distances: optionalText(120),
-  price: optionalText(120),
+  // Un número en USD, o "Gratis" (el check del formulario). Vacío = precio no informado.
+  price: optionalText(120).refine((p) => !p || p === FREE_PRICE || /^d{1,5}([.,]d{1,2})?$/.test(p), 'Escribe solo el número, en USD'),
   registrationUrl: httpUrlSchema.optional().or(z.literal('').transform(() => undefined)),
   instagram: instagramHandleSchema.optional().or(z.literal('').transform(() => undefined)),
   organizerName: optionalText(120),

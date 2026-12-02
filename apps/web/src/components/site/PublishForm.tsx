@@ -1,6 +1,6 @@
 'use client';
 
-import { caracasToday, OTHER_SPORT, SPORT_LIST, VENEZUELA_STATES, WEEKDAYS } from '@impulsove/shared';
+import { caracasToday, CITIES_BY_STATE, FREE_PRICE, OTHER_SPORT, SPORT_LIST, VENEZUELA_STATES, WEEKDAYS, type VenezuelaState } from '@impulsove/shared';
 import { CheckCircle2, Send } from 'lucide-react';
 import { useActionState, useState, type ReactNode } from 'react';
 import { publishEvent } from '@/app/actions';
@@ -23,6 +23,9 @@ function Field({ label, name, error, children, className }: { label: string; nam
   );
 }
 
+/** Opción del selector para escribir una ciudad que no está en la lista. */
+const OTHER_CITY = '__otra__';
+
 /** "Publica tu evento o Run Club gratis" → tabla `submissions` (revisión humana antes de publicar). */
 export function PublishForm() {
   const [state, action, pending] = useActionState(publishEvent, IDLE);
@@ -30,6 +33,12 @@ export function PublishForm() {
   // Vacío a propósito: el deporte clasifica el evento en la app, así que se elige de forma explícita
   // (con "Running" prellenado, un trail o un ciclismo podía publicarse mal clasificado sin querer).
   const [sport, setSport] = useState<string>('');
+  const [region, setRegion] = useState('');
+  const [isFree, setIsFree] = useState(false);
+  const [price, setPrice] = useState('');
+  const [city, setCity] = useState('');
+  const [otherCity, setOtherCity] = useState('');
+  const cities = region ? CITIES_BY_STATE[region as VenezuelaState] : [];
   const e = state.status === 'error' ? (state.fieldErrors ?? {}) : {};
   const v = state.status === 'error' ? (state.values ?? {}) : {};
 
@@ -124,19 +133,49 @@ export function PublishForm() {
         </div>
       )}
 
+      {/* Primero el estado: la lista de ciudades depende de él. */}
       <div className="grid grid-cols-2 gap-4">
-        <Field label="Ciudad" name="city" error={e.city}>
-          <input id="pub-city" name="city" defaultValue={v.city} required className={input} placeholder="Ej.: Lechería" />
-        </Field>
         <Field label="Estado" name="state" error={e.state}>
-          <select id="pub-state" name="state" defaultValue={v.state ?? ''} className={input}>
-            <option value="">Selecciona</option>
+          <select
+            id="pub-state"
+            name="state"
+            value={region}
+            onChange={(ev) => {
+              setRegion(ev.target.value);
+              setCity('');
+            }}
+            required
+            className={input}
+          >
+            <option value="" disabled>Selecciona</option>
             {VENEZUELA_STATES.map((s) => (
               <option key={s} value={s}>{s}</option>
             ))}
           </select>
         </Field>
+        <Field label="Ciudad" name="city" error={e.city}>
+          <select
+            id="pub-city"
+            name={city === OTHER_CITY ? undefined : 'city'}
+            value={city}
+            onChange={(ev) => setCity(ev.target.value)}
+            disabled={!region}
+            required
+            className={cn(input, 'disabled:opacity-50')}
+          >
+            <option value="" disabled>{region ? 'Selecciona' : 'Elige el estado'}</option>
+            {cities.map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+            <option value={OTHER_CITY}>Otra ciudad</option>
+          </select>
+        </Field>
       </div>
+      {city === OTHER_CITY ? (
+        <Field label="¿Cuál ciudad?" name="otherCity" error={e.city}>
+          <input id="pub-otherCity" name="city" value={otherCity} onChange={(ev) => setOtherCity(ev.target.value)} required maxLength={80} autoFocus className={input} placeholder="Escribe la ciudad o población" />
+        </Field>
+      ) : null}
 
       {kind === 'new_club' ? (
         <Field label="Punto de encuentro" name="meetingPoint" error={e.meetingPoint}>
@@ -151,8 +190,22 @@ export function PublishForm() {
             <Field label="Distancias (opcional)" name="distances" error={e.distances}>
               <input id="pub-distances" name="distances" defaultValue={v.distances} className={input} placeholder="5K, 10K, 21K" />
             </Field>
-            <Field label="Precio (opcional)" name="price" error={e.price}>
-              <input id="pub-price" name="price" defaultValue={v.price} className={input} placeholder="Desde $25" />
+            <Field label="Precio en USD (opcional)" name="price" error={e.price}>
+              <input
+                id="pub-price"
+                name="price"
+                value={isFree ? '' : price}
+                // Solo dígitos y un separador decimal: "gratis" se marca con el check.
+                onChange={(ev) => setPrice(ev.target.value.replace(/[^d.,]/g, ''))}
+                disabled={isFree}
+                inputMode="decimal"
+                className={cn(input, 'disabled:opacity-50')}
+                placeholder={isFree ? 'Sin costo' : 'Ej.: 25'}
+              />
+              <label className="flex cursor-pointer items-center gap-2.5 pt-1 text-sm font-semibold">
+                <input type="checkbox" name="price" value={FREE_PRICE} checked={isFree} onChange={(ev) => setIsFree(ev.target.checked)} className="h-5 w-5 cursor-pointer accent-primary" />
+                Es gratis
+              </label>
             </Field>
           </div>
           <Field label="Link de inscripción (opcional)" name="registrationUrl" error={e.registrationUrl}>
