@@ -6,7 +6,7 @@ export const KINETIA_URL = 'https://kinetiacode.com';
  * Dominio web por defecto; cada app lo sobreescribe con su variable de entorno
  * (NEXT_PUBLIC_SITE_URL / EXPO_PUBLIC_WEB_URL). Cambiar al dominio propio cuando se registre.
  */
-export const DEFAULT_WEB_URL = 'https://impulsove.joseangelrabel99.workers.dev';
+export const DEFAULT_WEB_URL = 'https://impulso.kinetiacode.com';
 
 export function normalizeBaseUrl(url: string): string {
   return url.replace(/\/+$/, '');

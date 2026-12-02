@@ -43,6 +43,12 @@ export function caracasParts(input: string | Date): WallParts {
   };
 }
 
+/** Hoy en Venezuela como YYYY-MM-DD (para validar fechas y limitar el selector de fecha). */
+export function caracasToday(now: Date = new Date()): string {
+  const p = caracasParts(now);
+  return `${p.year}-${String(p.month + 1).padStart(2, '0')}-${String(p.day).padStart(2, '0')}`;
+}
+
 /** Número de día "calendario" en Venezuela (para diferencias en días naturales). */
 function caracasDayNumber(input: string | Date): number {
   return Math.floor((toDate(input).getTime() + OFFSET_MS) / DAY_MS);

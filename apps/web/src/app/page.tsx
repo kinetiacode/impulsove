@@ -159,7 +159,7 @@ export default async function Home() {
               <Card interactive className="reveal p-6 md:col-span-2">
                 <Feature icon={<MessageCircle size={20} />} accent="whatsapp" title="Listo para WhatsApp" body="Cada evento se comparte con una tarjeta limpia para tu grupo." />
                 {first ? (
-                  <pre className="mt-5 rounded-xl rounded-tl-sm bg-[#103a2b] p-3 font-sans text-xs leading-relaxed whitespace-pre-wrap text-[#e7f8ee]">
+                  <pre className="mt-5 rounded-xl rounded-tl-sm bg-[#103a2b] p-3 font-sans text-xs leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap text-[#e7f8ee]">
                     {buildWhatsAppShareMessage(first, siteUrl())}
                   </pre>
                 ) : null}

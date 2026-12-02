@@ -1,5 +1,6 @@
 /** Validaciones Zod compartidas por web (server actions) y mobile (formularios). */
 import { z } from 'zod';
+import { caracasToday } from './format';
 import { SPORT_SLUGS } from './sports';
 import { VENEZUELA_STATES } from './geo';
 
@@ -88,6 +89,11 @@ export const eventSubmissionSchema = z
   instagram: instagramHandleSchema.optional().or(z.literal('').transform(() => undefined)),
   organizerName: optionalText(120),
   notes: optionalText(1000),
+  })
+  .refine((d) => !/^\d{4}-\d{2}-\d{2}$/.test(d.date) || d.date >= caracasToday(), {
+    path: ['date'],
+    message: 'La fecha no puede ser pasada',
+    when: () => true,
   })
   .refine((d) => d.sport !== OTHER_SPORT || (d.otherSport?.length ?? 0) >= 2, {
     path: ['otherSport'],

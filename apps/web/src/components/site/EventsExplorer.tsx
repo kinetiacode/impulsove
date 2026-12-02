@@ -64,7 +64,7 @@ export function EventsExplorer({ editions }: { editions: EditionCardRow[] }) {
           <div
             // La key incluye el filtro: al cambiar, las tarjetas se remontan y la entrada se repite.
             key={`${sport}-${e.id}`}
-            className={touched ? 'rise' : 'reveal'}
+            className={touched ? 'h-full rise' : 'h-full reveal'}
             style={touched ? { ['--rv-delay' as string]: `${i * 70}ms` } : undefined}
           >
             <EventTile edition={e} />
