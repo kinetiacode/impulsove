@@ -66,7 +66,7 @@ export default function MyEventsScreen() {
         <View style={{ flex: 1, justifyContent: 'center', paddingBottom: TAB_BAR_HEIGHT }}>
           <EmptyState
             icon={Bookmark}
-            title="Aún no guardas carreras"
+            title="Aún no guardas eventos"
             body="Toca el marcador en cualquier evento y aparecerá aquí con su cuenta regresiva. No necesitas cuenta."
             action={{ label: 'Explorar eventos', icon: Compass, onPress: () => router.navigate('/') }}
           />
@@ -117,7 +117,7 @@ export default function MyEventsScreen() {
           <Surface>
             <EmptyState
               icon={Compass}
-              title="Todas tus carreras guardadas ya pasaron"
+              title="Todos tus eventos guardados ya pasaron"
               body="Busca la próxima y guárdala para ver su cuenta regresiva aquí."
               action={{ label: 'Explorar eventos', onPress: () => router.navigate('/') }}
             />

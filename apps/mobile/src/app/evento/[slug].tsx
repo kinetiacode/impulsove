@@ -224,7 +224,7 @@ function EditionDetail({ edition: e }: { edition: EditionCardRow }) {
 
           {e.description ? (
             <View style={{ gap: 8 }}>
-              <SectionTitle index="02" title="Sobre la carrera" />
+              <SectionTitle index="02" title="Sobre el evento" />
               <Text variant="bodyLg" tone="muted">{e.description}</Text>
             </View>
           ) : null}

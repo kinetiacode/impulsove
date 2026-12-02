@@ -114,7 +114,7 @@ export default function ExploreScreen() {
             <TextInput
               value={query}
               onChangeText={setQuery}
-              placeholder="Buscar carreras, ciudades u organizadores"
+              placeholder="Buscar eventos, ciudades u organizadores"
               placeholderTextColor={theme.colors.onSurfaceMuted}
               style={[styles.searchInput, { color: theme.colors.onSurface, fontFamily: 'InstrumentSans_400Regular' }]}
               returnKeyType="search"
