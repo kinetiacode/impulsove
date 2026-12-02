@@ -1,9 +1,10 @@
-import { BottomSheetBackdrop, BottomSheetModal, BottomSheetView, type BottomSheetBackdropProps } from '@gorhom/bottom-sheet';
-import { SPORT_LIST, type SportSlug } from '@rutave/shared';
+import { BottomSheetBackdrop, BottomSheetModal, BottomSheetScrollView, type BottomSheetBackdropProps } from '@gorhom/bottom-sheet';
+import { type SportSlug } from '@rutave/shared';
 import { useCallback, useState, type RefObject } from 'react';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button, Chip, sportIcon, Text } from '@/components/ui';
+import { Button, Text } from '@/components/ui';
+import { SportPicker } from './SportPicker';
 import { syncPushPreferences } from '@/lib/push';
 import { usePreferences } from '@/state/preferences';
 import { useTheme } from '@/theme';
@@ -23,40 +24,29 @@ export function SportsSheet({ sheetRef }: { sheetRef: RefObject<BottomSheetModal
   return (
     <BottomSheetModal
       ref={sheetRef}
+      snapPoints={['85%']}
+      enableDynamicSizing={false}
       onChange={(i) => i === 0 && setLocal(prefs.sports)}
       backdropComponent={renderBackdrop}
       backgroundStyle={{ backgroundColor: theme.colors.surfaceElevated, borderRadius: 28 }}
       handleIndicatorStyle={{ backgroundColor: theme.colors.outlineStrong, width: 44 }}
     >
-      <BottomSheetView style={{ paddingHorizontal: 20, paddingBottom: insets.bottom + 16, gap: 16 }}>
+      <BottomSheetScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: insets.bottom + 16, gap: 16 }}>
         <View style={{ gap: 4 }}>
           <Text variant="headlineMd">Mis deportes</Text>
-          <Text variant="bodyMd" tone="muted">Te avisaremos solo de estos deportes.</Text>
+          <Text variant="bodyMd" tone="muted">Te avisaremos solo de estos deportes. Si no eliges ninguno, de todos.</Text>
         </View>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {SPORT_LIST.map((s) => (
-            <Chip
-              key={s.slug}
-              label={s.name}
-              icon={sportIcon(s.slug)}
-              accent={s.color}
-              onAccent={s.onColor}
-              selected={local.includes(s.slug)}
-              onPress={() => setLocal((prev) => (prev.includes(s.slug) ? prev.filter((x) => x !== s.slug) : [...prev, s.slug]))}
-            />
-          ))}
-        </View>
+        <SportPicker size="md" selected={local} onToggle={(slug) => setLocal((prev) => (prev.includes(slug) ? prev.filter((x) => x !== slug) : [...prev, slug]))} />
         <Button
           label="Guardar"
           fullWidth
-          disabled={local.length === 0}
           onPress={() => {
             update({ sports: local });
             if (prefs.pushEnabled) syncPushPreferences(true, cities, local);
             sheetRef.current?.dismiss();
           }}
         />
-      </BottomSheetView>
+      </BottomSheetScrollView>
     </BottomSheetModal>
   );
 }

@@ -54,7 +54,7 @@ function filter(args: FilterArgs): EditionCardRow[] {
       if (args.p_distances?.length && !c.distances.some((km) => args.p_distances!.some((b) => matchesBucket(km, b)))) return false;
       if (args.p_featured_only && !c.is_featured) return false;
       if (q) {
-        const hay = normalizeText([c.title, c.city, c.state, c.venue_name, c.organizer_name, c.sport_name].filter(Boolean).join(' '));
+        const hay = normalizeText([c.title, c.city, c.state, c.venue_name, c.organizer_name, c.sport_name, c.home_team, c.away_team, c.round_label].filter(Boolean).join(' '));
         if (!hay.includes(q)) return false;
       }
       return true;

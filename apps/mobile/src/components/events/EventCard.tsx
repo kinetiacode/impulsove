@@ -1,4 +1,4 @@
-import { formatEventDateTime, getCountdown, priceSummary, type EditionCardRow } from '@rutave/shared';
+import { formatEventDateTime, getCountdown, normalizeFormat, priceSummary, type EditionCardRow } from '@rutave/shared';
 import { router } from 'expo-router';
 import { CalendarDays, MapPin } from 'lucide-react-native';
 import { memo } from 'react';
@@ -17,6 +17,10 @@ export const EventCard = memo(function EventCard({ edition: e }: { edition: Edit
   const countdown = getCountdown(e.starts_at);
   const price = priceSummary(e);
   const place = [e.venue_name, e.city].filter(Boolean).join(' · ');
+  // Carreras: distancias. Partidos: jornada. Torneos: primeras categorías.
+  const format = normalizeFormat(e.format);
+  const chips = format === 'race' ? e.races.slice(0, 4).map((r) => r.label) : format === 'match' ? (e.round_label ? [e.round_label] : []) : e.races.slice(0, 2).map((r) => r.label);
+  const extra = format === 'race' ? Math.max(0, e.races.length - 4) : format === 'tournament' ? Math.max(0, e.races.length - 2) : 0;
 
   return (
     <View>
@@ -61,14 +65,14 @@ export const EventCard = memo(function EventCard({ edition: e }: { edition: Edit
           ) : null}
           <View style={styles.footer}>
             <View style={styles.races}>
-              {e.races.slice(0, 4).map((r) => (
-                <View key={r.id} style={[styles.race, { backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.outline }]}>
-                  <Text variant="monoSm">{r.label}</Text>
+              {chips.map((label) => (
+                <View key={label} style={[styles.race, { backgroundColor: theme.colors.surfaceElevated, borderColor: theme.colors.outline }]}>
+                  <Text variant="monoSm" numberOfLines={1}>{label}</Text>
                 </View>
               ))}
-              {e.races.length > 4 ? (
+              {extra > 0 ? (
                 <Text variant="monoSm" tone="muted">
-                  +{e.races.length - 4}
+                  +{extra}
                 </Text>
               ) : null}
             </View>

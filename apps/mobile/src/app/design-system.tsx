@@ -37,7 +37,7 @@ export default function DesignSystemScreen() {
   const [sports, setSports] = useState<string[]>(['running']);
   const [city, setCity] = useState('caracas');
   const [saved, setSaved] = useState(false);
-  const nextRace = new Date(Date.now() + 8 * 86_400_000 + 5 * 3_600_000).toISOString();
+  const [nextRace] = useState(() => new Date(Date.now() + 8 * 86_400_000 + 5 * 3_600_000).toISOString());
 
   if (!__DEV__) {
     router.replace('/');

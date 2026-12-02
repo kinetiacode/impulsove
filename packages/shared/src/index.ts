@@ -1,6 +1,7 @@
 export * from './database.types';
 export * from './tokens';
 export * from './sports';
+export * from './event-format';
 export * from './geo';
 export * from './filters';
 export * from './format';

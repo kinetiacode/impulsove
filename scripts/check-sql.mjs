@@ -74,7 +74,7 @@ console.log('✔ seed.sql\n');
 const anon = { role: 'anon' };
 
 // ---- Lectura ----
-check('anon ve 17 ediciones vigentes', await sql('select public.count_editions();', anon), 17);
+check('anon ve 35 ediciones vigentes', await sql('select public.count_editions();', anon), 35);
 check(
   'feed en orden cronológico',
   await sql(
@@ -89,26 +89,46 @@ check('edición pasada oculta del feed', await sql(`select count(*) from public.
 check('edición pasada accesible por id (Mis Eventos)', await sql(`select count(*) from public.edition_cards where slug = 'caracas-rock-2026';`, anon), 1);
 check('borrador invisible para anon', await sql(`select count(*) from public.event_editions where status = 'draft';`, anon), 0);
 check('carreras del borrador invisibles', await sql(`select count(*) from public.event_races where distance_km = 42.2 and price_usd = 65;`, anon), 0);
-check('filtro gratis', await sql(`select public.count_editions(p_cost => 'free');`, anon), 2);
-check('filtro pagos', await sql(`select public.count_editions(p_cost => 'paid');`, anon), 15);
+check('filtro gratis', await sql(`select public.count_editions(p_cost => 'free');`, anon), 3);
+check('filtro pagos', await sql(`select public.count_editions(p_cost => 'paid');`, anon), 32);
 check('filtro trail', await sql(`select public.count_editions(p_sports => array['trail']);`, anon), 2);
-check('filtro estado Carabobo', await sql(`select public.count_editions(p_states => array['Carabobo']);`, anon), 2);
+check('filtro estado Carabobo', await sql(`select public.count_editions(p_states => array['Carabobo']);`, anon), 7);
 check('filtro distancia ultra', await sql(`select public.count_editions(p_distances => array['ultra']);`, anon), 2);
 check('filtro distancia 42K', await sql(`select public.count_editions(p_distances => array['42k']);`, anon), 1);
-check('búsqueda sin acentos ("lecheria")', await sql(`select public.count_editions(p_query => 'lecheria');`, anon), 2);
+check('búsqueda sin acentos ("lecheria")', await sql(`select public.count_editions(p_query => 'lecheria');`, anon), 3);
 check('búsqueda por organizador', await sql(`select public.count_editions(p_query => 'HIPEREVENTOS');`, anon), 4);
-check('destacados', await sql(`select public.count_editions(p_featured_only => true);`, anon), 2);
-check('paginación', await sql('select count(*) from public.search_editions(p_limit => 5, p_offset => 15);', anon), 2);
-check('rango de fechas (dic 2026)', await sql(`select public.count_editions(p_from => '2026-12-01T00:00:00-04', p_to => '2027-01-01T00:00:00-04');`, anon), 5);
+check('destacados', await sql(`select public.count_editions(p_featured_only => true);`, anon), 3);
+check('paginación', await sql('select count(*) from public.search_editions(p_limit => 5, p_offset => 15);', anon), 5);
+check('rango de fechas (dic 2026)', await sql(`select public.count_editions(p_from => '2026-12-01T00:00:00-04', p_to => '2027-01-01T00:00:00-04');`, anon), 11);
 check('precio mínimo calculado', await sql(`select min_price_usd from public.edition_cards where slug = 'reto-impronta-2026';`, anon), '25.00');
-check('run clubs activos', await sql('select count(*) from public.run_club_cards;', anon), 7);
+check('grupos activos (todos los deportes)', await sql('select count(*) from public.run_club_cards;', anon), 12);
 check('geom generado en venues', await sql('select count(*) from public.venues where geom is null;'), 0);
 check(
   'PostGIS: run clubs a < 3 km de Plaza Francia',
   await sql(`select count(*) from public.recurring_sessions
              where extensions.st_dwithin(geom, extensions.st_makepoint(-66.8494, 10.4964)::extensions.geography, 3000);`),
-  3,
+  4,
 );
+
+// ---- Todos los deportes ----
+check('18 deportes con categoría', await sql("select count(*) from public.sports where category is not null;", anon), 18);
+check('categorías esperadas', await sql("select string_agg(distinct category, ',' order by category) from public.sports;", anon), 'combate,equipo,otros,raqueta,resistencia');
+check('partidos: hay 10 con local y visitante', await sql("select count(*) from public.edition_cards where format = 'match' and home_team is not null and slug not like '%2026-10%';", anon), 10);
+check('partido trae equipos y jornada', await sql("select home_team || ' | ' || away_team || ' | ' || round_label from public.edition_cards where slug = 'leones-vs-tiburones-2026-11-25';", anon), 'Leones del Caracas | Tiburones de La Guaira | Jornada 14');
+check('entradas de un partido (races)', await sql("select jsonb_array_length(races) from public.edition_cards where slug = 'leones-vs-tiburones-2026-11-25';", anon), 3);
+check('torneos', await sql("select count(*) from public.edition_cards where format = 'tournament';", anon), 7);
+check('categoría equipo vía deportes', await sql("select public.count_editions(p_sports => array['futbol','beisbol','baloncesto','voleibol','futbol-sala','softbol']);", anon), 14);
+check('filtro béisbol', await sql("select public.count_editions(p_sports => array['beisbol']);", anon), 5);
+check('búsqueda por equipo ("tiburones")', await sql("select public.count_editions(p_query => 'tiburones');", anon), 1);
+check('búsqueda por jornada ("clásico")', await sql("select public.count_editions(p_query => 'clasico');", anon), 2);
+check('grupos de fútbol', await sql("select count(*) from public.run_club_cards where sport_slug = 'futbol';", anon), 1);
+check('grupos de resistencia', await sql("select count(*) from public.run_club_cards where sport_category = 'resistencia';", anon), 7);
+check('grupos sin deporte: ninguno', await sql('select count(*) from public.recurring_sessions where sport_id is null;'), 0);
+await checkFails('partido con un solo equipo rechazado', () =>
+  sql("update public.event_editions set home_team = 'Solo local', away_team = null where slug = 'leones-vs-tiburones-2026-11-25';"));
+await checkFails('formato inválido rechazado', () => sql("update public.events set format = 'otro' where slug = 'lvbp-2026-27';"));
+await checkFails('categoría inválida rechazada', () => sql("update public.sports set category = 'x' where slug = 'futbol';"));
+await checkFails('anon NO modifica deportes', () => sql("update public.sports set category = 'otros';", anon));
 
 // ---- Escrituras permitidas ----
 await sql(`insert into public.click_events (edition_id, action, platform)

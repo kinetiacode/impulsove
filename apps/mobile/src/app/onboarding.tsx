@@ -1,4 +1,4 @@
-import { FEATURED_CITIES, SPORT_LIST, type SportSlug } from '@rutave/shared';
+import { FEATURED_CITIES, groupedSports, type SportSlug } from '@rutave/shared';
 import { router } from 'expo-router';
 import { ArrowRight, BellRing, Check, MapPin } from 'lucide-react-native';
 import { useState } from 'react';
@@ -19,7 +19,7 @@ export default function OnboardingScreen() {
   const insets = useSafeAreaInsets();
   const { prefs, update } = usePreferences();
   const [city, setCity] = useState(prefs.city === 'all' ? 'caracas' : prefs.city);
-  const [sports, setSports] = useState<SportSlug[]>(prefs.sports.length ? prefs.sports : ['running']);
+  const [sports, setSports] = useState<SportSlug[]>(prefs.sports);
   const [wantsPush, setWantsPush] = useState(true);
   const [busy, setBusy] = useState(false);
 
@@ -55,10 +55,10 @@ export default function OnboardingScreen() {
             <Text variant="monoSm" tone="muted">by Kinetia</Text>
           </View>
           <Text variant="displayMd" style={{ marginTop: 20 }}>
-            No te pierdas ni una carrera en <Text variant="displayMd" tone="primary">Venezuela</Text>
+            Todo el deporte de <Text variant="displayMd" tone="primary">Venezuela</Text> en tu bolsillo
           </Text>
           <Text variant="bodyLg" tone="muted" style={{ marginTop: 8 }}>
-            Elige tu ciudad y tus deportes para avisarte cuando abran inscripciones. Sin crear cuenta.
+            Carreras, partidos, torneos y grupos gratis. Elige tu ciudad y tus deportes para avisarte de lo que viene. Sin crear cuenta.
           </Text>
         </Animated.View>
 
@@ -79,38 +79,43 @@ export default function OnboardingScreen() {
           <View style={styles.sectionTitle}>
             <Text variant="monoSm" tone="primary">02 —</Text>
             <Text variant="headlineSm">Tus deportes</Text>
-            <Text variant="bodySm" tone="muted">Puedes elegir varios</Text>
+            <Text variant="bodySm" tone="muted">Elige varios. Si no eliges, verás todos</Text>
           </View>
-          <View style={styles.grid}>
-            {SPORT_LIST.map((s) => {
-              const Icon = sportIcon(s.slug);
-              const selected = sports.includes(s.slug);
-              return (
-                <PressableScale
-                  key={s.slug}
-                  onPress={() => toggleSport(s.slug)}
-                  accessibilityRole="checkbox"
-                  accessibilityState={{ checked: selected }}
-                  accessibilityLabel={s.name}
-                  style={[
-                    styles.tile,
-                    {
-                      backgroundColor: selected ? withAlpha(s.color, 0.14) : theme.colors.surface,
-                      borderColor: selected ? s.color : theme.colors.hairline,
-                    },
-                  ]}
-                >
-                  <View style={[styles.tileIcon, { backgroundColor: selected ? s.color : withAlpha(s.color, 0.14) }]}>
-                    <Icon size={20} color={selected ? s.onColor : s.color} strokeWidth={2.25} />
-                  </View>
-                  <Text variant="labelLg" numberOfLines={2} style={{ flex: 1 }}>
-                    {s.slug === 'run-clubs' ? 'Run Clubs gratis' : s.name}
-                  </Text>
-                  {selected ? <Check size={16} color={s.color} strokeWidth={3} /> : null}
-                </PressableScale>
-              );
-            })}
-          </View>
+          {groupedSports().map((group) => (
+            <View key={group.category} style={{ gap: 8 }}>
+              <Text variant="labelSm" tone="muted">{group.label}</Text>
+              <View style={styles.grid}>
+                {group.sports.map((s) => {
+                  const Icon = sportIcon(s.slug);
+                  const selected = sports.includes(s.slug);
+                  return (
+                    <PressableScale
+                      key={s.slug}
+                      onPress={() => toggleSport(s.slug)}
+                      accessibilityRole="checkbox"
+                      accessibilityState={{ checked: selected }}
+                      accessibilityLabel={s.name}
+                      style={[
+                        styles.tile,
+                        {
+                          backgroundColor: selected ? withAlpha(s.color, 0.14) : theme.colors.surface,
+                          borderColor: selected ? s.color : theme.colors.hairline,
+                        },
+                      ]}
+                    >
+                      <View style={[styles.tileIcon, { backgroundColor: selected ? s.color : withAlpha(s.color, 0.14) }]}>
+                        <Icon size={20} color={selected ? s.onColor : s.color} strokeWidth={2.25} />
+                      </View>
+                      <Text variant="labelLg" numberOfLines={2} style={{ flex: 1 }}>
+                        {s.slug === 'run-clubs' ? 'Run Clubs gratis' : s.name}
+                      </Text>
+                      {selected ? <Check size={16} color={s.color} strokeWidth={3} /> : null}
+                    </PressableScale>
+                  );
+                })}
+              </View>
+            </View>
+          ))}
         </Animated.View>
 
         <Animated.View entering={FadeInDown.delay(240).duration(400)}>
@@ -119,9 +124,9 @@ export default function OnboardingScreen() {
               <BellRing size={20} color={theme.colors.primary} strokeWidth={2.25} />
             </View>
             <View style={{ flex: 1, gap: 2 }}>
-              <Text variant="titleMd">Avísame de nuevas carreras</Text>
+              <Text variant="titleMd">Avísame de lo que viene</Text>
               <Text variant="bodySm" tone="muted">
-                Solo de tu ciudad y deportes: aperturas de inscripción y recordatorios. Puedes cambiarlo en Ajustes.
+                Solo de tu ciudad y deportes: aperturas de inscripción, partidos y recordatorios. Puedes cambiarlo en Ajustes.
               </Text>
             </View>
             <Switch
@@ -141,9 +146,7 @@ export default function OnboardingScreen() {
           trailingIcon={ArrowRight}
           onPress={finish}
           loading={busy}
-          disabled={sports.length === 0}
           fullWidth
-          accessibilityHint={sports.length === 0 ? 'Elige al menos un deporte' : undefined}
         />
         <PressableScale onPress={skip} haptic={false} style={{ alignSelf: 'center', padding: 8 }} accessibilityRole="button">
           <Text variant="labelMd" tone="muted">Omitir por ahora</Text>

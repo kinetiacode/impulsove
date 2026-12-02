@@ -12,7 +12,7 @@ export const TAB_BAR_HEIGHT = 64;
 
 const TABS: Record<string, { label: string; icon: LucideIcon; accent?: 'secondary' }> = {
   index: { label: 'Explorar', icon: Compass },
-  'run-clubs': { label: 'Run Clubs', icon: Users, accent: 'secondary' },
+  grupos: { label: 'Grupos', icon: Users, accent: 'secondary' },
   mapa: { label: 'Mapa', icon: MapIcon },
   'mis-eventos': { label: 'Mis Eventos', icon: Bookmark },
   ajustes: { label: 'Ajustes', icon: Settings },

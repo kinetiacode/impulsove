@@ -27,11 +27,11 @@ const redHatMono = Red_Hat_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
   title: {
-    default: 'RutaVE by Kinetia — Todas las carreras y run clubs de Venezuela',
+    default: 'RutaVE by Kinetia — Todo el deporte de Venezuela',
     template: '%s | RutaVE',
   },
   description:
-    'Calendario neutral de carreras, trail, Hyrox, ciclismo, triatlón, natación y run clubs gratuitos en Venezuela. Filtra por ciudad, agenda y comparte por WhatsApp.',
+    'Calendario neutral de carreras, béisbol, fútbol, baloncesto, torneos y grupos gratuitos en Venezuela. Filtra por ciudad y deporte, agenda y comparte por WhatsApp.',
   applicationName: 'RutaVE',
   authors: [{ name: 'Kinetia', url: 'https://kinetiacode.com' }],
   openGraph: { type: 'website', locale: 'es_VE', siteName: 'RutaVE' },

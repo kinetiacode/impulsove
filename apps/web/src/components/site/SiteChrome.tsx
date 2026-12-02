@@ -13,7 +13,7 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Principal" className="hidden items-center gap-7 font-display text-sm font-semibold text-muted md:flex">
           <Link href="/#como-funciona" className="transition-colors hover:text-fg">Cómo funciona</Link>
-          <Link href="/#proximos" className="transition-colors hover:text-fg">Próximas carreras</Link>
+          <Link href="/#proximos" className="transition-colors hover:text-fg">Próximos eventos</Link>
           <Link href="/#publicar" className="transition-colors hover:text-fg">Publica tu evento</Link>
         </nav>
         <ButtonLink href="/#beta" size="md">
@@ -55,7 +55,7 @@ export function SiteFooter() {
         <div className="space-y-4">
           <Logo />
           <p className="max-w-sm text-sm text-muted">
-            El calendario neutral de carreras, trail, Hyrox, ciclismo, triatlón, natación y run clubs de Venezuela.
+            El calendario neutral del deporte venezolano: carreras, partidos, torneos y grupos gratuitos de todos los deportes.
             No vendemos inscripciones: te llevamos al enlace oficial de cada organizador.
           </p>
           <StoreButtons />
@@ -64,7 +64,7 @@ export function SiteFooter() {
           <p className="font-display text-xs font-bold tracking-widest text-muted uppercase">RutaVE</p>
           <ul className="space-y-2">
             <li><Link href="/#como-funciona" className="hover:text-primary">Cómo funciona</Link></li>
-            <li><Link href="/#proximos" className="hover:text-primary">Próximas carreras</Link></li>
+            <li><Link href="/#proximos" className="hover:text-primary">Próximos eventos</Link></li>
             <li><Link href="/#publicar" className="hover:text-primary">Publica tu evento gratis</Link></li>
             <li><Link href="/privacidad" className="hover:text-primary">Política de privacidad</Link></li>
           </ul>

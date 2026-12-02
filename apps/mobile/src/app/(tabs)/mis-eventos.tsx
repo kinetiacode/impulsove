@@ -1,4 +1,4 @@
-import { formatDateBlock, formatEventDateTime, getCountdown, getSport, racesLabel, type EditionCardRow } from '@rutave/shared';
+import { formatDateBlock, formatEventDateTime, getCountdown, getSport, nextUpLabel, normalizeFormat, racesLabel, type EditionCardRow } from '@rutave/shared';
 import { router } from 'expo-router';
 import { Bookmark, CalendarPlus, Compass, MapPin, Share2, Smartphone } from 'lucide-react-native';
 import { useEffect, useMemo } from 'react';
@@ -91,7 +91,7 @@ export default function MyEventsScreen() {
             <AmbientGlow intensity={0.2} cx={0.2} cy={0.9} bleed={0} />
             <View style={{ padding: 18, gap: 14 }}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                <Text variant="labelSm" color="#FF8559">Tu próximo desafío</Text>
+                <Text variant="labelSm" color="#FF8559">{nextUpLabel(normalizeFormat(next.format))}</Text>
                 <Badge label={next.city ?? 'Venezuela'} color="#F5F6F7" appearance="glass" icon={MapPin} />
               </View>
               <Text variant="headlineMd" color="#F5F6F7" numberOfLines={2}>{next.title}</Text>
@@ -157,7 +157,7 @@ function SavedRow({ edition: e, finished, onAgendar, onRemove }: { edition: Edit
           <View style={{ flex: 1, gap: 2 }}>
             <Text variant="titleMd" numberOfLines={1}>{e.title}</Text>
             <Text variant="bodySm" tone="muted" numberOfLines={1}>
-              {[racesLabel(e.races), e.city].filter(Boolean).join(' · ')}
+              {[e.format === 'race' ? racesLabel(e.races) : e.round_label, e.city].filter(Boolean).join(' · ')}
             </Text>
             <Text variant="monoSm" color={finished ? theme.colors.onSurfaceMuted : theme.colors.primary}>
               {e.status === 'cancelled' ? 'Cancelado' : getCountdown(e.starts_at).label}

@@ -110,7 +110,7 @@ export default function SettingsScreen() {
         <Group title="Comunidad">
           <Row
             icon={MessageSquarePlus}
-            label="Sugerir una carrera o run club"
+            label="Sugerir un evento o grupo"
             hint="Lo revisamos y lo publicamos gratis"
             onPress={() => router.push({ pathname: '/reportar', params: { type: 'new_event' } })}
           />

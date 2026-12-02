@@ -1,7 +1,9 @@
 # CLAUDE.md — RutaVE by Kinetia
 
-Plataforma móvil **neutral** de eventos deportivos en Venezuela (running, trail, Hyrox/funcional,
-ciclismo, triatlón, natación y run clubs gratuitos). Directorio + calendario unificado con alertas
+Plataforma móvil **neutral** del deporte en Venezuela: **todos los deportes comunes** — carreras y
+resistencia (running, trail, Hyrox, ciclismo, triatlón, natación), deportes de equipo (béisbol, fútbol,
+baloncesto, voleibol, fútbol sala, softbol), raqueta (tenis, pádel), combate y otros — más grupos
+recurrentes gratuitos (run clubs, pichangas, cancha libre). Directorio + calendario unificado con alertas
 push y compartir por WhatsApp. Diseñada y desarrollada **by Kinetia** (https://kinetiacode.com).
 
 Referencias de producto: `design/escaneo_competencia.md`. Base estructural de UI: `design/stitch/*/code.html`
@@ -136,3 +138,20 @@ Convenciones: TypeScript estricto, textos de UI en español de Venezuela, códig
 - Server Actions en `src/app/actions.ts`: Zod compartido + honeypot `website` + devuelven `values` en error
   (React 19 resetea el form tras una action).
 - Fuentes de la imagen OG en `src/assets/fonts` (OFL, licencias incluidas).
+
+### Todos los deportes (alcance ampliado)
+- **18 deportes en 5 categorías** (`resistencia`, `equipo`, `raqueta`, `combate`, `otros`): fuente única en
+  `packages/shared/src/sports.ts` + tabla `sports` (migración `…000006_all_sports.sql`). Para añadir un
+  deporte: fila en `seed.sql`, entrada en `SPORTS`, y su icono en `SportIcon` de **app y web** (los dos
+  tienen un switch/mapa propio por nombre de icono lucide).
+- **Formato del evento** (`events.format`): `race` (distancias), `tournament` (categorías con inscripción por
+  equipo) y `match` (partido: `home_team`, `away_team`, `round_label`; `event_races` = **entradas**).
+  Textos y botón principal salen de `packages/shared/src/event-format.ts`. Un partido es una *edición* de la
+  competición (el `event` es la liga, p. ej. LVBP).
+- **Grupos**: `recurring_sessions.sport_id` (la vista sigue llamándose `run_club_cards` por compatibilidad).
+  La pestaña ahora es **Grupos** (ruta `/grupos`), con filtro por deporte.
+- Explorar: fila de categorías + chips de deportes; el filtro `category` de `EventFilters` se traduce a
+  `p_sports` en `toRpcArgs` (sin cambios en las funciones SQL).
+- **Sigue fuera de alcance**: resultados, marcadores en vivo y tablas de posiciones. Los calendarios de
+  ligas (LVBP, FUTVE, SPB) del seed son **ilustrativos**: hay que cargar el fixture oficial.
+- Subir `buster` del caché persistido (`apps/mobile/src/app/_layout.tsx`) cuando cambie la forma de los datos.

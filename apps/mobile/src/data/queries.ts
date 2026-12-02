@@ -13,7 +13,7 @@ export const queryKeys = {
   map: (args: FilterArgs) => ['map', args] as const,
   edition: (slug: string) => ['edition', slug] as const,
   editionsByIds: (ids: string[]) => ['editions-by-ids', [...ids].sort()] as const,
-  runClubs: () => ['run-clubs'] as const,
+  runClubs: () => ['groups'] as const,
 };
 
 /** Args de RPC estables mientras no cambien los filtros (las fechas se recalculan por día). */

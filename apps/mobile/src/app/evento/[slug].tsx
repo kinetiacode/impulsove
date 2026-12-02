@@ -1,5 +1,11 @@
 import {
+  aboutTitle,
   formatLongDate,
+  infoDateLabel,
+  normalizeFormat,
+  priceFootnote,
+  racesSectionTitle,
+  venueLabel,
   formatTime,
   formatVerified,
   getCountdown,
@@ -87,6 +93,8 @@ function EditionDetail({ edition: e }: { edition: EditionCardRow }) {
   const [calendarBusy, setCalendarBusy] = useState(false);
   const sport = getSport(e.sport_slug);
   const countdown = getCountdown(e.starts_at);
+  const format = normalizeFormat(e.format);
+  const isVersus = format === 'match' && !!e.home_team && !!e.away_team;
   const target = registrationTarget(e);
   const cancelled = e.status === 'cancelled';
   const place = { lat: e.lat, lng: e.lng, query: [e.venue_address ?? e.venue_name, e.city, 'Venezuela'].filter(Boolean).join(', ') };
@@ -130,10 +138,15 @@ function EditionDetail({ edition: e }: { edition: EditionCardRow }) {
             {e.surface_type ? <Badge label={SURFACE_LABELS[e.surface_type as SurfaceType] ?? e.surface_type} color="#F5F6F7" appearance="glass" /> : null}
             {e.is_featured ? <FeaturedBadge /> : null}
             {e.is_free ? <FreeBadge /> : null}
+            {e.round_label ? <Badge label={e.round_label} color={sport.color} mono /> : null}
           </View>
-          <Text variant="displayMd" accessibilityRole="header">
-            {e.title}
-          </Text>
+          {isVersus ? (
+            <VersusHeader title={e.title} home={e.home_team!} away={e.away_team!} color={sport.color} />
+          ) : (
+            <Text variant="displayMd" accessibilityRole="header">
+              {e.title}
+            </Text>
+          )}
 
           {cancelled ? (
             <Surface style={styles.alert} accentBorder={withAlpha(theme.colors.error, 0.5)}>
@@ -150,16 +163,22 @@ function EditionDetail({ edition: e }: { edition: EditionCardRow }) {
             </Surface>
           )}
 
-          {/* Distancias y precios */}
+          {/* Distancias, categorías o entradas según el formato */}
           {e.races.length > 0 ? (
             <View style={{ gap: 10 }}>
-              <SectionTitle index="01" title="Distancias" />
+              <SectionTitle index="01" title={racesSectionTitle(format)} />
               <View style={styles.races}>
                 {e.races.map((r) => (
                   <Surface key={r.id} style={[styles.race, { minWidth: (width - 32 - 20) / 3 }]}>
-                    <Text variant="monoLg" style={{ fontSize: 22, lineHeight: 26 }}>
-                      {r.label}
-                    </Text>
+                    {format === 'race' ? (
+                      <Text variant="monoLg" style={{ fontSize: 22, lineHeight: 26 }}>
+                        {r.label}
+                      </Text>
+                    ) : (
+                      <Text variant="titleMd" numberOfLines={2}>
+                        {r.label}
+                      </Text>
+                    )}
                     <Text variant="monoMd" color={r.is_free ? theme.colors.secondary : theme.colors.primary}>
                       {racePriceLabel(r)}
                     </Text>
@@ -173,14 +192,14 @@ function EditionDetail({ edition: e }: { edition: EditionCardRow }) {
               </View>
               {!e.is_free ? (
                 <Text variant="bodySm" tone="muted">
-                  Precios referenciales en USD. El pago se hace directamente con el organizador (referencia en Bs a tasa BCV).
+                  {priceFootnote(format)}
                 </Text>
               ) : null}
             </View>
           ) : null}
 
           {/* Fecha */}
-          <InfoCard icon={<CalendarDays size={20} color={theme.colors.primary} strokeWidth={2.25} />} label="Fecha y hora">
+          <InfoCard icon={<CalendarDays size={20} color={theme.colors.primary} strokeWidth={2.25} />} label={infoDateLabel(format)}>
             <Text variant="titleMd">{formatLongDate(e.starts_at)}</Text>
             <Text variant="monoMd" tone="muted">{formatTime(e.starts_at)} · hora de Venezuela</Text>
             {!countdown.isPast && !cancelled ? (
@@ -190,7 +209,7 @@ function EditionDetail({ edition: e }: { edition: EditionCardRow }) {
 
           {/* Ubicación */}
           {e.venue_name || e.city ? (
-            <InfoCard icon={<MapPin size={20} color={theme.colors.primary} strokeWidth={2.25} />} label="Punto de salida">
+            <InfoCard icon={<MapPin size={20} color={theme.colors.primary} strokeWidth={2.25} />} label={venueLabel(format)}>
               <Text variant="titleMd">{e.venue_name}</Text>
               <Text variant="bodyMd" tone="muted">{[e.venue_address, e.city, e.state].filter(Boolean).join(' · ')}</Text>
               {e.lat != null && e.lng != null ? (
@@ -224,7 +243,7 @@ function EditionDetail({ edition: e }: { edition: EditionCardRow }) {
 
           {e.description ? (
             <View style={{ gap: 8 }}>
-              <SectionTitle index="02" title="Sobre la carrera" />
+              <SectionTitle index="02" title={aboutTitle(format)} />
               <Text variant="bodyLg" tone="muted">{e.description}</Text>
             </View>
           ) : null}
@@ -272,6 +291,22 @@ function EditionDetail({ edition: e }: { edition: EditionCardRow }) {
           <Button label="Compartir por WhatsApp" icon={Share2} variant="whatsapp" style={{ flex: 1 }} onPress={() => shareEditionWhatsApp(e)} />
         )}
       </Glass>
+    </View>
+  );
+}
+
+/** Cabecera de partido: local, "VS" y visitante, en grande. El título completo queda para lectores de pantalla. */
+function VersusHeader({ title, home, away, color }: { title: string; home: string; away: string; color: string }) {
+  const theme = useTheme();
+  return (
+    <View accessible accessibilityRole="header" accessibilityLabel={title} style={{ gap: 6 }}>
+      <Text variant="displayMd" importantForAccessibility="no">{home}</Text>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+        <View style={{ height: 1, flex: 1, backgroundColor: withAlpha(color, 0.4) }} />
+        <Text variant="monoMd" color={color}>VS</Text>
+        <View style={{ height: 1, flex: 1, backgroundColor: theme.colors.outline }} />
+      </View>
+      <Text variant="displayMd" importantForAccessibility="no">{away}</Text>
     </View>
   );
 }

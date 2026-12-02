@@ -1,5 +1,5 @@
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { countActiveFilters, SPORT_LIST, type EditionCardRow, type SportSlug } from '@rutave/shared';
+import { CATEGORY_META, countActiveFilters, SPORT_CATEGORIES, SPORT_LIST, type EditionCardRow, type SportCategory, type SportSlug } from '@rutave/shared';
 import { FlashList } from '@shopify/flash-list';
 import { router } from 'expo-router';
 import { ChevronDown, MapPin, Search, SearchX, SlidersHorizontal, X } from 'lucide-react-native';
@@ -55,9 +55,12 @@ export default function ExploreScreen() {
   const showFeatured = !filters.query && activeFilters === 0 && (featured.data?.length ?? 0) > 0;
 
   const selectSport = (slug: SportSlug | null) => {
-    if (slug === 'run-clubs') return router.navigate('/run-clubs');
+    if (slug === 'run-clubs') return router.navigate('/grupos');
     set({ sports: slug ? (draft.sports.length === 1 && draft.sports[0] === slug ? [] : [slug]) : [] });
   };
+
+  const selectCategory = (category: SportCategory | 'all') => set({ category, sports: [] });
+  const visibleSports = SPORT_LIST.filter((s) => draft.category === 'all' || s.category === draft.category);
 
   const header = (
     <View style={{ gap: theme.spacing.xl, paddingBottom: theme.spacing.lg }}>
@@ -136,9 +139,16 @@ export default function ExploreScreen() {
           />
         </View>
 
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: theme.spacing.page }}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: theme.spacing.page }} accessibilityLabel="Familias de deportes">
+          <Chip size="sm" label="Todo el deporte" selected={draft.category === 'all'} onPress={() => selectCategory('all')} />
+          {SPORT_CATEGORIES.map((c) => (
+            <Chip key={c} size="sm" label={CATEGORY_META[c].label} selected={draft.category === c} onPress={() => selectCategory(c)} />
+          ))}
+        </ScrollView>
+
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, paddingHorizontal: theme.spacing.page }} accessibilityLabel="Deportes">
           <Chip size="sm" label="Todos" selected={draft.sports.length === 0} onPress={() => selectSport(null)} />
-          {SPORT_LIST.map((s) => (
+          {visibleSports.map((s) => (
             <Chip
               key={s.slug}
               size="sm"

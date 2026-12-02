@@ -1,6 +1,6 @@
 import type { Database } from './database.types';
 import { statesForCities } from './geo';
-import type { SportSlug } from './sports';
+import { sportSlugsInCategory, type SportCategory, type SportSlug } from './sports';
 
 export const COST_OPTIONS = [
   { value: 'all', label: 'Todos' },
@@ -28,6 +28,8 @@ export const DATE_RANGES = [
 export type DateRange = (typeof DATE_RANGES)[number]['value'];
 
 export interface EventFilters {
+  /** Filtro rápido por familia de deportes (Resistencia, Equipo…). Se ignora si hay `sports`. */
+  category: SportCategory | 'all';
   sports: SportSlug[];
   /** Estados explícitos del bottom sheet. Si está vacío se usan los de `cities`. */
   states: string[];
@@ -40,6 +42,7 @@ export interface EventFilters {
 }
 
 export const EMPTY_FILTERS: EventFilters = {
+  category: 'all',
   sports: [],
   states: [],
   cities: [],
@@ -96,8 +99,9 @@ type FilterArgs = Database['public']['Functions']['count_editions']['Args'];
 export function toRpcArgs(f: EventFilters, now: Date = new Date()): FilterArgs {
   const states = f.states.length ? f.states : statesForCities(f.cities);
   const { from, to } = dateRangeBounds(f.dateRange, now);
+  const sports: string[] = f.sports.length ? f.sports : f.category !== 'all' ? sportSlugsInCategory(f.category) : [];
   return {
-    p_sports: f.sports.length ? f.sports : null,
+    p_sports: sports.length ? sports : null,
     p_states: states.length ? states : null,
     p_cost: f.cost,
     p_distances: f.distances.length ? f.distances : null,

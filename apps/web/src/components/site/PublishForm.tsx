@@ -1,6 +1,6 @@
 'use client';
 
-import { SPORT_LIST, VENEZUELA_STATES, WEEKDAYS } from '@rutave/shared';
+import { EVENT_FORMATS, FORMAT_LABELS, groupedSports, VENEZUELA_STATES, WEEKDAYS, type EventFormat } from '@rutave/shared';
 import { CheckCircle2, Send } from 'lucide-react';
 import { useActionState, useState, type ReactNode } from 'react';
 import { publishEvent } from '@/app/actions';
@@ -27,6 +27,7 @@ function Field({ label, name, error, children, className }: { label: string; nam
 export function PublishForm() {
   const [state, action, pending] = useActionState(publishEvent, IDLE);
   const [kind, setKind] = useState<'new_event' | 'new_club'>('new_event');
+  const [format, setFormat] = useState<EventFormat>('race');
   const e = state.status === 'error' ? (state.fieldErrors ?? {}) : {};
   const v = state.status === 'error' ? (state.values ?? {}) : {};
 
@@ -48,8 +49,8 @@ export function PublishForm() {
       <div role="radiogroup" aria-label="Tipo de publicación" className="grid grid-cols-2 gap-1 rounded-full border border-outline bg-lowest p-1">
         {(
           [
-            ['new_event', 'Evento / carrera'],
-            ['new_club', 'Run club gratis'],
+            ['new_event', 'Evento, liga o torneo'],
+            ['new_club', 'Grupo o club gratis'],
           ] as const
         ).map(([value, label]) => (
           <button
@@ -68,19 +69,54 @@ export function PublishForm() {
         ))}
       </div>
 
-      <Field label={kind === 'new_club' ? 'Nombre del run club' : 'Nombre del evento'} name="title" error={e.title}>
-        <input id="pub-title" name="title" defaultValue={v.title} required className={input} placeholder={kind === 'new_club' ? 'Ej.: Pace 0 Run' : 'Ej.: 10K Valencia 2027'} />
+      <Field label={kind === 'new_club' ? 'Nombre del grupo o club' : 'Nombre del evento'} name="title" error={e.title}>
+        <input id="pub-title" name="title" defaultValue={v.title} required className={input} placeholder={kind === 'new_club' ? 'Ej.: Pace 0 Run o Pichanga de los Martes' : 'Ej.: Copa Fútbol Sala Valencia 2027'} />
       </Field>
+
+      {kind === 'new_club' ? (
+        <Field label="Deporte del grupo" name="sport" error={e.sport}>
+          <select id="pub-club-sport" name="sport" defaultValue={v.sport ?? 'run-clubs'} className={input}>
+            {groupedSports().map((g) => (
+                <optgroup key={g.category} label={g.label}>
+                  {g.sports.map((sp) => (
+                    <option key={sp.slug} value={sp.slug}>{sp.name}</option>
+                  ))}
+                </optgroup>
+              ))}
+          </select>
+        </Field>
+      ) : null}
 
       {kind === 'new_event' ? (
         <>
           <Field label="Deporte" name="sport" error={e.sport}>
             <select id="pub-sport" name="sport" defaultValue={v.sport ?? 'running'} className={input}>
-              {SPORT_LIST.filter((s) => s.slug !== 'run-clubs').map((s) => (
-                <option key={s.slug} value={s.slug}>{s.name}</option>
+              {groupedSports().map((g) => (
+                <optgroup key={g.category} label={g.label}>
+                  {g.sports.filter((sp) => sp.slug !== 'run-clubs').map((sp) => (
+                    <option key={sp.slug} value={sp.slug}>{sp.name}</option>
+                  ))}
+                </optgroup>
               ))}
             </select>
           </Field>
+          <Field label="¿Qué tipo de evento es?" name="format" error={e.format}>
+            <select id="pub-format" name="format" value={format} onChange={(ev) => setFormat(ev.target.value as EventFormat)} className={input}>
+              {EVENT_FORMATS.map((f) => (
+                <option key={f} value={f}>{FORMAT_LABELS[f]}</option>
+              ))}
+            </select>
+          </Field>
+          {format === 'match' ? (
+            <div className="grid grid-cols-2 gap-4">
+              <Field label="Local" name="homeTeam" error={e.homeTeam}>
+                <input id="pub-homeTeam" name="homeTeam" defaultValue={v.homeTeam} className={input} placeholder="Leones del Caracas" />
+              </Field>
+              <Field label="Visitante" name="awayTeam" error={e.awayTeam}>
+                <input id="pub-awayTeam" name="awayTeam" defaultValue={v.awayTeam} className={input} placeholder="Tiburones de La Guaira" />
+              </Field>
+            </div>
+          ) : null}
           <div className="grid grid-cols-2 gap-4">
             <Field label="Fecha" name="date" error={e.date}>
               <input id="pub-date" name="date" defaultValue={v.date} type="date" required className={input} />
@@ -129,14 +165,14 @@ export function PublishForm() {
             <input id="pub-venue" name="venue" defaultValue={v.venue} className={input} placeholder="Ej.: Av. Río de Janeiro, Las Mercedes" />
           </Field>
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Distancias (opcional)" name="distances" error={e.distances}>
-              <input id="pub-distances" name="distances" defaultValue={v.distances} className={input} placeholder="5K, 10K, 21K" />
+            <Field label={format === 'race' ? 'Distancias (opcional)' : format === 'match' ? 'Entradas (opcional)' : 'Categorías (opcional)'} name="distances" error={e.distances}>
+              <input id="pub-distances" name="distances" defaultValue={v.distances} className={input} placeholder={format === 'race' ? '5K, 10K, 21K' : format === 'match' ? 'General, Preferencial' : 'Libre masculino, Sub-17'} />
             </Field>
             <Field label="Precio (opcional)" name="price" error={e.price}>
               <input id="pub-price" name="price" defaultValue={v.price} className={input} placeholder="Desde $25" />
             </Field>
           </div>
-          <Field label="Link de inscripción (opcional)" name="registrationUrl" error={e.registrationUrl}>
+          <Field label={format === 'match' ? 'Link de entradas (opcional)' : 'Link de inscripción (opcional)'} name="registrationUrl" error={e.registrationUrl}>
             <input id="pub-registrationUrl" name="registrationUrl" defaultValue={v.registrationUrl} type="url" inputMode="url" className={input} placeholder="https://" />
           </Field>
         </>
@@ -152,7 +188,7 @@ export function PublishForm() {
       </div>
 
       <Button type="submit" disabled={pending} icon={<Send size={18} aria-hidden />} className="w-full">
-        {pending ? 'Enviando…' : kind === 'new_club' ? 'Publicar run club gratis' : 'Publicar evento gratis'}
+        {pending ? 'Enviando…' : kind === 'new_club' ? 'Publicar grupo gratis' : 'Publicar evento gratis'}
       </Button>
       {state.status === 'error' ? (
         <p role="alert" className="text-center text-sm text-error">{state.message}</p>

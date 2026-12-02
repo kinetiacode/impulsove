@@ -98,7 +98,7 @@ export default function MapScreen() {
                 </View>
                 <Text variant="titleMd" numberOfLines={2} style={{ paddingRight: 28 }}>{selected.title}</Text>
                 <Text variant="monoSm" tone="muted" numberOfLines={1}>
-                  {formatShortDate(selected.starts_at)} · {racesLabel(selected.races)}
+                  {formatShortDate(selected.starts_at)} · {selected.format === 'race' ? racesLabel(selected.races) : (selected.round_label ?? selected.city ?? '')}
                 </Text>
                 {priceSummary(selected) ? (
                   <Text variant="monoSm" color={selected.is_free ? theme.colors.secondary : theme.colors.primary}>{priceSummary(selected)}</Text>

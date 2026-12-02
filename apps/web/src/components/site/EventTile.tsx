@@ -1,4 +1,4 @@
-import { formatEventDateTime, formatShortDate, priceSummary, racesLabel, type EditionCardRow } from '@rutave/shared';
+import { editionDetail, formatEventDateTime, formatShortDate, priceSummary, type EditionCardRow } from '@rutave/shared';
 import { MapPin } from 'lucide-react';
 import Link from 'next/link';
 import { Card, CountdownLabel, FreeBadge, SportBadge, SportCover } from '@/components/ui';
@@ -24,7 +24,7 @@ export function EventTile({ edition: e }: { edition: EditionCardRow }) {
             </p>
           ) : null}
           <div className="flex items-center justify-between gap-2 pt-1">
-            <span className="truncate font-mono text-xs">{racesLabel(e.races)}</span>
+            <span className="truncate font-mono text-xs">{editionDetail(e)}</span>
             {e.is_free ? <FreeBadge /> : price ? <span className="font-mono text-sm font-bold text-primary">{price}</span> : null}
           </div>
         </div>

@@ -180,3 +180,62 @@ describe('schemas', () => {
     if (r.success && r.data.kind === 'new_event') expect(r.data.instagram).toBe('mi.club');
   });
 });
+
+describe('todos los deportes', () => {
+  it('catálogo: 18 deportes, todos con categoría e icono', async () => {
+    const m = await import('./sports');
+    expect(m.SPORT_LIST).toHaveLength(18);
+    expect(m.SPORT_LIST.every((s) => s.category && s.icon && /^#[0-9A-F]{6}$/i.test(s.color))).toBe(true);
+    expect(new Set(m.SPORT_LIST.map((s) => s.slug)).size).toBe(18);
+  });
+  it('agrupa por categoría', async () => {
+    const m = await import('./sports');
+    expect(m.sportSlugsInCategory('equipo')).toEqual(['futbol', 'beisbol', 'baloncesto', 'voleibol', 'futbol-sala', 'softbol']);
+    expect(m.groupedSports().map((g) => g.category)).toEqual(['resistencia', 'equipo', 'raqueta', 'combate', 'otros']);
+    expect(m.getSport('desconocido').slug).toBe('otros');
+  });
+  it('la categoría se traduce a deportes en el RPC, y los deportes explícitos mandan', () => {
+    expect(toRpcArgs({ ...EMPTY_FILTERS, category: 'raqueta' }, NOW).p_sports).toEqual(['tenis', 'padel']);
+    expect(toRpcArgs({ ...EMPTY_FILTERS, category: 'raqueta', sports: ['boxeo'] }, NOW).p_sports).toEqual(['boxeo']);
+    expect(toRpcArgs(EMPTY_FILTERS, NOW).p_sports).toBeNull();
+  });
+  it('textos y botón según formato', async () => {
+    const f = await import('./event-format');
+    expect(f.registrationLabel('match')).toBe('Entradas / Más info');
+    expect(f.registrationLabel('tournament')).toBe('Inscribir mi equipo / Más info');
+    expect(f.racesSectionTitle('match')).toBe('Entradas');
+    expect(f.normalizeFormat('raro')).toBe('race');
+    const base = { registration_url: 'https://x.test', organizer_website: null, organizer_instagram: null };
+    const { registrationTarget } = await import('./links');
+    expect(registrationTarget({ ...base, format: 'match' })?.label).toBe('Entradas / Más info');
+    expect(registrationTarget(base)?.label).toBe('Inscribirme / Más info');
+  });
+  it('WhatsApp de un partido usa la jornada, no distancias', () => {
+    const msg = buildWhatsAppShareMessage(
+      {
+        title: 'Leones del Caracas vs Tiburones de La Guaira',
+        slug: 'leones-vs-tiburones-2026-11-25',
+        starts_at: '2026-11-25T19:00:00-04:00',
+        venue_name: 'Estadio Universitario de Caracas',
+        city: 'Caracas',
+        sport_slug: 'beisbol',
+        is_free: false,
+        min_price_usd: 5,
+        format: 'match',
+        round_label: 'Jornada 14',
+        races: [{ id: '1', label: 'General', distance_km: null, price_usd: 5, is_free: false, price_notes: null }],
+      },
+      'https://rutave.app',
+    );
+    expect(msg.split('\n')[0]).toBe('⚾ *Leones del Caracas vs Tiburones de La Guaira* (Jornada 14)');
+    expect(msg).toContain('💰 $5');
+  });
+  it('el formulario acepta formato y equipos, y grupos de cualquier deporte', () => {
+    const ev = publishSubmissionSchema.safeParse({ kind: 'new_event', title: 'Copa de prueba', sport: 'futbol-sala', format: 'tournament', date: '2027-01-17', city: 'Valencia' });
+    expect(ev.success && ev.data.kind === 'new_event' && ev.data.format).toBe('tournament');
+    const club = publishSubmissionSchema.safeParse({ kind: 'new_club', title: 'Pichanga', sport: 'futbol', dayOfWeek: 2, time: '19:30', city: 'Caracas', meetingPoint: 'Cancha UCV' });
+    expect(club.success && club.data.kind === 'new_club' && club.data.sport).toBe('futbol');
+    const def = publishSubmissionSchema.safeParse({ kind: 'new_club', title: 'Pace', dayOfWeek: 4, time: '18:30', city: 'Caracas', meetingPoint: 'Plaza' });
+    expect(def.success && def.data.kind === 'new_club' && def.data.sport).toBe('run-clubs');
+  });
+});

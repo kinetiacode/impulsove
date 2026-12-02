@@ -91,7 +91,7 @@ export default function RootLayout() {
         <ThemeProvider>
           <PersistQueryClientProvider
             client={queryClient}
-            persistOptions={{ persister, maxAge: 7 * ONE_DAY, buster: 'v1' }}
+            persistOptions={{ persister, maxAge: 7 * ONE_DAY, buster: 'v2' }}
           >
             <PreferencesProvider>
               <FavoritesProvider>

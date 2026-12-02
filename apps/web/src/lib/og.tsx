@@ -1,5 +1,5 @@
 import 'server-only';
-import { contourOpacity, contourPaths, formatLongDate, formatTime, getSport, hexToRgba, priceSummary, racesLabel, type EditionCardRow } from '@rutave/shared';
+import { contourOpacity, contourPaths, formatLongDate, formatTime, getSport, hexToRgba, priceSummary, editionDetail, type EditionCardRow } from '@rutave/shared';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
@@ -83,9 +83,9 @@ export async function editionOgImage(e: EditionCardRow | null) {
               {place ? <span>📍 {place}</span> : null}
             </div>
             <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
-              {e.races.length ? (
+              {editionDetail(e) ? (
                 <div style={{ display: 'flex', fontFamily: 'Mono', fontSize: 30, color: '#F5F6F7', border: '2px solid rgba(255,255,255,0.15)', padding: '8px 18px', borderRadius: 12 }}>
-                  {racesLabel(e.races)}
+                  {editionDetail(e)}
                 </div>
               ) : null}
               {price && !e.is_free ? (
@@ -111,9 +111,9 @@ export async function siteOgImage() {
           <Brand />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', fontFamily: 'Jakarta', fontSize: 84, lineHeight: 0.95, letterSpacing: -3, color: '#F5F6F7', maxWidth: 1000 }}>
-              Todas las carreras de Venezuela en una sola app.
+              Todo el deporte de Venezuela en una sola app.
             </div>
-            <div style={{ display: 'flex', fontFamily: 'Mono', fontSize: 28, color: '#C8F135' }}>Running · Trail · Hyrox · Ciclismo · Run clubs gratis</div>
+            <div style={{ display: 'flex', fontFamily: 'Mono', fontSize: 28, color: '#C8F135' }}>Carreras · Béisbol · Fútbol · Baloncesto · Grupos gratis</div>
           </div>
         </div>
       </div>

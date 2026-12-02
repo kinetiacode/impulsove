@@ -1,11 +1,17 @@
 import {
+  aboutTitle,
+  editionDetail,
   formatLongDate,
+  infoDateLabel,
+  normalizeFormat,
+  priceFootnote,
+  racesSectionTitle,
+  venueLabel,
   formatShortDate,
   formatTime,
   getSport,
   priceSummary,
   racePriceLabel,
-  racesLabel,
   registrationTarget,
   SURFACE_LABELS,
   type EditionCardRow,
@@ -39,7 +45,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!e) return { title: 'Evento no encontrado', robots: { index: false } };
   const place = [e.venue_name, e.city].filter(Boolean).join(', ');
   const price = priceSummary(e);
-  const description = `${formatLongDate(e.starts_at)} · ${formatTime(e.starts_at)}${place ? ` · ${place}` : ''}${e.races.length ? ` · ${racesLabel(e.races)}` : ''}${price ? ` · ${price}` : ''}. Detalles e inscripción oficial en RutaVE.`;
+  const description = `${formatLongDate(e.starts_at)} · ${formatTime(e.starts_at)}${place ? ` · ${place}` : ''}${editionDetail(e) ? ` · ${editionDetail(e)}` : ''}${price ? ` · ${price}` : ''}. Detalles e inscripción oficial en RutaVE.`;
   return {
     title: `${e.title} — ${formatShortDate(e.starts_at)}${e.city ? `, ${e.city}` : ''}`,
     description,
@@ -80,7 +86,18 @@ async function EditionDetail({ params }: Params) {
   if (!e) notFound();
 
   const sport = getSport(e.sport_slug);
+  const format = normalizeFormat(e.format);
+  const isVersus = format === 'match' && !!e.home_team && !!e.away_team;
   const target = registrationTarget(e);
+  const ctaLabel = !target
+    ? ''
+    : format === 'match'
+      ? 'Ir a entradas oficiales'
+      : format === 'tournament'
+        ? 'Inscribir mi equipo'
+        : target.label === 'Inscribirme / Más info'
+          ? 'Ir a inscripción oficial'
+          : target.label;
   const cancelled = e.status === 'cancelled';
   const go = (a: string) => `/go/${encodeURIComponent(e.slug)}?a=${a}`;
   const place = [e.venue_address ?? e.venue_name, e.city, e.state].filter(Boolean).join(' · ');
@@ -96,9 +113,20 @@ async function EditionDetail({ params }: Params) {
               {e.surface_type ? <Badge color="#F5F6F7" appearance="glass">{SURFACE_LABELS[e.surface_type as SurfaceType] ?? e.surface_type}</Badge> : null}
               {e.is_featured ? <FeaturedBadge /> : null}
               {e.is_free ? <FreeBadge /> : null}
+              {e.round_label ? <Badge color={sport.color}>{e.round_label}</Badge> : null}
               {!cancelled ? <CountdownLabel startsAt={e.starts_at} fallback={formatShortDate(e.starts_at)} appearance="glass" /> : null}
             </div>
-            <h1 className="max-w-4xl font-display text-4xl leading-[0.95] font-extrabold tracking-[-0.03em] text-balance sm:text-6xl">{e.title}</h1>
+            {isVersus ? (
+              <h1 aria-label={e.title} className="max-w-4xl font-display text-4xl leading-[0.95] font-extrabold tracking-[-0.03em] text-balance sm:text-6xl">
+                <span aria-hidden className="block">{e.home_team}</span>
+                <span aria-hidden className="my-2 flex items-center gap-4 font-mono text-lg font-medium tracking-normal" style={{ color: sport.color }}>
+                  <span className="h-px flex-1" style={{ backgroundColor: sport.color + '66' }} /> VS <span className="h-px flex-1 bg-white/15" />
+                </span>
+                <span aria-hidden className="block">{e.away_team}</span>
+              </h1>
+            ) : (
+              <h1 className="max-w-4xl font-display text-4xl leading-[0.95] font-extrabold tracking-[-0.03em] text-balance sm:text-6xl">{e.title}</h1>
+            )}
           </Container>
         </SportCover>
       </section>
@@ -113,7 +141,7 @@ async function EditionDetail({ params }: Params) {
             </Card>
           ) : null}
 
-          <InfoRow icon={<CalendarDays size={20} aria-hidden />} label="Fecha y hora">
+          <InfoRow icon={<CalendarDays size={20} aria-hidden />} label={infoDateLabel(format)}>
             <p className="font-display text-lg font-bold">{formatLongDate(e.starts_at)}</p>
             <p className="font-mono text-sm text-muted tabular">{formatTime(e.starts_at)} · hora de Venezuela</p>
             {!cancelled ? (
@@ -124,7 +152,7 @@ async function EditionDetail({ params }: Params) {
           </InfoRow>
 
           {e.venue_name || e.city ? (
-            <InfoRow icon={<MapPin size={20} aria-hidden />} label="Punto de salida">
+            <InfoRow icon={<MapPin size={20} aria-hidden />} label={venueLabel(format)}>
               <p className="font-display text-lg font-bold">{e.venue_name}</p>
               <p className="text-sm text-muted">{place}</p>
               <a href={go('maps')} target="_blank" rel="nofollow noopener" className={buttonClasses('surface', 'md', 'mt-3')}>
@@ -149,7 +177,7 @@ async function EditionDetail({ params }: Params) {
 
           {e.description ? (
             <div className="space-y-2 pt-2">
-              <h2 className="font-display text-xl font-bold">Sobre la carrera</h2>
+              <h2 className="font-display text-xl font-bold">{aboutTitle(format)}</h2>
               <p className="text-lg leading-relaxed text-muted">{e.description}</p>
             </div>
           ) : null}
@@ -169,23 +197,23 @@ async function EditionDetail({ params }: Params) {
           ) : null}
           {e.races.length ? (
             <Card className="space-y-3 p-5">
-              <p className="font-display text-xs font-bold tracking-widest text-muted uppercase">Distancias</p>
+              <p className="font-display text-xs font-bold tracking-widest text-muted uppercase">{racesSectionTitle(format)}</p>
               <ul className="grid grid-cols-2 gap-2">
                 {e.races.map((r) => (
                   <li key={r.id} className="rounded-xl border border-outline bg-lowest p-3">
-                    <p className="font-mono text-xl font-semibold">{r.label}</p>
+                    <p className={format === 'race' ? 'font-mono text-xl font-semibold' : 'font-display text-base leading-tight font-bold'}>{r.label}</p>
                     <p className={`font-mono text-sm ${r.is_free ? 'text-secondary' : 'text-primary'}`}>{racePriceLabel(r)}</p>
                     {r.price_notes ? <p className="mt-1 text-xs text-muted">{r.price_notes}</p> : null}
                   </li>
                 ))}
               </ul>
-              {!e.is_free ? <p className="text-xs text-muted">Precios referenciales en USD; el pago se hace con el organizador (ref. tasa BCV).</p> : null}
+              {!e.is_free ? <p className="text-xs text-muted">{priceFootnote(format)}</p> : null}
             </Card>
           ) : null}
           <div className="space-y-2">
             {target ? (
               <a href={go('register')} target="_blank" rel="nofollow noopener" className={buttonClasses(cancelled ? 'surface' : 'primary', 'lg', 'w-full')}>
-                {target.label === 'Inscribirme / Más info' ? 'Ir a inscripción oficial' : target.label} <ExternalLink size={16} aria-hidden />
+                {ctaLabel} <ExternalLink size={16} aria-hidden />
               </a>
             ) : null}
             <a href={go('whatsapp')} target="_blank" rel="nofollow noopener" className={buttonClasses('whatsapp', 'lg', 'w-full')}>
@@ -193,8 +221,8 @@ async function EditionDetail({ params }: Params) {
             </a>
           </div>
           <Card className="space-y-3 p-5">
-            <p className="font-display font-bold">Todas las carreras de Venezuela en tu teléfono</p>
-            <p className="text-sm text-muted">Descarga RutaVE para filtrar por ciudad, guardar tus carreras y recibir alertas.</p>
+            <p className="font-display font-bold">Todo el deporte de Venezuela en tu teléfono</p>
+            <p className="text-sm text-muted">Descarga RutaVE para filtrar por ciudad, guardar tus eventos y recibir alertas.</p>
             <StoreButtons />
           </Card>
         </aside>
@@ -243,6 +271,9 @@ function JsonLd({ edition: e }: { edition: EditionCardRow }) {
     eventStatus: e.status === 'cancelled' ? 'https://schema.org/EventCancelled' : 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     sport: getSport(e.sport_slug).name,
+    ...(e.home_team && e.away_team
+      ? { homeTeam: { '@type': 'SportsTeam', name: e.home_team }, awayTeam: { '@type': 'SportsTeam', name: e.away_team } }
+      : {}),
     description: e.description ?? undefined,
     url,
     image: [`${url}/opengraph-image`],

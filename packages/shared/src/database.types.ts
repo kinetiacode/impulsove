@@ -63,6 +63,13 @@ export type EditionCardRow = {
   distances: number[];
   min_price_usd: number | null;
   is_free: boolean;
+  /** race = carrera, tournament = torneo o copa, match = partido o función. */
+  format: 'race' | 'tournament' | 'match';
+  home_team: string | null;
+  away_team: string | null;
+  /** Jornada, fase o cartelera ("Jornada 14", "Cartelera de 8 peleas"). */
+  round_label: string | null;
+  sport_category: string;
 };
 
 export type RunClubCardRow = {
@@ -85,6 +92,10 @@ export type RunClubCardRow = {
   organizer_id: string | null;
   organizer_name: string | null;
   organizer_verified: boolean;
+  sport_slug: string;
+  sport_name: string;
+  sport_color: string;
+  sport_category: string;
 };
 
 type FilterArgs = {
@@ -109,8 +120,8 @@ export type Database = {
   public: {
     Tables: {
       sports: Table<
-        { id: string; slug: string; name: string; color: string; icon: string | null; sort_order: number },
-        { id?: string; slug: string; name: string; color: string; icon?: string | null; sort_order?: number }
+        { id: string; slug: string; name: string; color: string; icon: string | null; sort_order: number; category: string },
+        { id?: string; slug: string; name: string; color: string; icon?: string | null; sort_order?: number; category?: string }
       >;
       organizers: Table<
         {
@@ -170,6 +181,7 @@ export type Database = {
           organizer_id: string | null;
           surface_type: string | null;
           is_featured: boolean;
+          format: 'race' | 'tournament' | 'match';
           cover_image_url: string | null;
           created_at: string;
           updated_at: string;
@@ -183,6 +195,7 @@ export type Database = {
           organizer_id?: string | null;
           surface_type?: string | null;
           is_featured?: boolean;
+          format?: 'race' | 'tournament' | 'match';
           cover_image_url?: string | null;
         }
       >;
@@ -200,6 +213,9 @@ export type Database = {
           cover_image_url: string | null;
           status: EditionStatus;
           last_verified_at: string;
+          home_team: string | null;
+          away_team: string | null;
+          round_label: string | null;
           created_at: string;
           updated_at: string;
         },
@@ -216,6 +232,9 @@ export type Database = {
           cover_image_url?: string | null;
           status?: EditionStatus;
           last_verified_at?: string;
+          home_team?: string | null;
+          away_team?: string | null;
+          round_label?: string | null;
         }
       >;
       event_races: Table<
@@ -243,6 +262,7 @@ export type Database = {
       recurring_sessions: Table<
         {
           id: string;
+          sport_id: string;
           slug: string;
           organizer_id: string | null;
           title: string;
@@ -266,6 +286,7 @@ export type Database = {
         },
         {
           id?: string;
+          sport_id: string;
           slug: string;
           organizer_id?: string | null;
           title: string;

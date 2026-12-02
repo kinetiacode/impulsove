@@ -1,6 +1,5 @@
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import MapView, { Marker, PROVIDER_GOOGLE } from 'react-native-maps';
-import { Platform } from 'react-native';
 import { useTheme } from '@/theme';
 import { darkMapStyle } from './mapStyle';
 

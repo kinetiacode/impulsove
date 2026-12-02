@@ -2,9 +2,11 @@ import {
   clubSubmissionSchema,
   ERROR_REPORT_REASONS,
   errorReportSchema,
+  EVENT_FORMATS,
   eventSubmissionSchema,
-  SPORT_LIST,
+  FORMAT_LABELS,
   WEEKDAYS,
+  type EventFormat,
   type SportSlug,
 } from '@rutave/shared';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -14,7 +16,8 @@ import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, TextInput, View
 import Animated, { ZoomIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useToast } from '@/components/feedback/Toast';
-import { Button, Chip, sportIcon, Text } from '@/components/ui';
+import { SportPicker } from '@/components/events/SportPicker';
+import { Button, Chip, Text } from '@/components/ui';
 import { data } from '@/data';
 import { haptics } from '@/lib/haptics';
 import { usePreferences } from '@/state/preferences';
@@ -25,7 +28,7 @@ type Mode = 'error_report' | 'new_event' | 'new_club';
 const TITLES: Record<Mode, { title: string; body: string }> = {
   error_report: { title: 'Reportar un error', body: 'Cuéntanos qué está mal y lo corregimos con el organizador.' },
   new_event: { title: 'Sugerir un evento', body: 'Lo verificamos con el organizador y lo publicamos gratis.' },
-  new_club: { title: 'Agregar un run club', body: 'Los run clubs gratuitos se publican sin costo.' },
+  new_club: { title: 'Agregar un grupo o club', body: 'Los grupos y clubes gratuitos (run clubs, pichangas, cancha libre…) se publican sin costo.' },
 };
 
 /** "DD/MM/AAAA" → "AAAA-MM-DD" (lo que valida el esquema compartido). */
@@ -51,6 +54,10 @@ export default function SubmissionScreen() {
   const [message, setMessage] = useState('');
   const [title, setTitle] = useState('');
   const [sport, setSport] = useState<SportSlug>('running');
+  const [groupSport, setGroupSport] = useState<SportSlug>('run-clubs');
+  const [format, setFormat] = useState<EventFormat>('race');
+  const [homeTeam, setHomeTeam] = useState('');
+  const [awayTeam, setAwayTeam] = useState('');
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
   const [city, setCity] = useState(cityLabel === 'Todo el país' ? '' : cityLabel);
@@ -76,11 +83,11 @@ export default function SubmissionScreen() {
       if (!r.success) return setErrors(issues(r));
       payload = { reason: r.data.reason, message: r.data.message, editionTitle: params.title ?? null };
     } else if (mode === 'new_event') {
-      const r = eventSubmissionSchema.safeParse({ kind: 'new_event', title, sport, date: toIsoDate(date), time, city, venue, registrationUrl: link, instagram });
+      const r = eventSubmissionSchema.safeParse({ kind: 'new_event', title, sport, format, homeTeam, awayTeam, date: toIsoDate(date), time, city, venue, registrationUrl: link, instagram });
       if (!r.success) return setErrors(issues(r));
       payload = { ...r.data };
     } else {
-      const r = clubSubmissionSchema.safeParse({ kind: 'new_club', title, dayOfWeek: day, time, city, meetingPoint: venue, instagram });
+      const r = clubSubmissionSchema.safeParse({ kind: 'new_club', title, sport: groupSport, dayOfWeek: day, time, city, meetingPoint: venue, instagram });
       if (!r.success) return setErrors(issues(r));
       payload = { ...r.data };
     }
@@ -130,7 +137,7 @@ export default function SubmissionScreen() {
         {initial !== 'error_report' ? (
           <View style={styles.wrap}>
             <Chip size="sm" label="Evento" selected={mode === 'new_event'} onPress={() => setMode('new_event')} />
-            <Chip size="sm" label="Run club" selected={mode === 'new_club'} accent={theme.colors.secondary} onAccent={theme.colors.onSecondary} onPress={() => setMode('new_club')} />
+            <Chip size="sm" label="Grupo o club" selected={mode === 'new_club'} accent={theme.colors.secondary} onAccent={theme.colors.onSecondary} onPress={() => setMode('new_club')} />
           </View>
         ) : null}
 
@@ -149,18 +156,31 @@ export default function SubmissionScreen() {
           </>
         ) : (
           <>
-            <Field label={mode === 'new_club' ? 'Nombre del run club' : 'Nombre del evento'} error={errors.title}>
-              <Input value={title} onChangeText={setTitle} placeholder={mode === 'new_club' ? 'Ej.: Pace 0 Run' : 'Ej.: 10K Valencia 2027'} />
+            <Field label={mode === 'new_club' ? 'Nombre del grupo o club' : 'Nombre del evento'} error={errors.title}>
+              <Input value={title} onChangeText={setTitle} placeholder={mode === 'new_club' ? 'Ej.: Pace 0 Run o Pichanga de los Martes' : 'Ej.: Copa Fútbol Sala Valencia 2027'} />
             </Field>
             {mode === 'new_event' ? (
               <>
                 <Field label="Deporte">
+                  <SportPicker exclude={['run-clubs']} selected={[sport]} onToggle={setSport} />
+                </Field>
+                <Field label="¿Qué tipo de evento es?">
                   <View style={styles.wrap}>
-                    {SPORT_LIST.filter((s) => s.slug !== 'run-clubs').map((s) => (
-                      <Chip key={s.slug} size="sm" label={s.name} icon={sportIcon(s.slug)} accent={s.color} onAccent={s.onColor} selected={sport === s.slug} onPress={() => setSport(s.slug)} />
+                    {EVENT_FORMATS.map((f) => (
+                      <Chip key={f} size="sm" label={FORMAT_LABELS[f]} selected={format === f} onPress={() => setFormat(f)} />
                     ))}
                   </View>
                 </Field>
+                {format === 'match' ? (
+                  <View style={styles.cols}>
+                    <Field label="Local" error={errors.homeTeam} style={{ flex: 1 }}>
+                      <Input value={homeTeam} onChangeText={setHomeTeam} placeholder="Leones del Caracas" />
+                    </Field>
+                    <Field label="Visitante" error={errors.awayTeam} style={{ flex: 1 }}>
+                      <Input value={awayTeam} onChangeText={setAwayTeam} placeholder="Tiburones de La Guaira" />
+                    </Field>
+                  </View>
+                ) : null}
                 <View style={styles.cols}>
                   <Field label="Fecha" error={errors.date} style={{ flex: 1.4 }}>
                     <Input value={date} onChangeText={setDate} placeholder="DD/MM/AAAA" keyboardType="numbers-and-punctuation" maxLength={10} />
@@ -172,6 +192,9 @@ export default function SubmissionScreen() {
               </>
             ) : (
               <>
+                <Field label="Deporte del grupo">
+                  <SportPicker selected={[groupSport]} onToggle={setGroupSport} />
+                </Field>
                 <Field label="Día">
                   <View style={styles.wrap}>
                     {[1, 2, 3, 4, 5, 6, 0].map((d) => (
@@ -187,11 +210,11 @@ export default function SubmissionScreen() {
             <Field label="Ciudad" error={errors.city}>
               <Input value={city} onChangeText={setCity} placeholder="Ej.: Caracas" />
             </Field>
-            <Field label={mode === 'new_club' ? 'Punto de encuentro' : 'Lugar de salida (opcional)'} error={errors.meetingPoint ?? errors.venue}>
+            <Field label={mode === 'new_club' ? 'Punto de encuentro' : format === 'race' ? 'Lugar de salida (opcional)' : 'Estadio o sede (opcional)'} error={errors.meetingPoint ?? errors.venue}>
               <Input value={venue} onChangeText={setVenue} placeholder={mode === 'new_club' ? 'Ej.: Plaza Francia, Altamira' : 'Ej.: Av. Río de Janeiro'} />
             </Field>
             {mode === 'new_event' ? (
-              <Field label="Link de inscripción (opcional)" error={errors.registrationUrl}>
+              <Field label={format === 'match' ? 'Link de entradas (opcional)' : 'Link de inscripción (opcional)'} error={errors.registrationUrl}>
                 <Input value={link} onChangeText={setLink} placeholder="https://" autoCapitalize="none" keyboardType="url" />
               </Field>
             ) : null}

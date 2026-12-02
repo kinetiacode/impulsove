@@ -1,11 +1,14 @@
 -- =============================================================================
 -- RutaVE — seed de desarrollo
 --
--- IMPORTANTE: datos para desarrollo y QA. Las sedes y coordenadas son reales; las fechas,
+-- IMPORTANTE: datos para desarrollo y QA. Las sedes son reales (coordenadas aproximadas); las fechas,
 -- precios y algunos organizadores/clubes son ilustrativos y DEBEN verificarse con cada
 -- organizador antes de producción (actualizar `last_verified_at` al confirmar).
 -- Solo se incluyen enlaces/handles confirmados en el material de referencia; los demás quedan
 -- en NULL para que la app oculte el botón (regla: cero botones muertos).
+--
+-- Partidos (LVBP, FUTVE, baloncesto) y torneos: equipos y estadios reales, pero los CALENDARIOS son
+-- ilustrativos: sustituir por el fixture oficial de cada liga antes de producción.
 --
 -- Fechas relativas al lanzamiento (nov 2026). Hora local Venezuela: UTC-4 (-04).
 -- =============================================================================
@@ -15,16 +18,28 @@ begin;
 -- -----------------------------------------------------------------------------
 -- Deportes (debe coincidir con packages/shared/src/sports.ts)
 -- -----------------------------------------------------------------------------
-insert into public.sports (slug, name, color, icon, sort_order) values
-  ('running',   'Running',           '#FF5A1F', 'footprints', 1),
-  ('trail',     'Trail',             '#3DBE6A', 'mountain',   2),
-  ('hyrox',     'Hyrox / Funcional', '#EF4444', 'dumbbell',   3),
-  ('ciclismo',  'Ciclismo',          '#FFC21A', 'bike',       4),
-  ('triatlon',  'Triatlón',          '#FF7A90', 'medal',      5),
-  ('natacion',  'Natación',          '#2DD4BF', 'waves',      6),
-  ('run-clubs', 'Run Clubs',         '#C8F135', 'users',      7)
+insert into public.sports (slug, name, color, icon, sort_order, category) values
+  ('running',         'Running',           '#FF5A1F', 'footprints',  1, 'resistencia'),
+  ('trail',           'Trail',             '#3DBE6A', 'mountain',    2, 'resistencia'),
+  ('hyrox',           'Hyrox / Funcional', '#EF4444', 'dumbbell',    3, 'resistencia'),
+  ('ciclismo',        'Ciclismo',          '#FFC21A', 'bike',        4, 'resistencia'),
+  ('triatlon',        'Triatlón',          '#FF7A90', 'medal',       5, 'resistencia'),
+  ('natacion',        'Natación',          '#2DD4BF', 'waves',       6, 'resistencia'),
+  ('run-clubs',       'Run Clubs',         '#C8F135', 'users',       7, 'resistencia'),
+  ('futbol',          'Fútbol',            '#3B82F6', 'goal',        8, 'equipo'),
+  ('beisbol',         'Béisbol',           '#A78BFA', 'diamond',     9, 'equipo'),
+  ('baloncesto',      'Baloncesto',        '#E879F9', 'circle-dot', 10, 'equipo'),
+  ('voleibol',        'Voleibol',          '#818CF8', 'volleyball', 11, 'equipo'),
+  ('futbol-sala',     'Fútbol sala',       '#60A5FA', 'shirt',      12, 'equipo'),
+  ('softbol',         'Softbol',           '#C4B5FD', 'disc',       13, 'equipo'),
+  ('tenis',           'Tenis',             '#FDE68A', 'target',     14, 'raqueta'),
+  ('padel',           'Pádel',             '#FDBA74', 'activity',   15, 'raqueta'),
+  ('boxeo',           'Boxeo',             '#DC2626', 'hand-fist',  16, 'combate'),
+  ('artes-marciales', 'Artes marciales',   '#94A3B8', 'swords',     17, 'combate'),
+  ('otros',           'Otros deportes',    '#CBD5E1', 'trophy',     18, 'otros')
 on conflict (slug) do update
-  set name = excluded.name, color = excluded.color, icon = excluded.icon, sort_order = excluded.sort_order;
+  set name = excluded.name, color = excluded.color, icon = excluded.icon,
+      sort_order = excluded.sort_order, category = excluded.category;
 
 -- -----------------------------------------------------------------------------
 -- Organizadores
@@ -40,7 +55,17 @@ insert into public.organizers (slug, name, instagram_handle, website_url, is_ver
   ('funcional-open-ve',     'Funcional Open VE',            null,           null,                         false),
   ('rueda-libre-caracas',   'Rueda Libre Caracas',          null,           null,                         false),
   ('corre-por-todos',       'Fundación Corre por Todos',    null,           null,                         false),
-  ('lara-corre',            'Lara Corre',                   null,           null,                         false)
+  ('lara-corre',            'Lara Corre',                   null,           null,                         false),
+  ('lvbp',                  'LVBP — Liga Venezolana de Béisbol Profesional', null, null,                   false),
+  ('futve',                 'Liga FUTVE',                   null,           null,                         false),
+  ('spb',                   'Superliga Profesional de Baloncesto', null,    null,                         false),
+  ('futbol-sala-carabobo',  'Liga de Fútbol Sala Carabobo', null,           null,                         false),
+  ('padel-lecheria',        'Pádel Lechería Club',          null,           null,                         false),
+  ('voley-playa-ne',        'Voleibol de Playa Nueva Esparta', null,        null,                         false),
+  ('tenis-merida',          'Club de Tenis de Mérida',      null,           null,                         false),
+  ('federacion-karate-ve',  'Karate Venezuela (ilustrativo)', null,         null,                         false),
+  ('boxeo-amateur-ccs',     'Boxeo Amateur Caracas',        null,           null,                         false),
+  ('comunidad-parque-este', 'Comunidad Parque del Este',    null,           null,                         false)
 on conflict (slug) do nothing;
 
 -- -----------------------------------------------------------------------------
@@ -62,7 +87,21 @@ insert into public.venues (name, city, state, address, lat, lng) values
   ('Plaza Bolívar de Mérida',             'Mérida',       'Mérida',           'Plaza Bolívar, centro de Mérida',                   8.5980, -71.1440),
   ('La Culata, Sierra Nevada',            'Mérida',       'Mérida',           'Acceso al Parque Nacional Sierra de La Culata',     8.7000, -71.0750),
   ('Vereda del Lago',                     'Maracaibo',    'Zulia',            'Parque Vereda del Lago, entrada Av. El Milagro',   10.6780, -71.6070),
-  ('Parque del Este Barquisimeto',        'Barquisimeto', 'Lara',             'Parque Zoológico y Botánico Bararida, Av. Libertador', 10.0700, -69.2950);
+  ('Parque del Este Barquisimeto',        'Barquisimeto', 'Lara',             'Parque Zoológico y Botánico Bararida, Av. Libertador', 10.0700, -69.2950),
+  ('Estadio Universitario de Caracas',    'Caracas',      'Distrito Capital', 'Ciudad Universitaria de Caracas (UCV)',           10.4893, -66.8897),
+  ('Estadio Olímpico de la UCV',          'Caracas',      'Distrito Capital', 'Ciudad Universitaria de Caracas (UCV)',           10.4872, -66.8921),
+  ('Poliedro de Caracas',                 'Caracas',      'Distrito Capital', 'Autopista Francisco Fajardo, El Valle',           10.4337, -66.9418),
+  ('Estadio José Bernardo Pérez',         'Valencia',     'Carabobo',         'Valencia',                                        10.1782, -68.0065),
+  ('Estadio Misael Delgado',              'Valencia',     'Carabobo',         'Valencia',                                        10.2036, -68.0071),
+  ('Gimnasio Cerrado de Naguanagua',      'Valencia',     'Carabobo',         'Naguanagua',                                      10.2380, -68.0100),
+  ('Estadio José Pérez Colmenares',       'Maracay',      'Aragua',           'Maracay',                                         10.2452, -67.5887),
+  ('Estadio Antonio Herrera Gutiérrez',   'Barquisimeto', 'Lara',             'Barquisimeto',                                    10.0630, -69.2810),
+  ('Estadio Alfonso Chico Carrasquel',    'Puerto La Cruz','Anzoátegui',      'Puerto La Cruz',                                  10.2178, -64.6296),
+  ('Estadio Luis Aparicio El Grande',     'Maracaibo',    'Zulia',            'Maracaibo',                                       10.6733, -71.6336),
+  ('Estadio Metropolitano de Mérida',     'Mérida',       'Mérida',           'Mérida',                                           8.6090, -71.1390),
+  ('Complejo de Pádel Costa Azul',        'Lechería',     'Anzoátegui',       'Lechería',                                        10.1950, -64.6860),
+  ('Playa El Agua',                       'Margarita',    'Nueva Esparta',    'Playa El Agua, isla de Margarita',                11.1380, -63.8440),
+  ('Club de Tenis de Mérida',             'Mérida',       'Mérida',           'Mérida',                                           8.5950, -71.1500);
 
 -- -----------------------------------------------------------------------------
 -- Eventos (marcas/series) + ediciones + modalidades
@@ -70,16 +109,16 @@ insert into public.venues (name, city, state, address, lat, lng) values
 -- -----------------------------------------------------------------------------
 create or replace function pg_temp.add_event(
   p_slug text, p_title text, p_sport text, p_organizer text, p_surface text,
-  p_featured boolean, p_description text
+  p_featured boolean, p_description text, p_format text default 'race'
 ) returns uuid language plpgsql as $$
 declare v_id uuid;
 begin
-  insert into public.events (slug, title, description, sport_id, organizer_id, surface_type, is_featured)
+  insert into public.events (slug, title, description, sport_id, organizer_id, surface_type, is_featured, format)
   values (
     p_slug, p_title, p_description,
     (select id from public.sports where slug = p_sport),
     (select id from public.organizers where slug = p_organizer),
-    p_surface, p_featured
+    p_surface, p_featured, p_format
   )
   returning id into v_id;
   return v_id;
@@ -89,16 +128,18 @@ create or replace function pg_temp.add_edition(
   p_event_slug text, p_slug text, p_title text, p_venue text, p_starts_at timestamptz,
   p_registration_url text, p_races jsonb,
   p_status public.edition_status default 'published',
-  p_verified_days_ago int default 2
+  p_verified_days_ago int default 2,
+  p_home text default null, p_away text default null, p_round text default null
 ) returns uuid language plpgsql as $$
 declare v_id uuid; v_race jsonb; v_i int := 0;
 begin
-  insert into public.event_editions (event_id, venue_id, slug, year, title, starts_at, registration_url, status, last_verified_at)
+  insert into public.event_editions (event_id, venue_id, slug, year, title, starts_at, registration_url, status, last_verified_at, home_team, away_team, round_label)
   values (
     (select id from public.events where slug = p_event_slug),
     (select id from public.venues where name = p_venue),
     p_slug, extract(year from p_starts_at at time zone 'America/Caracas')::int, p_title, p_starts_at,
-    p_registration_url, p_status, now() - make_interval(days => p_verified_days_ago)
+    p_registration_url, p_status, now() - make_interval(days => p_verified_days_ago),
+    p_home, p_away, p_round
   )
   returning id into v_id;
 
@@ -231,6 +272,113 @@ select pg_temp.add_edition('travesia-naiguata', 'travesia-naiguata-2027', 'Trave
   'Playa Los Ángeles, Naiguatá', '2027-03-14 07:30-04', null,
   '[{"label":"1,5K","km":1.5,"usd":25},{"label":"3K","km":3,"usd":35}]');
 
+-- Béisbol · LVBP ----------------------------------------------------------------
+-- En un partido, event_races = ENTRADAS (General, Preferencial…). Calendario ilustrativo.
+select pg_temp.add_event('lvbp-2026-27', 'LVBP 2026-27', 'beisbol', 'lvbp', 'estadio', false,
+  'Temporada regular de la Liga Venezolana de Béisbol Profesional. Ocho equipos, juegos casi todas las noches y entradas en la taquilla de cada estadio.', 'match');
+select pg_temp.add_edition('lvbp-2026-27', 'leones-vs-tiburones-2026-11-25', 'Leones del Caracas vs Tiburones de La Guaira',
+  'Estadio Universitario de Caracas', '2026-11-25 19:00-04', null,
+  '[{"label":"General","usd":5},{"label":"Preferencial","usd":12},{"label":"Palco","usd":25,"notes":"Incluye estacionamiento"}]',
+  'published', 2, 'Leones del Caracas', 'Tiburones de La Guaira', 'Jornada 14');
+select pg_temp.add_edition('lvbp-2026-27', 'magallanes-vs-tigres-2026-11-27', 'Navegantes del Magallanes vs Tigres de Aragua',
+  'Estadio José Bernardo Pérez', '2026-11-27 19:00-04', null,
+  '[{"label":"General","usd":4},{"label":"Preferencial","usd":10}]',
+  'published', 2, 'Navegantes del Magallanes', 'Tigres de Aragua', 'Jornada 15');
+select pg_temp.add_edition('lvbp-2026-27', 'cardenales-vs-aguilas-2026-11-28', 'Cardenales de Lara vs Águilas del Zulia',
+  'Estadio Antonio Herrera Gutiérrez', '2026-11-28 18:30-04', null,
+  '[{"label":"General","usd":4},{"label":"Preferencial","usd":10}]',
+  'published', 2, 'Cardenales de Lara', 'Águilas del Zulia', 'Jornada 15');
+select pg_temp.add_edition('lvbp-2026-27', 'caribes-vs-bravos-2026-12-02', 'Caribes de Anzoátegui vs Bravos de Margarita',
+  'Estadio Alfonso Chico Carrasquel', '2026-12-02 19:00-04', null,
+  '[{"label":"General","usd":4},{"label":"Preferencial","usd":9}]',
+  'published', 2, 'Caribes de Anzoátegui', 'Bravos de Margarita', 'Jornada 16');
+
+select pg_temp.add_event('lvbp-clasico', 'El Clásico: Leones vs Magallanes', 'beisbol', 'lvbp', 'estadio', true,
+  'La rivalidad más grande del béisbol venezolano. Leones del Caracas recibe a los Navegantes del Magallanes en el Universitario.', 'match');
+select pg_temp.add_edition('lvbp-clasico', 'leones-vs-magallanes-clasico-2026-12-05', 'Leones del Caracas vs Navegantes del Magallanes',
+  'Estadio Universitario de Caracas', '2026-12-05 19:00-04', null,
+  '[{"label":"General","usd":8},{"label":"Preferencial","usd":18},{"label":"Palco","usd":35,"notes":"Incluye estacionamiento"}]',
+  'published', 1, 'Leones del Caracas', 'Navegantes del Magallanes', 'Jornada 17 · El Clásico');
+
+-- Fútbol · Liga FUTVE ------------------------------------------------------------
+select pg_temp.add_event('futve-2026', 'Liga FUTVE', 'futbol', 'futve', 'estadio', false,
+  'Primera división del fútbol venezolano. Entradas en la taquilla del estadio local; los horarios pueden variar por transmisión.', 'match');
+select pg_temp.add_edition('futve-2026', 'caracas-fc-vs-dlg-2026-11-29', 'Caracas FC vs Deportivo La Guaira',
+  'Estadio Olímpico de la UCV', '2026-11-29 16:00-04', null,
+  '[{"label":"General","usd":3},{"label":"Tribuna","usd":8}]',
+  'published', 2, 'Caracas FC', 'Deportivo La Guaira', 'Jornada 18');
+select pg_temp.add_edition('futve-2026', 'carabobo-vs-zamora-2026-11-29', 'Carabobo FC vs Zamora FC',
+  'Estadio Misael Delgado', '2026-11-29 18:15-04', null,
+  '[{"label":"General","usd":3},{"label":"Tribuna","usd":7}]',
+  'published', 2, 'Carabobo FC', 'Zamora FC', 'Jornada 18');
+select pg_temp.add_edition('futve-2026', 'estudiantes-vs-tachira-2026-12-06', 'Estudiantes de Mérida vs Deportivo Táchira',
+  'Estadio Metropolitano de Mérida', '2026-12-06 15:00-04', null,
+  '[{"label":"General","usd":3},{"label":"Tribuna","usd":6}]',
+  'published', 2, 'Estudiantes de Mérida', 'Deportivo Táchira', 'Jornada 19 · Clásico andino');
+
+-- Baloncesto · Superliga ---------------------------------------------------------
+select pg_temp.add_event('spb-2026', 'Superliga Profesional de Baloncesto', 'baloncesto', 'spb', 'indoor', false,
+  'La liga profesional de baloncesto de Venezuela. Partidos entre semana por la noche, con entrada general y localidades preferenciales.', 'match');
+select pg_temp.add_edition('spb-2026', 'trotamundos-vs-guaiqueries-2026-12-03', 'Trotamundos de Carabobo vs Guaiqueríes de Margarita',
+  'Gimnasio Cerrado de Naguanagua', '2026-12-03 19:30-04', null,
+  '[{"label":"General","usd":4},{"label":"Preferencial","usd":10}]',
+  'published', 2, 'Trotamundos de Carabobo', 'Guaiqueríes de Margarita', 'Jornada 9');
+select pg_temp.add_edition('spb-2026', 'cocodrilos-vs-gigantes-2026-12-10', 'Cocodrilos de Caracas vs Gigantes de Guayana',
+  'Poliedro de Caracas', '2026-12-10 19:00-04', null,
+  '[{"label":"General","usd":5},{"label":"Preferencial","usd":12}]',
+  'published', 2, 'Cocodrilos de Caracas', 'Gigantes de Guayana', 'Jornada 10');
+
+-- Torneos y copas (inscripción por equipo / pareja) --------------------------------
+select pg_temp.add_event('copa-futbol-sala-valencia', 'Copa de Fútbol Sala Valencia', 'futbol-sala', 'futbol-sala-carabobo', 'cancha', false,
+  'Torneo de fútbol sala en formato de grupos y eliminación directa. Cada equipo juega mínimo tres partidos. Inscripción por equipo, con árbitros y balón oficial.', 'tournament');
+select pg_temp.add_edition('copa-futbol-sala-valencia', 'copa-futbol-sala-valencia-2027', 'Copa de Fútbol Sala Valencia 2027',
+  'Gimnasio Cerrado de Naguanagua', '2027-01-17 08:00-04', null,
+  '[{"label":"Libre masculino","usd":120,"notes":"Por equipo"},{"label":"Libre femenino","usd":100,"notes":"Por equipo"},{"label":"Sub-17","usd":80,"notes":"Por equipo"}]');
+
+select pg_temp.add_event('open-padel-lecheria', 'Open de Pádel Lechería', 'padel', 'padel-lecheria', 'cancha', false,
+  'Torneo de pádel por parejas y categorías, con fase de grupos y cuadro final el domingo. Pelotas oficiales y premiación.', 'tournament');
+select pg_temp.add_edition('open-padel-lecheria', 'open-padel-lecheria-2027', 'Open de Pádel Lechería 2027',
+  'Complejo de Pádel Costa Azul', '2027-01-24 08:00-04', null,
+  '[{"label":"3ra categoría","usd":40,"notes":"Por pareja"},{"label":"4ta categoría","usd":40,"notes":"Por pareja"},{"label":"Mixto","usd":45,"notes":"Por pareja"}]');
+
+select pg_temp.add_event('voley-playa-margarita', 'Torneo de Voleibol de Playa Margarita', 'voleibol', 'voley-playa-ne', 'arena', false,
+  'Torneo de dúos en las canchas de arena de Playa El Agua. Categorías masculina y femenina, con premiación y música.', 'tournament');
+select pg_temp.add_edition('voley-playa-margarita', 'voley-playa-margarita-2027', 'Torneo de Voleibol de Playa Margarita 2027',
+  'Playa El Agua', '2027-02-06 09:00-04', null,
+  '[{"label":"Dúos masculino","usd":30,"notes":"Por dúo"},{"label":"Dúos femenino","usd":30,"notes":"Por dúo"}]');
+
+select pg_temp.add_event('abierto-tenis-merida', 'Abierto de Tenis de Mérida', 'tenis', 'tenis-merida', 'cancha', false,
+  'Torneo abierto en canchas de arcilla a más de 1.500 m de altura. Individuales y dobles por categorías.', 'tournament');
+select pg_temp.add_edition('abierto-tenis-merida', 'abierto-tenis-merida-2027', 'Abierto de Tenis de Mérida 2027',
+  'Club de Tenis de Mérida', '2027-02-13 08:00-04', null,
+  '[{"label":"Singles libre","usd":25},{"label":"Dobles","usd":40,"notes":"Por pareja"}]');
+
+select pg_temp.add_event('copa-softbol-carabobo', 'Copa de Softbol Carabobo', 'softbol', 'futbol-sala-carabobo', 'estadio', false,
+  'Torneo de softbol mixto con equipos de toda la región central. Inscripción por equipo con tope de 14 jugadores.', 'tournament');
+select pg_temp.add_edition('copa-softbol-carabobo', 'copa-softbol-carabobo-2027', 'Copa de Softbol Carabobo 2027',
+  'Estadio José Bernardo Pérez', '2027-03-06 08:00-04', null,
+  '[{"label":"Equipo mixto","usd":150,"notes":"Por equipo"}]');
+
+select pg_temp.add_event('campeonato-karate-nacional', 'Campeonato Nacional de Karate', 'artes-marciales', 'federacion-karate-ve', 'indoor', false,
+  'Competencia de kata y kumite por edades y cinturones. Inscripción individual con la academia.', 'tournament');
+select pg_temp.add_edition('campeonato-karate-nacional', 'campeonato-karate-nacional-2027', 'Campeonato Nacional de Karate 2027',
+  'Poliedro de Caracas', '2027-03-20 08:00-04', null,
+  '[{"label":"Kata individual","usd":20,"notes":"Por atleta"},{"label":"Kumite","usd":25,"notes":"Por atleta"}]');
+
+select pg_temp.add_event('mundialito-parque-este', 'Mundialito Comunitario', 'futbol-sala', 'comunidad-parque-este', 'cancha', false,
+  'Torneo comunitario gratuito de fútbol sala entre vecinos y comunidades. Cupos limitados por orden de inscripción.', 'tournament');
+select pg_temp.add_edition('mundialito-parque-este', 'mundialito-parque-este-2026-12', 'Mundialito Comunitario — Diciembre',
+  'Parque del Este', '2026-12-12 08:00-04', null,
+  '[{"label":"Equipos de 5","free":true,"notes":"Inscripción gratuita"}]');
+
+-- Función de boxeo: entradas, sin equipos (formato partido con cartelera).
+select pg_temp.add_event('velada-boxeo-caracas', 'Velada de Boxeo Amateur', 'boxeo', 'boxeo-amateur-ccs', 'indoor', false,
+  'Cartelera de peleas amateur con púgiles de Caracas y Miranda. Entradas en la puerta del Poliedro.', 'match');
+select pg_temp.add_edition('velada-boxeo-caracas', 'velada-boxeo-caracas-2027-02', 'Velada de Boxeo Amateur — Caracas',
+  'Poliedro de Caracas', '2027-02-20 18:00-04', null,
+  '[{"label":"General","usd":5},{"label":"Ring side","usd":20}]',
+  'published', 2, null, null, 'Cartelera de 8 peleas');
+
 -- Edición en borrador: NO debe ser visible para anon (valida RLS).
 select pg_temp.add_edition('maraton-caf', 'maraton-caf-2028-borrador', 'Maratón CAF 2028',
   'Paseo Los Próceres', '2028-04-09 05:30-04', null,
@@ -239,36 +387,56 @@ select pg_temp.add_edition('maraton-caf', 'maraton-caf-2028-borrador', 'Maratón
 -- -----------------------------------------------------------------------------
 -- Run Clubs (sesiones semanales gratuitas)
 -- -----------------------------------------------------------------------------
-insert into public.recurring_sessions
-  (slug, title, description, day_of_week, start_time, meeting_point, city, state, lat, lng, pace_info, distance_label)
-values
-  ('pace-0-run', 'Pace 0 Run',
-   'Shakeout nocturno de mitad de semana. Nadie se queda atrás: el grupo espera en cada vuelta.',
-   4, '18:30', 'Plaza Francia, Altamira', 'Caracas', 'Miranda', 10.4964, -66.8494,
-   'Todos los ritmos', '5K'),
-  ('parque-del-este-runners', 'Parque del Este Runners',
-   'Fondo de sábado dentro del Parque del Este con grupos por ritmo y estiramiento al final.',
-   6, '06:00', 'Entrada principal, Parque del Este', 'Caracas', 'Miranda', 10.4943, -66.8370,
-   'Grupos de 5:00 a 7:30 min/km', '10K fondo'),
-  ('avila-trail-club', 'Ávila Trail Club',
-   'Subida dominical a Sabas Nieves para iniciarse en montaña. Lleva agua y calzado con agarre.',
-   0, '06:30', 'Puesto de guardaparques Sabas Nieves', 'Caracas', 'Miranda', 10.5100, -66.8470,
-   'Ritmo conversacional, caminata permitida', '6K trail'),
-  ('valencia-night-runners', 'Valencia Night Runners',
-   'Rodaje nocturno por el Parque Negra Hipólita con chalecos reflectivos y regreso en grupo.',
-   2, '19:00', 'Parque Negra Hipólita, Av. Bolívar Norte', 'Valencia', 'Carabobo', 10.2080, -68.0010,
-   'Todos los ritmos', '6K'),
-  ('lecheria-run-club', 'Lechería Run Club',
-   'Atardecer frente al mar desde Playa Lido hasta El Morro, con opción de chapuzón al final.',
-   3, '18:00', 'Av. Principal de Lechería, Playa Lido', 'Lechería', 'Anzoátegui', 10.1930, -64.6930,
-   'Grupos de 5:30 y 6:30 min/km', '5–8K'),
-  ('vereda-runners-maracaibo', 'Vereda Runners Maracaibo',
-   'Rodaje de lunes por la Vereda del Lago para arrancar la semana. Hidratación compartida.',
-   1, '18:00', 'Vereda del Lago, entrada Av. El Milagro', 'Maracaibo', 'Zulia', 10.6780, -71.6070,
-   'Todos los ritmos', '6K'),
-  ('merida-run-club', 'Mérida Run Club',
-   'Sábados de altura por el centro de Mérida con subida opcional. Ideal para ganar fondo.',
-   6, '07:00', 'Plaza Bolívar de Mérida', 'Mérida', 'Mérida', 8.5980, -71.1440,
-   'Todos los ritmos', '8K');
+create or replace function pg_temp.add_group(
+  p_sport text, p_slug text, p_title text, p_description text, p_day int, p_time time,
+  p_meeting text, p_city text, p_state text, p_lat double precision, p_lng double precision,
+  p_pace text, p_distance text
+) returns void language sql as $$
+  insert into public.recurring_sessions
+    (sport_id, slug, title, description, day_of_week, start_time, meeting_point, city, state, lat, lng, pace_info, distance_label)
+  values
+    ((select id from public.sports where slug = p_sport), p_slug, p_title, p_description, p_day, p_time,
+     p_meeting, p_city, p_state, p_lat, p_lng, p_pace, p_distance);
+$$;
+
+-- Run clubs
+select pg_temp.add_group('run-clubs', 'pace-0-run', 'Pace 0 Run',
+  'Shakeout nocturno de mitad de semana. Nadie se queda atrás: el grupo espera en cada vuelta.',
+  4, '18:30', 'Plaza Francia, Altamira', 'Caracas', 'Miranda', 10.4964, -66.8494, 'Todos los ritmos', '5K');
+select pg_temp.add_group('run-clubs', 'parque-del-este-runners', 'Parque del Este Runners',
+  'Fondo de sábado dentro del Parque del Este con grupos por ritmo y estiramiento al final.',
+  6, '06:00', 'Entrada principal, Parque del Este', 'Caracas', 'Miranda', 10.4943, -66.8370, 'Grupos de 5:00 a 7:30 min/km', '10K fondo');
+select pg_temp.add_group('run-clubs', 'avila-trail-club', 'Ávila Trail Club',
+  'Subida dominical a Sabas Nieves para iniciarse en montaña. Lleva agua y calzado con agarre.',
+  0, '06:30', 'Puesto de guardaparques Sabas Nieves', 'Caracas', 'Miranda', 10.5100, -66.8470, 'Ritmo conversacional, caminata permitida', '6K trail');
+select pg_temp.add_group('run-clubs', 'valencia-night-runners', 'Valencia Night Runners',
+  'Rodaje nocturno por el Parque Negra Hipólita con chalecos reflectivos y regreso en grupo.',
+  2, '19:00', 'Parque Negra Hipólita, Av. Bolívar Norte', 'Valencia', 'Carabobo', 10.2080, -68.0010, 'Todos los ritmos', '6K');
+select pg_temp.add_group('run-clubs', 'lecheria-run-club', 'Lechería Run Club',
+  'Atardecer frente al mar desde Playa Lido hasta El Morro, con opción de chapuzón al final.',
+  3, '18:00', 'Av. Principal de Lechería, Playa Lido', 'Lechería', 'Anzoátegui', 10.1930, -64.6930, 'Grupos de 5:30 y 6:30 min/km', '5–8K');
+select pg_temp.add_group('run-clubs', 'vereda-runners-maracaibo', 'Vereda Runners Maracaibo',
+  'Rodaje de lunes por la Vereda del Lago para arrancar la semana. Hidratación compartida.',
+  1, '18:00', 'Vereda del Lago, entrada Av. El Milagro', 'Maracaibo', 'Zulia', 10.6780, -71.6070, 'Todos los ritmos', '6K');
+select pg_temp.add_group('run-clubs', 'merida-run-club', 'Mérida Run Club',
+  'Sábados de altura por el centro de Mérida con subida opcional. Ideal para ganar fondo.',
+  6, '07:00', 'Plaza Bolívar de Mérida', 'Mérida', 'Mérida', 8.5980, -71.1440, 'Todos los ritmos', '8K');
+
+-- Grupos de otros deportes
+select pg_temp.add_group('futbol', 'pichanga-de-los-martes', 'Pichanga de los Martes',
+  'Fútbol 5 informal en cancha sintética: se arman los equipos al llegar y se rota cada 15 minutos.',
+  2, '19:30', 'Cancha de Los Chaguaramos, UCV', 'Caracas', 'Distrito Capital', 10.4870, -66.8930, 'Nivel intermedio', 'Fútbol 5');
+select pg_temp.add_group('baloncesto', 'cancha-libre-parque-del-este', 'Cancha Libre Parque del Este',
+  'Baloncesto 3x3 de sábado por la tarde. El que gana se queda en la cancha.',
+  6, '16:00', 'Canchas del Parque del Este', 'Caracas', 'Miranda', 10.4938, -66.8352, 'Todos los niveles', '3x3');
+select pg_temp.add_group('voleibol', 'voley-playa-lido', 'Voley de Playa Lido',
+  'Dobles y 4x4 los domingos en la mañana. Hay redes montadas; trae tu agua y protector solar.',
+  0, '09:00', 'Playa Lido', 'Lechería', 'Anzoátegui', 10.1960, -64.6920, 'Principiantes y avanzados', 'Dobles y 4x4');
+select pg_temp.add_group('padel', 'padel-social-valencia', 'Pádel Social Valencia',
+  'Americano de miércoles para conocer jugadores de tu nivel. Se reserva la cancha entre todos.',
+  3, '19:00', 'Club de pádel, Naguanagua', 'Valencia', 'Carabobo', 10.2330, -68.0090, 'Nivel 3ra y 4ta', 'Americano');
+select pg_temp.add_group('softbol', 'softbol-lento-los-proceres', 'Softbol Lento Los Próceres',
+  'Softbol recreativo mixto para sábados en la mañana. Se presta equipo a quien no tenga.',
+  6, '08:00', 'Campos de Los Próceres', 'Caracas', 'Distrito Capital', 10.4620, -66.8880, 'Mixto, todos los niveles', 'Softbol lento');
 
 commit;

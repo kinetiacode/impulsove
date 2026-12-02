@@ -1,6 +1,7 @@
 # RutaVE by Kinetia
 
-Calendario neutral de carreras, trail, Hyrox, ciclismo, triatlón, natación y run clubs de Venezuela.
+Calendario neutral del deporte en Venezuela: carreras, béisbol, fútbol, baloncesto, voleibol, tenis, pádel,
+combate y más, además de grupos recurrentes gratuitos (run clubs, pichangas, cancha libre).
 App móvil (Expo) + web pública (Next.js) + backend (Supabase). No procesamos inscripciones ni pagos:
 cada evento lleva al enlace oficial del organizador.
 
@@ -19,7 +20,7 @@ design/          Referencias (Stitch, escaneo de competencia, fuentes de ingesta
 | Área | Estado |
 |---|---|
 | Base de datos (5 migraciones, RLS, seed) | ✅ validada en local (`pnpm db:check`) · ⏳ sin proyecto Supabase creado |
-| App móvil (8 pantallas) | ✅ compila (`expo export`) · ⏳ no probada en teléfono real |
+| App móvil (8 pantallas, 18 deportes) | ✅ compila (`expo export`) · ⏳ no probada en teléfono real |
 | Web (landing, ficha, privacidad, OG) | ✅ build de producción OK · ⏳ sin desplegar |
 | Ingesta diaria (Hipereventos, Retos VE) | ✅ tests con fixtures · ⏳ sin desplegar |
 
@@ -46,6 +47,11 @@ design/          Referencias (Stitch, escaneo de competencia, fuentes de ingesta
 
 ### Contenido y datos
 - [ ] **Verificar con cada organizador** las fechas, precios y enlaces del `seed.sql` (son ilustrativos salvo las sedes).
+- [ ] **Cargar los calendarios oficiales** de LVBP, Liga FUTVE y Superliga de Baloncesto (el seed trae partidos de ejemplo con equipos y estadios reales, pero fechas inventadas). Idea: adaptador de ingesta por liga o carga manual.
+- [ ] Enlaces de **entradas** de cada liga/estadio (hoy vacíos: la app oculta el botón en vez de mostrar uno roto).
+- [ ] Decidir si entran **resultados y tablas de posiciones** (hoy fuera de alcance; requeriría una fuente de datos deportivos).
+- [ ] Tabla de equipos con escudo/logo (hoy `home_team` y `away_team` son texto).
+- [ ] Ampliar la ingesta diaria (hoy solo Hipereventos y Retos Venezuela, o sea solo carreras) a ligas y federaciones de otros deportes.
 - [ ] Desplegar la Edge Function `ingest` y revisar la cola de candidatos a mano antes de publicar (ver `supabase/functions/ingest/README.md`).
 - [ ] Panel mínimo para aprobar `submissions` e `ingest_candidates` (hoy se hace desde el dashboard de Supabase).
 - [ ] Subir portadas WebP (< 150 KB) a Supabase Storage para los eventos principales.

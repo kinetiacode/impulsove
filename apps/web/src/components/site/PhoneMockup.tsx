@@ -1,4 +1,4 @@
-import { formatShortDate, priceSummary, racesLabel, SPORT_LIST, type EditionCardRow } from '@rutave/shared';
+import { editionDetail, formatShortDate, priceSummary, SPORTS, type EditionCardRow } from '@rutave/shared';
 import { Bookmark, Compass, Map as MapIcon, Search, Settings, SlidersHorizontal, Users } from 'lucide-react';
 import { PhoneFrame, SportBadge, SportCover, SportGlyph } from '@/components/ui';
 
@@ -17,13 +17,13 @@ export function PhoneMockup({ editions }: { editions: EditionCardRow[] }) {
             <p className="font-display text-lg font-extrabold">Caracas ▾</p>
             <div className="mt-2 flex items-center gap-2">
               <div className="flex h-8 flex-1 items-center gap-1.5 rounded-full border border-outline bg-surface px-3 text-muted">
-                <Search size={12} /> Buscar carreras
+                <Search size={12} /> Buscar eventos
               </div>
               <div className="flex h-8 w-8 items-center justify-center rounded-full border border-outline bg-surface"><SlidersHorizontal size={12} /></div>
             </div>
             <div className="mt-2 flex gap-1.5 overflow-hidden">
               <span className="rounded-full bg-primary px-2.5 py-1 font-display font-bold text-on-primary">Todos</span>
-              {SPORT_LIST.slice(0, 3).map((s) => (
+              {[SPORTS.running, SPORTS.futbol, SPORTS.beisbol].map((s) => (
                 <span key={s.slug} className="flex items-center gap-1 rounded-full border border-outline px-2.5 py-1 font-display font-bold whitespace-nowrap">
                   <SportGlyph slug={s.slug} size={10} color={s.color} /> {s.name.split(' ')[0]}
                 </span>
@@ -43,7 +43,7 @@ export function PhoneMockup({ editions }: { editions: EditionCardRow[] }) {
                   <p className="line-clamp-1 font-display text-[12px] font-bold">{e!.title}</p>
                   <p className="font-mono text-[10px] text-muted">{formatShortDate(e!.starts_at)} · {e!.city}</p>
                   <div className="flex justify-between">
-                    <span className="font-mono text-[10px]">{racesLabel(e!.races)}</span>
+                    <span className="font-mono text-[10px]">{editionDetail(e!)}</span>
                     <span className={`font-mono text-[10px] font-bold ${e!.is_free ? 'text-secondary' : 'text-primary'}`}>{priceSummary(e!)}</span>
                   </div>
                 </div>
@@ -60,7 +60,7 @@ export function PhoneMockup({ editions }: { editions: EditionCardRow[] }) {
           <div className="grid grid-cols-5 border-t border-outline bg-bg/95 px-1 pt-2 pb-4 text-center font-display text-[8px] font-bold text-muted">
             {[
               [Compass, 'Explorar', true],
-              [Users, 'Run Clubs', false],
+              [Users, 'Grupos', false],
               [MapIcon, 'Mapa', false],
               [Bookmark, 'Mis Eventos', false],
               [Settings, 'Ajustes', false],

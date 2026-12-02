@@ -1,5 +1,6 @@
 /** Validaciones Zod compartidas por web (server actions) y mobile (formularios). */
 import { z } from 'zod';
+import { EVENT_FORMATS } from './event-format';
 import { SPORT_SLUGS } from './sports';
 import { VENEZUELA_STATES } from './geo';
 
@@ -43,6 +44,9 @@ export const eventSubmissionSchema = z.object({
   kind: z.literal('new_event'),
   title: trimmed(140).min(3, 'Escribe el nombre del evento'),
   sport: z.enum(SPORT_SLUGS),
+  format: z.enum(EVENT_FORMATS).default('race'),
+  homeTeam: optionalText(80),
+  awayTeam: optionalText(80),
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Fecha inválida'),
   time: z
     .string()
@@ -62,7 +66,8 @@ export const eventSubmissionSchema = z.object({
 
 export const clubSubmissionSchema = z.object({
   kind: z.literal('new_club'),
-  title: trimmed(140).min(3, 'Escribe el nombre del run club'),
+  title: trimmed(140).min(3, 'Escribe el nombre del grupo o club'),
+  sport: z.enum(SPORT_SLUGS).default('run-clubs'),
   dayOfWeek: z.coerce.number().int().min(0).max(6),
   time: z.string().regex(/^\d{2}:\d{2}$/, 'Hora inválida'),
   city: trimmed(80).min(2, 'Indica la ciudad'),

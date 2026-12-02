@@ -1,3 +1,5 @@
+import { normalizeFormat, registrationLabel } from './event-format';
+
 /** Deep links externos (Maps, Waze, Instagram, WhatsApp) y URLs públicas de RutaVE. */
 
 export const KINETIA_URL = 'https://kinetiacode.com';
@@ -102,8 +104,9 @@ export function registrationTarget(e: {
   registration_url: string | null;
   organizer_website: string | null;
   organizer_instagram: string | null;
+  format?: string | null;
 }): { url: string; label: string } | null {
-  if (e.registration_url) return { url: e.registration_url, label: 'Inscribirme / Más info' };
+  if (e.registration_url) return { url: e.registration_url, label: registrationLabel(normalizeFormat(e.format)) };
   if (e.organizer_website) return { url: e.organizer_website, label: 'Más info del organizador' };
   const ig = instagramUrl(e.organizer_instagram);
   if (ig) return { url: ig, label: 'Más info en Instagram' };

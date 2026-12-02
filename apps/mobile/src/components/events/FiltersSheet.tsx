@@ -10,7 +10,6 @@ import {
   COST_OPTIONS,
   DATE_RANGES,
   DISTANCE_BUCKETS,
-  SPORT_LIST,
   type CostFilter,
   type DateRange,
   type DistanceBucket,
@@ -20,7 +19,8 @@ import {
 import { useCallback, useState, type RefObject } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button, Chip, PressableScale, sportIcon, Text } from '@/components/ui';
+import { Button, Chip, PressableScale, Text } from '@/components/ui';
+import { SportPicker } from './SportPicker';
 import { useEditionCount, useFilterArgs } from '@/data';
 import { haptics } from '@/lib/haptics';
 import { useFilters } from '@/state/filters';
@@ -114,19 +114,8 @@ export function FiltersSheet({ sheetRef, includeSports = true }: { sheetRef: Ref
         </Section>
 
         {includeSports ? (
-          <Section index="02" title="Deporte">
-            {SPORT_LIST.filter((s) => s.slug !== 'run-clubs').map((s) => (
-              <Chip
-                key={s.slug}
-                size="sm"
-                label={s.name}
-                icon={sportIcon(s.slug)}
-                accent={s.color}
-                onAccent={s.onColor}
-                selected={local.sports.includes(s.slug)}
-                onPress={() => set({ sports: toggle<SportSlug>(local.sports, s.slug) })}
-              />
-            ))}
+          <Section index="02" title="Deporte" block>
+            <SportPicker exclude={['run-clubs']} selected={local.sports} onToggle={(slug) => set({ sports: toggle<SportSlug>(local.sports, slug) })} />
           </Section>
         ) : null}
 
@@ -174,14 +163,14 @@ export function FiltersSheet({ sheetRef, includeSports = true }: { sheetRef: Ref
   );
 }
 
-function Section({ index, title, children }: { index: string; title: string; children: React.ReactNode }) {
+function Section({ index, title, children, block }: { index: string; title: string; children: React.ReactNode; block?: boolean }) {
   return (
     <View style={{ gap: 12 }}>
       <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 8 }}>
         <Text variant="monoSm" tone="primary">{index}</Text>
         <Text variant="titleMd">{title}</Text>
       </View>
-      <View style={styles.wrap}>{children}</View>
+      {block ? children : <View style={styles.wrap}>{children}</View>}
     </View>
   );
 }
