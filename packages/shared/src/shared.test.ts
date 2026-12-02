@@ -11,6 +11,7 @@ import {
   formatVerified,
   formatWeeklySchedule,
   getCountdown,
+  googleMapsEmbedUrl,
   instagramUrl,
   priceSummary,
   publishSubmissionSchema,
@@ -200,5 +201,17 @@ describe('schemas', () => {
     });
     expect(r.success).toBe(true);
     if (r.success && r.data.kind === 'new_event') expect(r.data.instagram).toBe('mi.club');
+  });
+});
+
+describe('mapa incrustado', () => {
+  it('usa coordenadas si existen', () => {
+    expect(googleMapsEmbedUrl({ lat: 10.49, lng: -66.89 })).toBe('https://www.google.com/maps?q=10.49,-66.89&z=15&output=embed');
+  });
+  it('cae al texto del lugar y escapa caracteres', () => {
+    expect(googleMapsEmbedUrl({ query: 'Estadio Universitario, Caracas' })).toBe(
+      'https://www.google.com/maps?q=Estadio%20Universitario%2C%20Caracas&z=15&output=embed',
+    );
+    expect(googleMapsEmbedUrl({})).toBeNull();
   });
 });

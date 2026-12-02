@@ -3,6 +3,7 @@ import {
   formatShortDate,
   formatTime,
   getSport,
+  googleMapsEmbedUrl,
   priceSummary,
   racePriceLabel,
   racesLabel,
@@ -77,6 +78,12 @@ async function EditionDetail({ params }: Params) {
   const cancelled = e.status === 'cancelled';
   const go = (a: string) => `/go/${encodeURIComponent(e.slug)}?a=${a}`;
   const place = [e.venue_address ?? e.venue_name, e.city, e.state].filter(Boolean).join(' · ');
+  // Vista previa del mapa: por coordenadas si las hay; si no, por nombre del lugar + ciudad.
+  const mapEmbed = googleMapsEmbedUrl({
+    lat: e.lat,
+    lng: e.lng,
+    query: [e.venue_name, e.venue_address, e.city, e.state, 'Venezuela'].filter(Boolean).join(', '),
+  });
 
   return (
     <>
@@ -120,6 +127,15 @@ async function EditionDetail({ params }: Params) {
             <InfoRow icon={<MapPin size={20} aria-hidden />} label="Punto de salida">
               <p className="font-display text-lg font-bold">{e.venue_name}</p>
               <p className="text-sm text-muted">{place}</p>
+              {mapEmbed ? (
+                <iframe
+                  src={mapEmbed}
+                  title={`Mapa: ${e.venue_name ?? e.city ?? e.title}`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="mt-3 aspect-[16/9] w-full rounded-2xl border border-outline bg-lowest"
+                />
+              ) : null}
               <a href={go('maps')} target="_blank" rel="nofollow noopener" className={buttonClasses('surface', 'md', 'mt-3')}>
                 <Navigation size={16} aria-hidden /> Cómo llegar (Google Maps)
               </a>

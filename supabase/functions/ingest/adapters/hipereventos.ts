@@ -92,6 +92,16 @@ export function parseHipereventosList(html: string): HiperList {
   return { items, nextPageUrl: next };
 }
 
+/**
+ * Hipereventos guarda el nombre de la modalidad sin la distancia ("Caminata") y su web la compone
+ * ("Caminata 5K"). Replicamos eso para no publicar etiquetas ambiguas cuando hay varias distancias.
+ */
+export function withDistance(label: string, km: number | null): string {
+  if (km == null || km <= 0 || /\d\s*(k|km|m|mi|millas?)\b/i.test(label)) return label;
+  const text = km < 1 ? `${Math.round(km * 1000)} m` : `${String(km).replace('.', ',')}K`;
+  return `${label} ${text}`;
+}
+
 export function parseHipereventosEvent(html: string): HiperDetail {
   const { props } = parseInertiaPage(html);
   const event = props.event as Json | undefined;

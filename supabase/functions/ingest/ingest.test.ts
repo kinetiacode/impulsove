@@ -11,6 +11,7 @@ import {
   parseHipereventosEvent,
   parseHipereventosList,
   toNormalized,
+  withDistance,
 } from './adapters/hipereventos.ts';
 import {
   mergeRetosListing,
@@ -477,5 +478,18 @@ describe('aviso por correo', () => {
     const { db } = notifyDb([cand(1)]);
     const r = await notifyReviewers({ db, config: null, reports: [] });
     assert.deepEqual([r.sent, r.error], [false, 'correo no configurado']);
+  });
+});
+
+describe('etiqueta de modalidad con distancia', () => {
+  it('agrega la distancia cuando el nombre no la trae', () => {
+    assert.equal(withDistance('Caminata', 5), 'Caminata 5K');
+    assert.equal(withDistance('Maratón', 21.1), 'Maratón 21,1K');
+    assert.equal(withDistance('Travesía', 0.75), 'Travesía 750 m');
+  });
+  it('no duplica si ya la trae o no hay distancia', () => {
+    assert.equal(withDistance('Carrera 10K', 10), 'Carrera 10K');
+    assert.equal(withDistance('Caminata 5K - Menores 15 años', 5), 'Caminata 5K - Menores 15 años');
+    assert.equal(withDistance('General', null), 'General');
   });
 });
