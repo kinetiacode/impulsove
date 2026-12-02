@@ -74,6 +74,8 @@ async function EditionDetail({ params }: Params) {
   if (!e) notFound();
 
   const sport = getSport(e.sport_slug);
+  // La superficie solo se muestra si aporta algo: "Trail" junto al deporte "Trail" es redundante.
+  const surfaceLabel = e.surface_type ? (SURFACE_LABELS[e.surface_type as SurfaceType] ?? e.surface_type) : null;
   const target = registrationTarget(e);
   const cancelled = e.status === 'cancelled';
   const go = (a: string) => `/go/${encodeURIComponent(e.slug)}?a=${a}`;
@@ -93,7 +95,7 @@ async function EditionDetail({ params }: Params) {
           <Container className="flex h-full flex-col justify-end gap-4 pb-10">
             <div className="flex flex-wrap gap-2">
               <SportBadge slug={e.sport_slug} appearance="solid" />
-              {e.surface_type ? <Badge color="#F5F6F7" appearance="glass">{SURFACE_LABELS[e.surface_type as SurfaceType] ?? e.surface_type}</Badge> : null}
+              {surfaceLabel && surfaceLabel.toLowerCase() !== sport.name.toLowerCase() ? <Badge color="#F5F6F7" appearance="glass">{surfaceLabel}</Badge> : null}
               {e.is_featured ? <FeaturedBadge /> : null}
               {e.is_free ? <FreeBadge /> : null}
               {!cancelled ? <CountdownLabel startsAt={e.starts_at} fallback={formatShortDate(e.starts_at)} appearance="glass" /> : null}
