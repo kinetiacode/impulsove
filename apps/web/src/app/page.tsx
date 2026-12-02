@@ -10,6 +10,9 @@ import { Card, Container, Countdown, CountUp, Glow, SectionLabel, SportCover, Sp
 import { getStats, getUpcomingEditions } from '@/lib/data';
 import { siteUrl } from '@/lib/env';
 
+// Datos en vivo en cada visita (sin prerender): lo aprobado en el panel se ve al instante.
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };

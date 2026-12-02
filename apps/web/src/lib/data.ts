@@ -1,13 +1,12 @@
 import 'server-only';
 import type { EditionCardRow, RunClubCardRow } from '@impulsove/shared';
 import demo from '@impulsove/shared/demo';
-import { cacheLife, cacheTag } from 'next/cache';
 import { isDemoMode } from './env';
 import { supabase } from './supabase';
 
 /**
- * Lecturas públicas cacheadas (Cache Components). Las ediciones cambian poco: 1 hora de vida
- * y etiquetas para revalidar al aprobar cambios desde el panel.
+ * Lecturas públicas. Se consultan en cada visita (las páginas son dinámicas): así lo aprobado desde el
+ * panel aparece al instante y funciona igual en Cloudflare, que aún no soporta Cache Components.
  */
 
 const demoEditions = demo.editions as unknown as EditionCardRow[];
@@ -27,10 +26,6 @@ function normalize(row: EditionCardRow): EditionCardRow {
 }
 
 export async function getEditionBySlug(slug: string): Promise<EditionCardRow | null> {
-  'use cache';
-  cacheLife('hours');
-  cacheTag('editions', `edition:${slug}`);
-
   const db = supabase();
   if (db) {
     const { data, error } = await db.from('edition_cards').select('*').eq('slug', slug).maybeSingle();
@@ -43,10 +38,6 @@ export async function getEditionBySlug(slug: string): Promise<EditionCardRow | n
 
 /** Próximas ediciones publicadas (la BD aplica "desde hoy en Caracas"). */
 export async function getUpcomingEditions(limit = 8): Promise<EditionCardRow[]> {
-  'use cache';
-  cacheLife('hours');
-  cacheTag('editions');
-
   const db = supabase();
   if (db) {
     const { data, error } = await db.rpc('search_editions', { p_limit: limit, p_offset: 0 });
@@ -64,12 +55,6 @@ export async function getUpcomingEditions(limit = 8): Promise<EditionCardRow[]> 
   return [];
 }
 
-/** Slugs a prerenderizar en el build (los próximos eventos más compartidos). */
-export async function getPrerenderSlugs(): Promise<string[]> {
-  const rows = await getUpcomingEditions(30).catch(() => []);
-  return rows.map((e) => e.slug);
-}
-
 export interface Stats {
   events: number;
   /** Eventos deportivos gratuitos: ediciones 100 % gratis + run clubs (gratuitos por definición). */
@@ -79,10 +64,6 @@ export interface Stats {
 
 /** Cifras reales para la landing (no números inventados). */
 export async function getStats(): Promise<Stats | null> {
-  'use cache';
-  cacheLife('hours');
-  cacheTag('editions', 'clubs');
-
   const db = supabase();
   if (db) {
     const [count, freeEditions, clubs, cities] = await Promise.all([

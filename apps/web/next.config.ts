@@ -1,8 +1,6 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
   // @impulsove/shared se consume como fuente TypeScript (sin build propio).
   transpilePackages: ['@impulsove/shared'],
   typedRoutes: true,

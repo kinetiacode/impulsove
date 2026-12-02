@@ -18,20 +18,13 @@ import { notFound } from 'next/navigation';
 import { Suspense, type ReactNode } from 'react';
 import { SiteFooter, StoreButtons } from '@/components/site/SiteChrome';
 import { Badge, buttonClasses, Card, Container, Countdown, CountdownLabel, FeaturedBadge, FreeBadge, Glow, Logo, Skeleton, SportBadge, SportCover, VerifiedLabel } from '@/components/ui';
-import { getEditionBySlug, getPrerenderSlugs } from '@/lib/data';
+import { getEditionBySlug } from '@/lib/data';
 import { siteUrl } from '@/lib/env';
 
 type Params = { params: Promise<{ slug: string }> };
 
-/**
- * Prerenderiza las próximas fichas. Cache Components exige al menos un resultado: si aún no hay
- * datos (build sin Supabase), devolvemos un marcador que la página resuelve con notFound().
- * El resto de slugs se sirven con App Shell + ISR al primer visitante.
- */
-export async function generateStaticParams() {
-  const slugs = await getPrerenderSlugs();
-  return slugs.length ? slugs.map((slug) => ({ slug })) : [{ slug: '__sin-datos__' }];
-}
+// Datos en vivo en cada visita (sin prerender): lo aprobado en el panel se ve al instante.
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
