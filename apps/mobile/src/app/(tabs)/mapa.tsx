@@ -1,5 +1,5 @@
 import type { BottomSheetModal } from '@gorhom/bottom-sheet';
-import { countActiveFilters, formatShortDate, FEATURED_CITIES, getCountdown, getSport, priceSummary, racesLabel, SPORT_LIST, type SportSlug } from '@impulsove/shared';
+import { countActiveFilters, isApproximatePlace, formatShortDate, FEATURED_CITIES, getCountdown, getSport, priceSummary, racesLabel, SPORT_LIST, type SportSlug } from '@impulsove/shared';
 import { ChevronRight, MapPinOff, SlidersHorizontal } from 'lucide-react-native';
 import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -105,6 +105,9 @@ export default function MapScreen() {
                 <Text variant="monoSm" tone="muted" numberOfLines={1}>
                   {formatShortDate(selected.starts_at)} · {racesLabel(selected.races)}
                 </Text>
+                {isApproximatePlace(selected.venue_name, selected.city) ? (
+                  <Text variant="bodySm" tone="muted">Ubicación aproximada</Text>
+                ) : null}
                 {priceSummary(selected) ? (
                   <Text variant="monoSm" color={selected.is_free ? theme.colors.secondary : theme.colors.primary}>{priceSummary(selected)}</Text>
                 ) : null}

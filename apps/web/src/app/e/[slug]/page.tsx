@@ -11,6 +11,8 @@ import {
   SURFACE_LABELS,
   type EditionCardRow,
   type SurfaceType,
+  APPROXIMATE_PLACE_NOTE,
+  isApproximatePlace,
 } from '@impulsove/shared';
 import { AtSign, BadgeCheck, Ban, CalendarDays, CalendarPlus, ExternalLink, MapPin, Navigation, Share2, Trophy } from 'lucide-react';
 import type { Metadata } from 'next';
@@ -129,6 +131,7 @@ async function EditionDetail({ params }: Params) {
             <InfoRow icon={<MapPin size={20} aria-hidden />} label="Punto de salida">
               <p className="font-display text-lg font-bold">{e.venue_name}</p>
               <p className="text-sm text-muted">{place}</p>
+              {isApproximatePlace(e.venue_name, e.city) ? <p className="mt-1 text-xs text-muted">{APPROXIMATE_PLACE_NOTE}</p> : null}
               {mapEmbed ? (
                 <iframe
                   src={mapEmbed}
