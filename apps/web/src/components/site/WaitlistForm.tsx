@@ -15,20 +15,13 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
   const errors = state.status === 'error' ? (state.fieldErrors ?? {}) : {};
   const v = state.status === 'error' ? (state.values ?? {}) : {};
 
-  if (state.status === 'success') {
-    return (
-      <div role="status" className="card flex items-center gap-3 p-5">
-        <CheckCircle2 className="shrink-0 text-secondary" size={28} aria-hidden />
-        <div>
-          <p className="font-display font-bold">{state.message}</p>
-          <p className="text-sm text-muted">Mientras tanto, comparte Impulso VE con tu grupo deportivo.</p>
-        </div>
-      </div>
-    );
-  }
+  const done = state.status === 'success';
 
+  // El mensaje de confirmación se superpone al formulario (que se queda invisible): así el bloque
+  // conserva su alto y el resto del hero no se corre ni choca con la tarjeta "Próxima salida".
   return (
-    <form action={action} className={cn('space-y-3', compact && 'max-w-md')} noValidate>
+    <div className="relative">
+    <form action={action} className={cn('space-y-3', compact && 'max-w-md', done && 'invisible')} inert={done} noValidate>
       {/* Honeypot: invisible para personas, tentador para bots */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
@@ -101,5 +94,17 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
       ) : null}
       <p className="text-center text-xs text-muted">Sin spam. Solo te escribimos para el lanzamiento.</p>
     </form>
+    {state.status === 'success' ? (
+      <div className={cn('absolute inset-0 flex items-center', compact && 'max-w-md')}>
+        <div role="status" className="card flex w-full items-center gap-3 p-5">
+          <CheckCircle2 className="shrink-0 text-secondary" size={28} aria-hidden />
+          <div>
+            <p className="font-display font-bold">{state.message}</p>
+            <p className="text-sm text-muted">Mientras tanto, comparte Impulso VE con tu grupo deportivo.</p>
+          </div>
+        </div>
+      </div>
+    ) : null}
+    </div>
   );
 }
