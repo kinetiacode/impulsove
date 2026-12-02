@@ -1,4 +1,4 @@
-import { buildWhatsAppShareMessage, formatShortDate, hexToRgba, SPORT_LIST, type EditionCardRow } from '@impulsove/shared';
+import { formatShortDate, hexToRgba, SPORT_LIST, type EditionCardRow } from '@impulsove/shared';
 import { BarChart3, BellRing, CalendarRange, CalendarX2, Check, MapPinned, MessageCircle, Timer, Users } from 'lucide-react';
 import type { Metadata } from 'next';
 import { EventsExplorer } from '@/components/site/EventsExplorer';
@@ -8,7 +8,6 @@ import { SiteFooter, SiteHeader, StoreButtons } from '@/components/site/SiteChro
 import { WaitlistForm } from '@/components/site/WaitlistForm';
 import { Card, Container, Countdown, CountUp, Glow, SectionLabel, SportCover, SportGlyph } from '@/components/ui';
 import { getStats, getUpcomingEditions } from '@/lib/data';
-import { siteUrl } from '@/lib/env';
 
 // Datos en vivo en cada visita (sin prerender): lo aprobado en el panel se ve al instante.
 export const dynamic = 'force-dynamic';
@@ -16,6 +15,16 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
+
+// Mensaje ilustrativo: evento y enlace ficticios (el dominio .example nunca resuelve), para que la
+// landing no muestre un evento real que luego quede vencido.
+const WHATSAPP_SAMPLE = `🏃 *Carrera de Ejemplo* (5K · Caminata 5K)
+📅 Sábado · 7:00 a.m.
+📍 Parque de Ejemplo, Caracas
+💰 $10
+
+Ver detalles e inscripción aquí:
+https://impulso.example/e/carrera-de-ejemplo`;
 
 export default async function Home() {
   const [upcoming, stats] = await Promise.all([getUpcomingEditions(9).catch(() => []), getStats().catch(() => null)]);
@@ -159,11 +168,9 @@ export default async function Home() {
               </Card>
               <Card interactive className="reveal p-6 md:col-span-2">
                 <Feature icon={<MessageCircle size={20} />} accent="whatsapp" title="Listo para WhatsApp" body="Cada evento se comparte con una tarjeta limpia para tu grupo." />
-                {first ? (
-                  <pre className="mt-5 rounded-xl rounded-tl-sm bg-[#103a2b] p-3 font-sans text-xs leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap text-[#e7f8ee]">
-                    {buildWhatsAppShareMessage(first, siteUrl())}
-                  </pre>
-                ) : null}
+                <pre className="mt-5 rounded-xl rounded-tl-sm bg-[#103a2b] p-3 font-sans text-xs leading-relaxed [overflow-wrap:anywhere] whitespace-pre-wrap text-[#e7f8ee]">
+                  {WHATSAPP_SAMPLE}
+                </pre>
               </Card>
               <Card interactive className="reveal overflow-hidden md:col-span-2">
                 <SportCover sportSlug="trail" seed="mapa-rutave" scrim="strong" className="h-full min-h-56">
