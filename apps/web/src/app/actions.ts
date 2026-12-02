@@ -2,7 +2,8 @@
 
 import { publishSubmissionSchema, waitlistSchema } from '@impulsove/shared';
 import type { FormState } from '@/lib/form-state';
-import { isDemoMode } from '@/lib/env';
+import { welcomeEmail } from '@/lib/emails';
+import { isDemoMode, siteUrl } from '@/lib/env';
 import { supabase } from '@/lib/supabase';
 
 /**
@@ -41,16 +42,11 @@ async function sendWelcomeEmail(email: string, deviceOs: 'ios' | 'android') {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM;
   if (!key || !from) return;
-  const device = deviceOs === 'ios' ? 'iPhone' : 'Android';
+  const mail = welcomeEmail(deviceOs === 'ios' ? 'iPhone' : 'Android', siteUrl());
   await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from,
-      to: email,
-      subject: 'Estás en la lista de Impulso VE 🏃',
-      text: `¡Gracias por unirte!\n\nTe avisaremos apenas Impulso VE esté disponible para ${device}.\nMientras tanto, comparte las fichas de eventos con tu grupo de WhatsApp.\n\n— Impulso VE by Kinetia`,
-    }),
+    body: JSON.stringify({ from, to: email, subject: mail.subject, html: mail.html, text: mail.text }),
     signal: AbortSignal.timeout(5000),
   }).catch(() => undefined); // El correo es opcional: nunca rompe el alta.
 }
