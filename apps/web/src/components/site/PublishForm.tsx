@@ -1,6 +1,6 @@
 'use client';
 
-import { OTHER_SPORT, SPORT_LIST, VENEZUELA_STATES, WEEKDAYS } from '@impulsove/shared';
+import { caracasToday, OTHER_SPORT, SPORT_LIST, VENEZUELA_STATES, WEEKDAYS } from '@impulsove/shared';
 import { CheckCircle2, Send } from 'lucide-react';
 import { useActionState, useState, type ReactNode } from 'react';
 import { publishEvent } from '@/app/actions';
@@ -80,7 +80,7 @@ export function PublishForm() {
           <Field label="Deporte" name="sport" error={e.sport}>
             <select id="pub-sport" name="sport" value={sport} onChange={(ev) => setSport(ev.target.value)} required className={input}>
               <option value="" disabled>Selecciona el deporte</option>
-              {SPORT_LIST.filter((s) => s.slug !== 'run-clubs').map((s) => (
+              {SPORT_LIST.filter((s) => s.slug !== 'run-clubs' && s.slug !== 'otros').map((s) => (
                 <option key={s.slug} value={s.slug}>{s.name}</option>
               ))}
               <option value={OTHER_SPORT}>Otro (descríbelo)</option>
@@ -102,7 +102,7 @@ export function PublishForm() {
           ) : null}
           <div className="grid grid-cols-2 gap-4">
             <Field label="Fecha" name="date" error={e.date}>
-              <input id="pub-date" name="date" defaultValue={v.date} type="date" required className={input} />
+              <input id="pub-date" name="date" defaultValue={v.date} type="date" min={caracasToday()} required className={input} />
             </Field>
             <Field label="Hora (opcional)" name="time" error={e.time}>
               <input id="pub-time" name="time" defaultValue={v.time} type="time" className={input} />

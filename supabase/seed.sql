@@ -22,7 +22,8 @@ insert into public.sports (slug, name, color, icon, sort_order) values
   ('ciclismo',  'Ciclismo',          '#FFC21A', 'bike',       4),
   ('triatlon',  'Triatlón',          '#FF7A90', 'medal',      5),
   ('natacion',  'Natación',          '#2DD4BF', 'waves',      6),
-  ('run-clubs', 'Run Clubs',         '#C8F135', 'users',      7)
+  ('run-clubs', 'Run Clubs',         '#C8F135', 'users',      7),
+  ('otros',     'Otros',             '#8B93A1', 'trophy',     8)
 on conflict (slug) do update
   set name = excluded.name, color = excluded.color, icon = excluded.icon, sort_order = excluded.sort_order;
 

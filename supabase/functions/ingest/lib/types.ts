@@ -10,7 +10,7 @@ export interface NormalizedRace {
   is_free: boolean;
 }
 
-export type SportGuess = 'running' | 'trail' | 'hyrox' | 'ciclismo' | 'triatlon' | 'natacion';
+export type SportGuess = 'running' | 'trail' | 'hyrox' | 'ciclismo' | 'triatlon' | 'natacion' | 'otros';
 
 export interface NormalizedEvent {
   /** Slug de `ingest_sources`. */

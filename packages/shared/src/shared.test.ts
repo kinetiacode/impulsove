@@ -11,6 +11,7 @@ import {
   formatVerified,
   formatWeeklySchedule,
   getCountdown,
+  caracasToday,
   googleMapsEmbedUrl,
   instagramUrl,
   priceSummary,
@@ -213,5 +214,19 @@ describe('mapa incrustado', () => {
       'https://www.google.com/maps?q=Estadio%20Universitario%2C%20Caracas&z=15&output=embed',
     );
     expect(googleMapsEmbedUrl({})).toBeNull();
+  });
+});
+
+describe('fecha de eventos publicados', () => {
+  const base = { kind: 'new_event' as const, title: 'Gran Carrera', sport: 'running', city: 'Caracas' };
+  it('caracasToday usa la hora de Venezuela', () => {
+    expect(caracasToday(new Date('2026-12-02T02:30:00Z'))).toBe('2026-12-01');
+    expect(caracasToday(new Date('2026-12-02T05:00:00Z'))).toBe('2026-12-02');
+  });
+  it('rechaza fechas pasadas y acepta hoy o futuras', () => {
+    const hoy = caracasToday();
+    expect(publishSubmissionSchema.safeParse({ ...base, date: '2020-01-01' }).success).toBe(false);
+    expect(publishSubmissionSchema.safeParse({ ...base, date: hoy }).success).toBe(true);
+    expect(publishSubmissionSchema.safeParse({ ...base, date: '2099-01-01' }).success).toBe(true);
   });
 });

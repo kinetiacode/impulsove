@@ -13,8 +13,8 @@ export function EventTile({ edition: e }: { edition: EditionCardRow }) {
   const day = dayFmt.format(date);
   const month = monthFmt.format(date).replace('.', '').toUpperCase();
   return (
-    <Link href={`/e/${e.slug}`} className="group block rounded-[var(--radius-lg)] transition-transform duration-300 ease-[var(--ease-surface)] hover:-translate-y-1.5">
-      <Card interactive className="h-full">
+    <Link href={`/e/${e.slug}`} className="group block h-full rounded-[var(--radius-lg)] transition-transform duration-300 ease-[var(--ease-surface)] hover:-translate-y-1.5">
+      <Card interactive className="flex h-full flex-col">
         {/* Barra con el color del deporte: identifica la disciplina de un vistazo. */}
         <span aria-hidden className="absolute inset-x-0 top-0 z-20 h-[3px]" style={{ backgroundColor: e.sport_color }} />
         <SportCover sportSlug={e.sport_slug} seed={e.slug} imageUrl={e.cover_image_url} className="h-36">
@@ -34,17 +34,17 @@ export function EventTile({ edition: e }: { edition: EditionCardRow }) {
             </div>
           </div>
         </SportCover>
-        <div className="space-y-1.5 p-4">
-          <h3 className="line-clamp-2 font-display text-lg leading-tight font-bold tracking-tight">{e.title}</h3>
+        <div className="flex flex-1 flex-col gap-1.5 p-4">
+          <h3 className="line-clamp-2 min-h-[2.8rem] font-display text-lg leading-tight font-bold tracking-tight">{e.title}</h3>
           <p className="font-mono text-xs text-muted tabular">{formatEventDateTime(e.starts_at)}</p>
           {e.city ? (
             <p className="flex items-center gap-1 text-sm text-muted">
               <MapPin size={13} aria-hidden /> {e.city}
             </p>
           ) : null}
-          <div className="flex items-center justify-between gap-2 pt-1">
-            <span className="truncate font-mono text-xs">{racesLabel(e.races)}</span>
-            {e.is_free ? <FreeBadge /> : price ? <span className="font-mono text-sm font-bold text-primary">{price}</span> : null}
+          <div className="mt-auto flex items-center justify-between gap-2 pt-2">
+            <span className="min-w-0 truncate font-mono text-xs">{racesLabel(e.races)}</span>
+            {e.is_free ? <FreeBadge /> : price ? <span className="shrink-0 font-mono text-sm font-bold whitespace-nowrap text-primary">{price}</span> : null}
           </div>
         </div>
       </Card>

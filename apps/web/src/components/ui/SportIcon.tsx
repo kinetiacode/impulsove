@@ -1,5 +1,5 @@
 import { getSport } from '@impulsove/shared';
-import { Bike, Dumbbell, Footprints, Medal, Mountain, Users, Waves, type LucideProps } from 'lucide-react';
+import { Bike, Dumbbell, Footprints, Medal, Mountain, Trophy, Users, Waves, type LucideProps } from 'lucide-react';
 
 /**
  * Icono de deporte. Se resuelve con un switch (no con un componente dinámico) para que
@@ -20,6 +20,8 @@ export function SportGlyph({ slug, ...props }: LucideProps & { slug: string }) {
       return <Waves {...p} />;
     case 'users':
       return <Users {...p} />;
+    case 'trophy':
+      return <Trophy {...p} />;
     default:
       return <Footprints {...p} />;
   }

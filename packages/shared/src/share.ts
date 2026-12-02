@@ -12,6 +12,7 @@ const SPORT_EMOJI: Record<string, string> = {
   triatlon: '🏊',
   natacion: '🌊',
   'run-clubs': '👟',
+  otros: '🏅',
 };
 
 type ShareableEdition = Pick<
