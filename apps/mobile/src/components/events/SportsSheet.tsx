@@ -12,7 +12,7 @@ import { useTheme } from '@/theme';
 export function SportsSheet({ sheetRef }: { sheetRef: RefObject<BottomSheetModal | null> }) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
-  const { prefs, update, cities } = usePreferences();
+  const { prefs, update } = usePreferences();
   const [local, setLocal] = useState<SportSlug[]>(prefs.sports);
 
   const renderBackdrop = useCallback(
@@ -52,7 +52,7 @@ export function SportsSheet({ sheetRef }: { sheetRef: RefObject<BottomSheetModal
           disabled={local.length === 0}
           onPress={() => {
             update({ sports: local });
-            if (prefs.pushEnabled) syncPushPreferences(true, cities, local);
+            if (prefs.pushEnabled) syncPushPreferences(true, prefs.states, local);
             sheetRef.current?.dismiss();
           }}
         />

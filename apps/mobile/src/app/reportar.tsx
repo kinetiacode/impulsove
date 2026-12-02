@@ -17,7 +17,6 @@ import { useToast } from '@/components/feedback/Toast';
 import { Button, Chip, sportIcon, Text } from '@/components/ui';
 import { data } from '@/data';
 import { haptics } from '@/lib/haptics';
-import { usePreferences } from '@/state/preferences';
 import { useTheme } from '@/theme';
 
 type Mode = 'error_report' | 'new_event' | 'new_club';
@@ -40,7 +39,6 @@ export default function SubmissionScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const toast = useToast();
-  const { cityLabel } = usePreferences();
   const [mode, setMode] = useState<Mode>(initial);
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(false);
@@ -53,7 +51,7 @@ export default function SubmissionScreen() {
   const [sport, setSport] = useState<SportSlug>('running');
   const [date, setDate] = useState('');
   const [time, setTime] = useState('');
-  const [city, setCity] = useState(cityLabel === 'Todo el país' ? '' : cityLabel);
+  const [city, setCity] = useState('');
   const [venue, setVenue] = useState('');
   const [link, setLink] = useState('');
   const [instagram, setInstagram] = useState('');

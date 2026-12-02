@@ -2,23 +2,35 @@ import { getCity, type SportSlug } from '@impulsove/shared';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { readJson, STORAGE_KEYS, writeJson } from '@/lib/storage';
 
-/** Preferencias locales (sin cuenta). `city` = slug de FEATURED_CITIES o 'all' (todo el país). */
+/** Preferencias locales (sin cuenta). `states` vacío = todo el país. */
 export interface Preferences {
   onboarded: boolean;
-  city: string;
+  states: string[];
   sports: SportSlug[];
   pushEnabled: boolean;
 }
 
-const DEFAULTS: Preferences = { onboarded: false, city: 'all', sports: [], pushEnabled: false };
+const DEFAULTS: Preferences = { onboarded: false, states: [], sports: [], pushEnabled: false };
+
+/** Versiones anteriores guardaban una sola `city`: se convierte en sus estados. */
+type Stored = Partial<Preferences> & { city?: string };
+
+function migrate({ city, ...stored }: Stored): Preferences {
+  const states = stored.states ?? (city ? [...(getCity(city)?.states ?? [])] : []);
+  return { ...DEFAULTS, ...stored, states };
+}
+
+export function placeLabelFor(states: readonly string[]): string {
+  if (states.length === 0) return 'Todo el país';
+  return states.length === 1 ? states[0]! : `${states.length} estados`;
+}
 
 interface PreferencesContextValue {
   prefs: Preferences;
   ready: boolean;
   update: (patch: Partial<Preferences>) => void;
-  /** Ciudades para filtros/push: [] cuando es todo el país. */
-  cities: string[];
-  cityLabel: string;
+  /** "Todo el país", el nombre del estado o "N estados". */
+  placeLabel: string;
 }
 
 const PreferencesContext = createContext<PreferencesContextValue | null>(null);
@@ -28,8 +40,8 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    readJson<Partial<Preferences>>(STORAGE_KEYS.preferences, {}).then((stored) => {
-      setPrefs({ ...DEFAULTS, ...stored });
+    readJson<Stored>(STORAGE_KEYS.preferences, {}).then((stored) => {
+      setPrefs(migrate(stored));
       setReady(true);
     });
   }, []);
@@ -42,16 +54,10 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const value = useMemo<PreferencesContextValue>(() => {
-    const city = getCity(prefs.city);
-    return {
-      prefs,
-      ready,
-      update,
-      cities: city ? [city.slug] : [],
-      cityLabel: city?.name ?? 'Todo el país',
-    };
-  }, [prefs, ready, update]);
+  const value = useMemo<PreferencesContextValue>(
+    () => ({ prefs, ready, update, placeLabel: placeLabelFor(prefs.states) }),
+    [prefs, ready, update],
+  );
 
   return <PreferencesContext.Provider value={value}>{children}</PreferencesContext.Provider>;
 }

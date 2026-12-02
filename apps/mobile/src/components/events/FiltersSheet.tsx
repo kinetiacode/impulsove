@@ -27,9 +27,6 @@ import { useFilters } from '@/state/filters';
 import { usePreferences } from '@/state/preferences';
 import { useTheme } from '@/theme';
 
-/** Estados con más actividad deportiva (orden del Stitch). */
-const STATE_OPTIONS = ['Distrito Capital', 'Miranda', 'Carabobo', 'Anzoátegui', 'Zulia', 'Mérida', 'Lara', 'La Guaira'];
-
 function toggle<T>(list: T[], value: T): T[] {
   return list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
 }
@@ -42,9 +39,9 @@ export function FiltersSheet({ sheetRef, includeSports = true }: { sheetRef: Ref
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { draft, replace } = useFilters();
-  const { cities } = usePreferences();
+  const { prefs } = usePreferences();
   const [local, setLocal] = useState<EventFilters>(draft);
-  const effective = { ...local, cities };
+  const effective = { ...local, states: prefs.states };
   const args = useFilterArgs(effective);
   const count = useEditionCount(args);
 
@@ -98,7 +95,7 @@ export function FiltersSheet({ sheetRef, includeSports = true }: { sheetRef: Ref
       <View style={styles.header}>
         <Text variant="headlineMd">Filtrar eventos</Text>
         <PressableScale
-          onPress={() => set({ sports: [], states: [], cost: 'all', distances: [], dateRange: 'any' })}
+          onPress={() => set({ sports: [], cost: 'all', distances: [], dateRange: 'any' })}
           hitSlop={10}
           accessibilityRole="button"
         >
@@ -106,13 +103,6 @@ export function FiltersSheet({ sheetRef, includeSports = true }: { sheetRef: Ref
         </PressableScale>
       </View>
       <BottomSheetScrollView contentContainerStyle={{ paddingHorizontal: 20, paddingBottom: 140, gap: 26 }}>
-        <Section title="Estado">
-          <Chip size="sm" label="Todos" selected={local.states.length === 0} onPress={() => set({ states: [] })} />
-          {STATE_OPTIONS.map((s) => (
-            <Chip key={s} size="sm" label={s} selected={local.states.includes(s)} onPress={() => set({ states: toggle(local.states, s) })} />
-          ))}
-        </Section>
-
         {includeSports ? (
           <Section title="Deporte">
             {SPORT_LIST.filter((s) => s.slug !== 'run-clubs').map((s) => (

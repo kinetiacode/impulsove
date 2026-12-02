@@ -1,4 +1,4 @@
-import { toRpcArgs, type EditionCardRow, type EventFilters } from '@impulsove/shared';
+import { EMPTY_FILTERS, toRpcArgs, type EditionCardRow, type EventFilters } from '@impulsove/shared';
 import { keepPreviousData, useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useMemo } from 'react';
 import { data } from './dataSource';
@@ -31,6 +31,20 @@ export function useFeed(args: FilterArgs) {
     queryFn: ({ pageParam }) => data.searchEditions(args, PAGE_SIZE, pageParam),
     getNextPageParam: (last, pages) => (last.length === PAGE_SIZE ? pages.length * PAGE_SIZE : undefined),
     placeholderData: keepPreviousData,
+  });
+}
+
+/** Estados que tienen eventos próximos, con cuántos (de más a menos). */
+export function useStateCounts() {
+  return useQuery({
+    queryKey: ['state-counts'],
+    queryFn: async () => {
+      const rows = await data.searchEditions(toRpcArgs(EMPTY_FILTERS), 100, 0);
+      const counts = new Map<string, number>();
+      for (const e of rows) if (e.state) counts.set(e.state, (counts.get(e.state) ?? 0) + 1);
+      return [...counts].map(([state, count]) => ({ state, count })).sort((a, b) => b.count - a.count || a.state.localeCompare(b.state));
+    },
+    staleTime: 5 * 60_000,
   });
 }
 
