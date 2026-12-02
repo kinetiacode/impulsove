@@ -123,6 +123,10 @@ await sql(`select public.register_push_token('device-12345678', 'ExponentPushTok
 check('push token hace upsert por device_id', await sql(`select count(*) || ':' || max(cities[1]) from public.push_tokens;`), '1:valencia');
 check('waitlist nuevo → true', await sql(`select public.join_waitlist('Corredor@Example.com', 'ios', 'Caracas');`, anon), 't');
 check('waitlist duplicado (mayúsculas) → false', await sql(`select public.join_waitlist('corredor@example.com', 'android');`, anon), 'f');
+await sql(`select public.join_waitlist('beta@example.com', 'ios', null, true);`, anon);
+await sql(`select public.join_waitlist('beta@example.com', 'ios');`, anon);
+check('waitlist conserva la elección de beta', await sql(`select wants_beta from public.waitlist_leads where email = 'beta@example.com';`), 't');
+await sql(`delete from public.waitlist_leads where email = 'beta@example.com';`);
 check('waitlist conserva ciudad y actualiza SO', await sql(`select device_os || ':' || city from public.waitlist_leads;`), 'android:Caracas');
 
 // ---- Accesos prohibidos ----
