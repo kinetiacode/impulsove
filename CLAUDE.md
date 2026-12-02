@@ -100,9 +100,9 @@ Convenciones: TypeScript estricto, textos de UI en español de Venezuela, códig
   Toda superficie táctil usa `PressableScale` (spring + háptico). Glass: blur nativo en iOS, vidrio
   sólido translúcido en Android (el blur real en SDK 58 exige `BlurTargetView` y es caro en gama baja).
   Antes de usar una API de Expo, revisar la doc versionada v58 (ver `apps/mobile/AGENTS.md`).
-- **Web (Next 16, Cache Components + Partial Prefetching, Tailwind v4):** `src/styles/tokens.css` se
+- **Web (Next 16, Tailwind v4, desplegada en Cloudflare Workers con OpenNext):** `src/styles/tokens.css` se
   genera desde `packages/shared/src/tokens.ts` (`node scripts/gen-tokens.mjs`, corre en predev/prebuild).
-  En Server Components no leer `new Date()`; la hora viva va en cliente vía `useNow()`.
+  **No usar Cache Components** (`cacheComponents`, `'use cache'`): Cloudflare aún no los soporta y las páginas se cuelgan (error 1101). Las páginas con datos son `force-dynamic`.
   Iconos de deporte con `<SportGlyph>` (switch estático, regla `react-hooks/static-components`).
   Leer `node_modules/next/dist/docs/` antes de usar APIs de Next (ver `apps/web/AGENTS.md`).
 - **Arte generativo de portadas** (`packages/shared/src/art.ts`): determinista por slug, idéntico en app y web.
@@ -128,12 +128,10 @@ Convenciones: TypeScript estricto, textos de UI en español de Venezuela, códig
   `opengraph-image.tsx` y JSON-LD `SportsEvent`), `/go/[slug]?a=register|whatsapp|calendar|maps|instagram`
   (registra `click_events` con plataforma `web` y redirige; máx. 1,5 s de espera), `/privacidad`,
   `/admin/revision/[token]` (enlace del correo de la ingesta: revisar y Aprobar/Rechazar; `noindex`, decide solo por POST).
-- Lecturas en `src/lib/data.ts` con `'use cache'` + `cacheLife('hours')` + `cacheTag('editions')`.
+- Lecturas en `src/lib/data.ts`: consultas directas a Supabase en cada visita (sin caché de Next); lo aprobado en el panel se ve al instante.
   Sin Supabase: modo demo solo en `next dev`; en producción las secciones de datos se ocultan.
-- `/e/[slug]`: `await params` dentro de `<Suspense>` (App Shell + ISR). `generateStaticParams` nunca vacío
-  (Cache Components lo exige): devuelve `__sin-datos__` si no hay datos y la página hace `notFound()`.
-- Nada que dependa de la hora en Server Components: `CountdownLabel`, `Countdown` y `VerifiedLabel` son
-  de cliente con `useNow()`.
+- `/e/[slug]`: `await params` dentro de `<Suspense>` y `export const dynamic = 'force-dynamic'`; si la edición no existe la página hace `notFound()`.
+- La hora viva va en cliente: `CountdownLabel`, `Countdown` y `VerifiedLabel` son de cliente con `useNow()`.
 - Server Actions en `src/app/actions.ts`: Zod compartido + honeypot `website` + devuelven `values` en error
   (React 19 resetea el form tras una action).
 - Fuentes de la imagen OG en `src/assets/fonts` (OFL, licencias incluidas).
