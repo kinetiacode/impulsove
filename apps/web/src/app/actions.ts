@@ -42,14 +42,28 @@ function unavailable(formData: FormData): FormState {
 async function sendWelcomeEmail(email: string, deviceOs: 'ios' | 'android') {
   const key = process.env.RESEND_API_KEY;
   const from = process.env.RESEND_FROM;
-  if (!key || !from) return;
+  // El correo es opcional: nunca rompe el alta, pero todo fallo queda en los logs del Worker.
+  // Los logs no llevan la dirección de quien se inscribe.
+  if (!key || !from) {
+    console.error('[waitlist-email] no enviado: falta RESEND_API_KEY o RESEND_FROM');
+    return;
+  }
   const mail = welcomeEmail(deviceOs === 'ios' ? 'iPhone' : 'Android', siteUrl());
-  await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from, to: email, subject: mail.subject, html: mail.html, text: mail.text }),
-    signal: AbortSignal.timeout(5000),
-  }).catch(() => undefined); // El correo es opcional: nunca rompe el alta.
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ from, to: email, subject: mail.subject, html: mail.html, text: mail.text }),
+      signal: AbortSignal.timeout(5000),
+    });
+    // `fetch` no lanza error con un 4xx/5xx: hay que mirar el estado.
+    if (!res.ok) {
+      const detail = (await res.text().catch(() => '')).replace(/[^\s"'<>]+@[^\s"'<>]+/g, '[correo]').slice(0, 300);
+      console.error(`[waitlist-email] Resend respondió ${res.status}: ${detail}`);
+    }
+  } catch (error) {
+    console.error('[waitlist-email] no se pudo contactar a Resend:', error instanceof Error ? error.name : 'error desconocido');
+  }
 }
 
 export async function joinWaitlist(_prev: FormState, formData: FormData): Promise<FormState> {
