@@ -68,6 +68,15 @@ export async function decideCandidate(formData: FormData): Promise<void> {
   if (decision !== 'approve' && decision !== 'save') redirect(page);
   if (candidate.status === 'approved' || candidate.status === 'rejected') redirect(page);
 
+  // Los run clubs se aprueban tal como llegaron: no tienen editor ni banner.
+  if (candidate.payload.kind === 'club') {
+    if (decision !== 'approve') redirect(page);
+    const { data, error } = await db.rpc('ingest_approve_candidate', { p_token: token });
+    const result = (data as { result?: string } | null)?.result;
+    if (error || !result) redirect(`${page}?e=error`);
+    redirect(result === 'invalid' ? `${page}?e=invalid_club` : page);
+  }
+
   // Primero se guardan las correcciones del revisor; la aprobación publica lo guardado.
   const edit = parseReviewEdit(formData);
   if (!edit.ok) redirect(`${page}?e=${edit.error}`);

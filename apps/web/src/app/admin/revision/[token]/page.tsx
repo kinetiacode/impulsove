@@ -1,4 +1,4 @@
-import { formatLongDate, formatTime, getSport } from '@impulsove/shared';
+import { formatLongDate, formatTime, getSport, WEEKDAYS } from '@impulsove/shared';
 import { ExternalLink } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -22,6 +22,12 @@ interface Candidate {
   status: 'pending' | 'approved' | 'rejected' | 'duplicate';
   matched_edition_id: string | null;
   payload: {
+    /** 'club' en los run clubs enviados por el formulario. */
+    kind?: string;
+    day_of_week?: number;
+    time?: string;
+    meeting_point?: string;
+    pace?: string;
     title?: string;
     sport_guess?: string | null;
     starts_at?: string;
@@ -47,6 +53,7 @@ interface Candidate {
 }
 
 const ERRORS: Record<string, string> = {
+  invalid_club: 'No se puede publicar: faltan datos (día, hora, punto de encuentro, ciudad o estado). Cárgalo a mano o recházalo.',
   needs_sport: 'No se puede publicar: falta el deporte. Cárgalo a mano desde el dashboard o rechaza este candidato.',
   invalid: 'No se puede publicar: la fecha o el enlace de inscripción no son válidos.',
   error: 'No pudimos guardar tu decisión. Inténtalo de nuevo en un momento.',
@@ -113,6 +120,7 @@ async function ReviewBody({ params, searchParams }: Props) {
   if (!c) notFound();
 
   const p = c.payload;
+  if (p.kind === 'club') return <ClubReview token={token} candidate={c} error={e} />;
   const sport = p.sport_guess ? getSport(p.sport_guess) : null;
   const place = [p.venue_name, p.city, p.state].filter(Boolean).join(', ');
   const decided = c.status === 'approved' || c.status === 'rejected';
@@ -202,6 +210,47 @@ async function ReviewBody({ params, searchParams }: Props) {
           </button>
         </form>
       ) : null}
+    </div>
+  );
+}
+
+function ClubReview({ token, candidate: c, error }: { token: string; candidate: Candidate; error?: string }) {
+  const p = c.payload;
+  return (
+    <div className="space-y-5">
+      <div>
+        <p className="font-mono text-xs tracking-wider text-muted uppercase">Run club nuevo · {c.source?.name ?? 'fuente'}</p>
+        <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-balance">{p.title ?? 'Run club sin nombre'}</h1>
+      </div>
+
+      {error && ERRORS[error] ? <Notice tone="warn">{ERRORS[error]}</Notice> : null}
+
+      <Card className="space-y-4 p-5">
+        <Row label="Día">{WEEKDAYS[p.day_of_week ?? -1] ?? 'Sin indicar'}, cada semana</Row>
+        <Row label="Hora">{p.time ?? 'Sin hora'}</Row>
+        <Row label="Encuentro">{p.meeting_point ?? 'Sin punto de encuentro'}</Row>
+        <Row label="Ciudad">{[p.city, p.state].filter(Boolean).join(', ') || 'Sin ciudad'}</Row>
+        {p.pace ? <Row label="Ritmo">{p.pace}</Row> : null}
+        {p.instagram ? <Row label="Instagram">@{p.instagram.replace(/^@/, '')}</Row> : null}
+        {p.contact ? <Row label="Contacto">{p.contact}</Row> : null}
+        {p.notes ? <Row label="Notas">{p.notes}</Row> : null}
+      </Card>
+
+      {c.status === 'approved' ? (
+        <Notice tone="ok">Ya está aprobado y publicado como run club.</Notice>
+      ) : c.status === 'rejected' ? (
+        <Notice tone="muted">Este run club fue rechazado y no se publicó.</Notice>
+      ) : (
+        <form action={decideCandidate} className="flex flex-wrap gap-3">
+          <input type="hidden" name="token" value={token} />
+          <button type="submit" name="decision" value="approve" className={buttonClasses('primary', 'lg')}>
+            Aprobar y publicar
+          </button>
+          <button type="submit" name="decision" value="reject" className={buttonClasses('outline', 'lg')}>
+            Rechazar
+          </button>
+        </form>
+      )}
     </div>
   );
 }
