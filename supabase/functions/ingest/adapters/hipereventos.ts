@@ -97,7 +97,7 @@ export function parseHipereventosList(html: string): HiperList {
  * ("Caminata 5K"). Replicamos eso para no publicar etiquetas ambiguas cuando hay varias distancias.
  */
 export function withDistance(label: string, km: number | null): string {
-  if (km == null || km <= 0 || /\d\s*(k|km|m|mi|millas?)\b/i.test(label)) return label;
+  if (km == null || km <= 0 || /^general$/i.test(label.trim()) || /\d\s*(k|km|m|mi|millas?)\b/i.test(label)) return label;
   const text = km < 1 ? `${Math.round(km * 1000)} m` : `${String(km).replace('.', ',')}K`;
   return `${label} ${text}`;
 }
@@ -114,7 +114,7 @@ export function parseHipereventosEvent(html: string): HiperDetail {
     const price = num(final.usd) ?? num(pivot.price_usd);
     const isFree = eventFree || price === 0;
     return {
-      label: str(m.name) ?? str(m.label) ?? 'General',
+      label: withDistance(str(m.label) ?? str(m.name) ?? 'General', num(m.distance_km)),
       distance_km: num(m.distance_km),
       price_usd: isFree ? 0 : price,
       is_free: isFree,
@@ -136,7 +136,7 @@ export function toNormalized(item: HiperListItem, detail: HiperDetail | null): N
     source: SLUG,
     external_id: String(item.id),
     title: item.title,
-    sport_guess: guessSport(item.title, ...(detail?.types ?? []), ...item.categories),
+    sport_guess: guessSport(...(detail?.types ?? []), ...item.categories, item.title),
     starts_at: caracasIso(item.date, item.time),
     date_local: item.date,
     time_local: item.time,
