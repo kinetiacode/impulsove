@@ -218,7 +218,7 @@ export default async function Home() {
               <ul className="mx-auto max-w-md space-y-4 text-left lg:mx-0">
                 <Benefit icon={<CalendarX2 size={18} />} title="Evita choques de fecha" body="Revisa qué otros eventos hay en tu ciudad ese fin de semana antes de anunciar." />
                 <Benefit icon={<BarChart3 size={18} />} title="Mide el interés real" body="Contamos los clics a tu enlace de inscripción, guardados y compartidos." />
-                <Benefit icon={<Check size={18} />} title="Tus inscripciones siguen siendo tuyas" body="Enlazamos a tu plataforma (web, WhatsApp o Instagram). No cobramos comisión." />
+                <Benefit icon={<Check size={18} />} title="Tus inscripciones siguen siendo tuyas" body="Enlazamos a tu plataforma (web, WhatsApp o Instagram)." />
               </ul>
             </div>
             <div className="reveal min-w-0">

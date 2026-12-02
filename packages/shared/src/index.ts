@@ -2,6 +2,7 @@ export * from './database.types';
 export * from './tokens';
 export * from './sports';
 export * from './geo';
+export * from './cities';
 export * from './filters';
 export * from './format';
 export * from './links';
