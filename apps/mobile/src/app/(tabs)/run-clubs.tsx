@@ -71,7 +71,7 @@ export default function RunClubsScreen() {
         <PlusCircle size={22} color={lime} strokeWidth={2.25} />
         <View style={{ flex: 1 }}>
           <Text variant="titleMd">¿Tienes un run club?</Text>
-          <Text variant="bodySm" tone="muted">Agrégalo gratis y llega a corredores de tu ciudad.</Text>
+          <Text variant="bodySm" tone="muted">Agrégalo gratis y llega a deportistas de tu ciudad.</Text>
         </View>
         <Text variant="labelLg" color={lime}>Agregar →</Text>
       </Surface>

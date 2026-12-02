@@ -188,7 +188,7 @@ export default function DesignSystemScreen() {
           <Surface>
             <EmptyState
               icon={Bookmark}
-              title="Aún no guardas carreras"
+              title="Aún no guardas eventos"
               body="Toca el marcador en cualquier evento y aparecerá aquí con su cuenta regresiva."
               action={{ label: 'Explorar eventos', onPress: () => undefined }}
             />

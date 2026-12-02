@@ -30,7 +30,7 @@ export async function enablePush(cities: string[], sports: string[]): Promise<Pu
   try {
     if (Platform.OS === 'android') {
       await Notifications.setNotificationChannelAsync('eventos', {
-        name: 'Nuevas carreras y recordatorios',
+        name: 'Nuevos eventos y recordatorios',
         importance: Notifications.AndroidImportance.DEFAULT,
         lightColor: '#FF5A1F',
       });

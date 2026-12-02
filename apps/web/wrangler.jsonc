@@ -5,5 +5,12 @@
   "compatibility_date": "2026-11-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Variables no secretas. Los secretos (RESEND_API_KEY, SUPABASE_SERVICE_ROLE_KEY) se crean como
+  // "Secreto" en el panel del Worker y nunca van en este archivo.
+  "vars": {
+    "RESEND_FROM": "Impulso VE <avisos@kinetiacode.com>"
+  },
+  // Que cada despliegue no borre las variables creadas desde el panel.
+  "keep_vars": true
 }

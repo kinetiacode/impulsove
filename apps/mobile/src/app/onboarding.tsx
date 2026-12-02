@@ -119,7 +119,7 @@ export default function OnboardingScreen() {
               <BellRing size={20} color={theme.colors.primary} strokeWidth={2.25} />
             </View>
             <View style={{ flex: 1, gap: 2 }}>
-              <Text variant="titleMd">Avísame de nuevas carreras</Text>
+              <Text variant="titleMd">Avísame de nuevos eventos</Text>
               <Text variant="bodySm" tone="muted">
                 Solo de tu ciudad y deportes: aperturas de inscripción y recordatorios. Puedes cambiarlo en Ajustes.
               </Text>
