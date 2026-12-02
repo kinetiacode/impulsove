@@ -11,6 +11,7 @@ import {
   parseHipereventosEvent,
   parseHipereventosList,
   toNormalized,
+  withDistance,
 } from './adapters/hipereventos.ts';
 import {
   mergeRetosListing,
@@ -28,6 +29,7 @@ import {
   caracasToday,
   contentHash,
   guessLocation,
+  guessSport,
   parseDistanceKm,
   parseUsd,
   stableStringify,
@@ -215,7 +217,7 @@ describe('adaptador hipereventos', () => {
       { label: 'General', distance_km: 21.1, price_usd: 50, is_free: false },
     ]);
     assert.deepEqual(parseHipereventosEvent(fixture('hipereventos-show-fitness-tour.html')).races, [
-      { label: 'General', distance_km: 5, price_usd: 25, is_free: false },
+      { label: 'Carrera 5K', distance_km: 5, price_usd: 25, is_free: false },
       { label: 'Caminata 5K', distance_km: 5, price_usd: 25, is_free: false },
     ]);
   });
@@ -243,7 +245,7 @@ describe('adaptador hipereventos', () => {
     } satisfies NormalizedEvent);
 
     const fitness = events.find((e) => e.source_url.endsWith('fitness-tour-caracas-2026'))!;
-    assert.equal(fitness.sport_guess, 'hyrox');
+    assert.equal(fitness.sport_guess, 'running');
     assert.equal(fitness.starts_at, '2026-12-05T18:00:00-04:00');
 
     // Sin fixture de ficha → datos del listado (precio desde, sin distancia).
@@ -477,5 +479,32 @@ describe('aviso por correo', () => {
     const { db } = notifyDb([cand(1)]);
     const r = await notifyReviewers({ db, config: null, reports: [] });
     assert.deepEqual([r.sent, r.error], [false, 'correo no configurado']);
+  });
+});
+
+describe('etiqueta de modalidad con distancia', () => {
+  it('agrega la distancia cuando el nombre no la trae', () => {
+    assert.equal(withDistance('Caminata', 5), 'Caminata 5K');
+    assert.equal(withDistance('Maratón', 21.1), 'Maratón 21,1K');
+    assert.equal(withDistance('Travesía', 0.75), 'Travesía 750 m');
+  });
+  it('no duplica si ya la trae o no hay distancia', () => {
+    assert.equal(withDistance('Carrera 10K', 10), 'Carrera 10K');
+    assert.equal(withDistance('Caminata 5K - Menores 15 años', 5), 'Caminata 5K - Menores 15 años');
+    assert.equal(withDistance('General', null), 'General');
+  });
+});
+
+describe('clasificación de deporte', () => {
+  it('"Fitness Tour" con carrera y caminata es running, no hyrox', () => {
+    assert.equal(guessSport('Carrera', 'Caminata', 'Fitness Tour Caracas 2026'), 'running');
+  });
+  it('lo específico gana a "carrera" y a las distancias', () => {
+    assert.equal(guessSport('Carrera', 'Hyrox Venezuela Open'), 'hyrox');
+    assert.equal(guessSport('21K', 'Trail del Ávila'), 'trail');
+    assert.equal(guessSport('Triatlón Sprint', '5K'), 'triatlon');
+  });
+  it('sin pistas devuelve null', () => {
+    assert.equal(guessSport('Concierto', null), null);
   });
 });

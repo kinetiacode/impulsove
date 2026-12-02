@@ -2,8 +2,11 @@
 
 export const KINETIA_URL = 'https://kinetiacode.com';
 
-/** Dominio web por defecto; cada app lo sobreescribe con su variable de entorno. */
-export const DEFAULT_WEB_URL = 'https://rutave.app';
+/**
+ * Dominio web por defecto; cada app lo sobreescribe con su variable de entorno
+ * (NEXT_PUBLIC_SITE_URL / EXPO_PUBLIC_WEB_URL). Cambiar al dominio propio cuando se registre.
+ */
+export const DEFAULT_WEB_URL = 'https://impulsove.joseangelrabel99.workers.dev';
 
 export function normalizeBaseUrl(url: string): string {
   return url.replace(/\/+$/, '');
@@ -27,6 +30,15 @@ export function googleMapsUrl(place: Place): string | null {
     return `https://www.google.com/maps/search/?api=1&query=${place.lat},${place.lng}`;
   }
   if (place.query) return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place.query)}`;
+  return null;
+}
+
+/** Mapa incrustable (iframe) sin clave de API: vista previa del punto de salida en la ficha. */
+export function googleMapsEmbedUrl(place: Place): string | null {
+  if (place.lat != null && place.lng != null) {
+    return `https://www.google.com/maps?q=${place.lat},${place.lng}&z=15&output=embed`;
+  }
+  if (place.query) return `https://www.google.com/maps?q=${encodeURIComponent(place.query)}&z=15&output=embed`;
   return null;
 }
 

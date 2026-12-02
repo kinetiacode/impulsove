@@ -74,7 +74,7 @@ export function parseUsd(text: string): number | null {
 
 const SPORT_RULES: [RegExp, SportGuess][] = [
   [/triat|duat|acuat/i, 'triatlon'],
-  [/hyrox|funcional|fitness|crossfit|wod\b/i, 'hyrox'],
+  [/hyrox|funcional|crossfit|wod\b/i, 'hyrox'],
   [/trail|monta[nñ]a|ultra|vertical/i, 'trail'],
   [/cicl|bici|gran fondo|mtb|ruta en bici/i, 'ciclismo'],
   [/nado|nataci|aguas abiertas|swim/i, 'natacion'],
@@ -82,10 +82,9 @@ const SPORT_RULES: [RegExp, SportGuess][] = [
 ];
 
 export function guessSport(...texts: (string | null | undefined)[]): SportGuess | null {
-  for (const text of texts) {
-    if (!text) continue;
-    for (const [re, sport] of SPORT_RULES) if (re.test(text)) return sport;
-  }
+  const present = texts.filter((t): t is string => !!t);
+  // Prioridad por regla (no por orden de texto): un "trail" en el título gana a un "21K" en una modalidad.
+  for (const [re, sport] of SPORT_RULES) if (present.some((t) => re.test(t))) return sport;
   return null;
 }
 
