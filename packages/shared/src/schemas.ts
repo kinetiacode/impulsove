@@ -59,8 +59,6 @@ export const waitlistSchema = z.object({
   email: z.string().trim().toLowerCase().email('Correo inválido').max(254),
   deviceOs: deviceOsSchema,
   city: optionalText(80),
-  /** 'beta' = quiere probarla antes; 'launch' = solo aviso al lanzar. */
-  interest: z.enum(['beta', 'launch']).optional(),
 });
 export type WaitlistInput = z.input<typeof waitlistSchema>;
 

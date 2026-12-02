@@ -368,7 +368,7 @@ export type Database = {
         Returns: undefined;
       };
       join_waitlist: {
-        Args: { p_email: string; p_device_os: DeviceOs; p_city?: string | null; p_wants_beta?: boolean | null };
+        Args: { p_email: string; p_device_os: DeviceOs; p_city?: string | null; p_wants_beta?: boolean | null; p_country?: string | null };
         Returns: boolean;
       };
       caracas_today_start: { Args: Record<string, never>; Returns: string };

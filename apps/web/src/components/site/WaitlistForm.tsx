@@ -12,7 +12,6 @@ import { IDLE } from '@/lib/form-state';
 export function WaitlistForm({ compact = false }: { compact?: boolean }) {
   const [state, action, pending] = useActionState(joinWaitlist, IDLE);
   const [os, setOs] = useState<'ios' | 'android' | null>(null);
-  const [interest, setInterest] = useState<'beta' | 'launch'>('beta');
   const errors = state.status === 'error' ? (state.fieldErrors ?? {}) : {};
   const v = state.status === 'error' ? (state.values ?? {}) : {};
 
@@ -27,36 +26,9 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
 
       <div className="space-y-1 px-1">
-        <p className="font-display text-base font-extrabold">
-          <span className="mr-2 rounded-md bg-primary px-1.5 py-0.5 align-middle font-mono text-[11px] font-semibold tracking-widest text-on-primary">BETA</span>
-          La app todavía no está en las tiendas
-        </p>
-        <p className="text-sm text-muted">Inscríbete y elige: probarla antes que todos, o recibir un solo aviso el día del lanzamiento.</p>
+        <p className="font-display text-base font-extrabold">Te avisamos cuando lancemos la app</p>
+        <p className="text-sm text-muted">Todavía no está publicada. Déjanos tu correo y te escribimos el día que llegue a la tienda de tu teléfono.</p>
       </div>
-
-      <fieldset>
-        <legend className="sr-only">¿Qué quieres?</legend>
-        <div className="grid grid-cols-1 gap-2 min-[420px]:grid-cols-2">
-          {(
-            [
-              ['beta', 'Quiero probar la beta', 'Te enviamos la invitación'],
-              ['launch', 'Avísenme al lanzar', 'Un correo cuando salga'],
-            ] as const
-          ).map(([value, title, hint]) => (
-            <label
-              key={value}
-              className={cn(
-                'cursor-pointer rounded-2xl border px-4 py-3 text-left transition-colors has-focus-visible:border-primary',
-                interest === value ? 'border-primary bg-primary/10' : 'border-outline bg-surface hover:border-outline-strong',
-              )}
-            >
-              <input type="radio" name="interest" value={value} className="sr-only" checked={interest === value} onChange={() => setInterest(value)} />
-              <span className="block font-display text-sm font-bold">{title}</span>
-              <span className="block text-xs text-muted">{hint}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
 
       <div>
         <label htmlFor="wl-email" className="sr-only">Tu correo electrónico</label>
@@ -120,12 +92,12 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
       ) : null}
 
       <Button type="submit" disabled={pending} className="w-full">
-        {pending ? 'Enviando…' : interest === 'beta' ? 'Inscribirme en la beta' : 'Avisarme al lanzar'}
+        {pending ? 'Enviando…' : 'Avisarme al lanzar'}
       </Button>
       {state.status === 'error' && !Object.keys(errors).length ? (
         <p role="alert" className="text-center text-sm text-error">{state.message}</p>
       ) : null}
-      <p className="text-center text-xs text-muted">Sin spam. Solo te escribimos sobre la beta y el lanzamiento.</p>
+      <p className="text-center text-xs text-muted">Sin spam. Solo te escribimos para el lanzamiento.</p>
     </form>
     {state.status === 'success' ? (
       <div className={cn('absolute inset-0 flex items-center', compact && 'max-w-md')}>

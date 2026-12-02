@@ -64,7 +64,7 @@ async function PanelBody({ searchParams }: Props) {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat n={t.pending} label="Por revisar" hint={`${t.approved} aprobados · ${t.rejected} rechazados`} />
         <Stat n={t.upcoming} label="Eventos próximos" hint={`${t.published} publicados en total`} />
-        <Stat n={t.waitlist} label="En lista de espera" hint={`${t.beta} quieren la beta`} />
+        <Stat n={t.waitlist} label="En lista de espera" hint="esperan el lanzamiento" />
         <Stat n={t.submissions} label="Envíos del formulario" hint={`${t.devices} teléfonos con alertas`} />
         <Stat n={t.android} label="Esperan Android" />
         <Stat n={t.ios} label="Esperan iPhone" />
@@ -99,13 +99,13 @@ async function PanelBody({ searchParams }: Props) {
       </Section>
 
       <Section title="Lista de espera" empty={data.leads.length === 0}>
-        <Table head={['Correo', 'Teléfono', 'Ciudad', 'Quiere', 'Se anotó']}>
+        <Table head={['Correo', 'Teléfono', 'País', 'Ciudad', 'Se anotó']}>
           {data.leads.map((l) => (
             <tr key={l.email}>
               <Td>{l.email}</Td>
               <Td>{l.device_os === 'ios' ? 'iPhone' : 'Android'}</Td>
+              <Td>{countryName(l.country)}</Td>
               <Td>{l.city ?? '—'}</Td>
-              <Td>{l.wants_beta ? 'Probar la beta' : 'Aviso al lanzar'}</Td>
               <Td>{formatShortDate(l.created_at)}</Td>
             </tr>
           ))}
@@ -140,6 +140,9 @@ async function PanelBody({ searchParams }: Props) {
     </div>
   );
 }
+
+const regions = new Intl.DisplayNames(['es'], { type: 'region' });
+const countryName = (code: string | null) => (code ? (regions.of(code) ?? code) : '—');
 
 function LoginForm({ failed }: { failed: boolean }) {
   return (

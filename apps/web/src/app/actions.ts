@@ -1,6 +1,7 @@
 'use server';
 
 import { publishSubmissionSchema, waitlistSchema } from '@impulsove/shared';
+import { headers } from 'next/headers';
 import type { FormState } from '@/lib/form-state';
 import { welcomeEmail } from '@/lib/emails';
 import { isDemoMode, siteUrl } from '@/lib/env';
@@ -58,13 +59,14 @@ export async function joinWaitlist(_prev: FormState, formData: FormData): Promis
     email: formData.get('email'),
     deviceOs: formData.get('deviceOs') ?? undefined,
     city: formData.get('city') ?? undefined,
-    interest: formData.get('interest') ?? undefined,
   });
   if (!parsed.success) {
     return { status: 'error', message: 'Revisa los datos del formulario.', fieldErrors: fieldErrors(parsed.error.issues), values: echo(formData) };
   }
-  const { email, deviceOs, city, interest } = parsed.data;
-  const wantsBeta = interest !== 'launch';
+  const { email, deviceOs, city } = parsed.data;
+  // País de la visita según Cloudflare ('XX' = desconocido, 'T1' = Tor).
+  const geo = (await headers()).get('cf-ipcountry')?.toUpperCase() ?? '';
+  const country = /^[A-Z]{2}$/.test(geo) && geo !== 'XX' ? geo : null;
 
   const db = supabase();
   if (!db) {
@@ -73,16 +75,12 @@ export async function joinWaitlist(_prev: FormState, formData: FormData): Promis
     return { status: 'success', message: '¡Listo! Te avisaremos apenas lancemos.' };
   }
 
-  const { data: isNew, error } = await db.rpc('join_waitlist', { p_email: email, p_device_os: deviceOs, p_city: city ?? null, p_wants_beta: wantsBeta });
+  const { data: isNew, error } = await db.rpc('join_waitlist', { p_email: email, p_device_os: deviceOs, p_city: city ?? null, p_country: country });
   if (error) return { status: 'error', message: 'No pudimos registrarte. Inténtalo de nuevo en un momento.', values: echo(formData) };
   if (isNew) await sendWelcomeEmail(email, deviceOs);
   return {
     status: 'success',
-    message: !isNew
-      ? 'Ya estabas en la lista: actualizamos tus datos.'
-      : wantsBeta
-        ? '¡Listo! Quedaste en la lista de la beta.'
-        : '¡Listo! Te avisaremos apenas lancemos.',
+    message: isNew ? '¡Listo! Te avisaremos apenas lancemos.' : 'Ya estabas en la lista: actualizamos tus datos.',
   };
 }
 

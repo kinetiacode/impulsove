@@ -16,7 +16,7 @@ export const hasSupabase = supabaseEnv.url.length > 0 && supabaseEnv.anonKey.len
 /** Modo demo: solo en desarrollo sin Supabase (usa el seed exportado en @impulsove/shared/demo). */
 export const isDemoMode = !hasSupabase && process.env.NODE_ENV !== 'production';
 
-/** Enlaces de tiendas: vacíos → la web muestra "Únete a la beta" (nunca un botón muerto). */
+/** Enlaces de tiendas: vacíos → la web muestra "Avísame al lanzar" (nunca un botón muerto). */
 export const storeLinks = {
   android: process.env.NEXT_PUBLIC_PLAY_STORE_URL || null,
   ios: process.env.NEXT_PUBLIC_APP_STORE_URL || null,

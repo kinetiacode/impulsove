@@ -24,8 +24,8 @@ export function SiteHeader() {
           </div>
           <MobileNav />
           <ButtonLink href="/#beta" size="md">
-            <span className="sm:hidden">Unirme</span>
-            <span className="hidden sm:inline">Unirme a la beta</span>
+            <span className="sm:hidden">Avísame</span>
+            <span className="hidden sm:inline">Avísame al lanzar</span>
           </ButtonLink>
         </div>
       </Container>
@@ -34,14 +34,14 @@ export function SiteHeader() {
   );
 }
 
-/** Botones de tienda reales si existen; si no, una sola llamada a la beta (nunca "Próximamente"). */
+/** Botones de tienda reales si existen; si no, una sola llamada a la lista de aviso (nunca "Próximamente"). */
 export function StoreButtons({ className }: { className?: string }) {
   const has = storeLinks.android || storeLinks.ios;
   if (!has) {
     return (
       <div className={className}>
         <ButtonLink href="/#beta" variant="surface" size="md" icon={<Smartphone size={16} aria-hidden />}>
-          Android e iPhone · únete a la beta
+          Android e iPhone · avísame al lanzar
         </ButtonLink>
       </div>
     );

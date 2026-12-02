@@ -56,7 +56,7 @@ export default function EditionPage(props: Params) {
             <Logo />
           </Link>
           <Link href="/#beta" className={buttonClasses('primary', 'md')}>
-            Descargar la app
+            Avísame al lanzar
           </Link>
         </Container>
       </header>
