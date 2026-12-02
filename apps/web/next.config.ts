@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   // @impulsove/shared se consume como fuente TypeScript (sin build propio).
   transpilePackages: ['@impulsove/shared'],
   typedRoutes: true,
+  // La página de revisión sube el banner del evento (máx. 1 MB) por Server Action.
+  experimental: { serverActions: { bodySizeLimit: '2mb' } },
   poweredByHeader: false,
   turbopack: {
     rules: {

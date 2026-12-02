@@ -7,6 +7,7 @@ import { Suspense, type ReactNode } from 'react';
 import { buttonClasses, Card, Container, Logo, Skeleton } from '@/components/ui';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { decideCandidate } from '../actions';
+import { CoverField, EditForm, type EditablePayload } from '../EditForm';
 
 export const metadata: Metadata = {
   title: 'Revisar evento',
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-type Props = { params: Promise<{ token: string }>; searchParams: Promise<{ e?: string }> };
+type Props = { params: Promise<{ token: string }>; searchParams: Promise<{ e?: string; ok?: string }> };
 
 interface Candidate {
   status: 'pending' | 'approved' | 'rejected' | 'duplicate';
@@ -37,6 +38,7 @@ interface Candidate {
     instagram?: string;
     contact?: string;
     notes?: string;
+    cover_url?: string;
     races?: { label: string; distance_km: number | null; price_usd: number | null; is_free: boolean }[];
   };
   source: { name: string } | null;
@@ -48,6 +50,12 @@ const ERRORS: Record<string, string> = {
   needs_sport: 'No se puede publicar: falta el deporte. Cárgalo a mano desde el dashboard o rechaza este candidato.',
   invalid: 'No se puede publicar: la fecha o el enlace de inscripción no son válidos.',
   error: 'No pudimos guardar tu decisión. Inténtalo de nuevo en un momento.',
+  edit_title: 'Escribe el nombre del evento (mínimo 3 letras).',
+  edit_sport: 'Elige un deporte.',
+  edit_date: 'Revisa la fecha y la hora.',
+  edit_url: 'El enlace de inscripción debe empezar por https://',
+  edit_number: 'Revisa kilómetros y precios: solo números (o «gratis»).',
+  bad_image: 'No se pudo subir el banner. Usa JPG, PNG o WebP de máximo 1 MB.',
   sin_configurar: 'El servidor no tiene la clave de servicio configurada (SUPABASE_SERVICE_ROLE_KEY).',
 };
 
@@ -97,7 +105,7 @@ async function loadCandidate(token: string): Promise<Candidate | 'sin_configurar
 
 async function ReviewBody({ params, searchParams }: Props) {
   const { token } = await params;
-  const { e } = await searchParams;
+  const { e, ok } = await searchParams;
   if (!UUID.test(token)) notFound();
 
   const c = await loadCandidate(token);
@@ -119,6 +127,8 @@ async function ReviewBody({ params, searchParams }: Props) {
       </div>
 
       {e && ERRORS[e] ? <Notice tone="warn">{ERRORS[e]}</Notice> : null}
+      {ok === 'saved' ? <Notice tone="ok">Cambios guardados. Aún no está publicado.</Notice> : null}
+      {ok === 'cover' ? <Notice tone="ok">Banner actualizado.</Notice> : null}
 
       <Card className="space-y-4 p-5">
         <Row label="Fecha">{p.starts_at ? `${formatLongDate(p.starts_at)} · ${formatTime(p.starts_at)}` : 'Sin fecha'}</Row>
@@ -179,18 +189,17 @@ async function ReviewBody({ params, searchParams }: Props) {
         <Notice tone="muted">Este evento fue rechazado y no se publicó.</Notice>
       ) : null}
 
-      {!decided ? (
-        <form action={decideCandidate} className="flex flex-wrap gap-3">
+      {!decided ? <EditForm token={token} payload={p as EditablePayload} isUpdate={!!c.matched} /> : null}
+
+      {c.status === 'approved' ? (
+        <form action={decideCandidate} className="space-y-3">
           <input type="hidden" name="token" value={token} />
-          <button type="submit" name="decision" value="approve" className={buttonClasses('primary', 'lg')}>
-            {c.matched ? 'Aprobar y actualizar' : 'Aprobar y publicar'}
+          <Card className="p-5">
+            <CoverField current={p.cover_url} />
+          </Card>
+          <button type="submit" name="decision" value="cover" className={buttonClasses('surface', 'md')}>
+            Guardar banner
           </button>
-          <button type="submit" name="decision" value="reject" className={buttonClasses('outline', 'lg')}>
-            Rechazar
-          </button>
-          <p className="w-full text-sm text-muted">
-            Verifica los datos en la web oficial antes de aprobar. Al aprobar, el evento aparece en la landing y en la app.
-          </p>
         </form>
       ) : null}
     </div>
