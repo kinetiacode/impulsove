@@ -98,24 +98,31 @@ export async function joinWaitlist(_prev: FormState, formData: FormData): Promis
   };
 }
 
+/** Versión del texto de autorización de PublishForm: cámbiala si cambia la redacción. */
+const PUBLISH_CONSENT_VERSION = '2026-12-05';
+
 export async function publishEvent(_prev: FormState, formData: FormData): Promise<FormState> {
   if (isBot(formData)) return { status: 'success', message: '¡Gracias! Lo revisaremos pronto.' };
 
   const kind = formData.get('kind') === 'new_club' ? 'new_club' : 'new_event';
   // Campos vacíos = ausentes (los enums opcionales, como `state`, no aceptan "").
   const raw = Object.fromEntries(
-    [...formData.entries()].filter(([k, v]) => !k.startsWith('$') && k !== 'website' && k !== 'contact' && String(v).trim() !== ''),
+    [...formData.entries()].filter(([k, v]) => !k.startsWith('$') && k !== 'website' && k !== 'contact' && k !== 'consent' && String(v).trim() !== ''),
   );
   const parsed = publishSubmissionSchema.safeParse({ ...raw, kind });
   if (!parsed.success) {
     return { status: 'error', message: 'Revisa los campos marcados.', fieldErrors: fieldErrors(parsed.error.issues), values: echo(formData) };
   }
   const contact = String(formData.get('contact') ?? '').trim().slice(0, 200);
-  if (contact.length < 5) {
+  const consented = formData.get('consent') === 'yes';
+  if (contact.length < 5 || !consented) {
     return {
       status: 'error',
-      message: 'Déjanos un contacto para verificar.',
-      fieldErrors: { contact: 'Escribe tu correo o WhatsApp' },
+      message: contact.length < 5 ? 'Déjanos un contacto para verificar.' : 'Confirma que puedes publicar este evento.',
+      fieldErrors: {
+        ...(contact.length < 5 ? { contact: 'Escribe tu correo o WhatsApp' } : {}),
+        ...(!consented ? { consent: 'Necesitamos tu confirmación para publicarlo' } : {}),
+      },
       values: echo(formData),
     };
   }
@@ -130,7 +137,8 @@ export async function publishEvent(_prev: FormState, formData: FormData): Promis
   const { error } = await db.from('submissions').insert({
     type: kind,
     source: 'web',
-    payload: JSON.parse(JSON.stringify(parsed.data)),
+    // Constancia de la autorización (qué texto aceptó y cuándo), por si el organizador la reclama.
+    payload: JSON.parse(JSON.stringify({ ...parsed.data, consent: { accepted_at: new Date().toISOString(), version: PUBLISH_CONSENT_VERSION } })),
     contact_info: contact,
   });
   if (error) return { status: 'error', message: 'No pudimos enviar tu evento. Inténtalo de nuevo.', values: echo(formData) };

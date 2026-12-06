@@ -10,7 +10,7 @@
  */
 import { ADAPTERS } from './adapters/index.ts';
 import { createRestDb } from './lib/db.ts';
-import { PoliteFetcher } from './lib/http.ts';
+import { botUserAgent, DEFAULT_BOT_INFO_URL, PoliteFetcher } from './lib/http.ts';
 import { mailConfigFromEnv, notifyReviewers } from './lib/notify.ts';
 import { caracasToday } from './lib/normalize.ts';
 import { runIngest } from './lib/run.ts';
@@ -20,6 +20,12 @@ function timingSafeEqual(a: string, b: string): boolean {
   let diff = 0;
   for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
+}
+
+/** La web pública explica el bot en /bot; sin REVIEW_BASE_URL se enlaza a Kinetia. */
+function botInfoUrl(): string {
+  const base = Deno.env.get('REVIEW_BASE_URL')?.replace(/\/+$/, '');
+  return base ? `${base}/bot` : DEFAULT_BOT_INFO_URL;
 }
 
 Deno.serve(async (req: Request) => {
@@ -51,7 +57,7 @@ Deno.serve(async (req: Request) => {
     ? []
     : await runIngest({
         db,
-        fetcher: new PoliteFetcher(),
+        fetcher: new PoliteFetcher({ userAgent: botUserAgent(botInfoUrl()) }),
         adapters: ADAPTERS,
         today: caracasToday(),
         only,

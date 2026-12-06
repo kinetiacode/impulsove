@@ -1,8 +1,18 @@
 import { ALLOW_ALL, DISALLOW_ALL, parseRobots, type RobotsPolicy } from './robots.ts';
 import type { Fetcher } from './types.ts';
 
-export const BOT_TOKEN = 'RutaVE-bot';
-export const USER_AGENT = `${BOT_TOKEN}/1.0 (+https://kinetiacode.com)`;
+export const BOT_TOKEN = 'ImpulsoVE-bot';
+/** Nombre anterior del bot: si algún sitio le dejó reglas en su robots.txt, también se respetan. */
+export const LEGACY_BOT_TOKEN = 'RutaVE-bot';
+/** Página pública que explica qué recoge el bot y cómo pedir que no visite un sitio. */
+export const DEFAULT_BOT_INFO_URL = 'https://kinetiacode.com';
+
+/** User-Agent identificable con enlace a la página informativa del bot (`<web>/bot`). */
+export function botUserAgent(infoUrl: string = DEFAULT_BOT_INFO_URL): string {
+  return `${BOT_TOKEN}/1.0 (+${infoUrl})`;
+}
+
+export const USER_AGENT = botUserAgent();
 
 export class RobotsDisallowedError extends Error {
   constructor(url: string) {
@@ -13,6 +23,8 @@ export class RobotsDisallowedError extends Error {
 
 export interface PoliteFetcherOptions {
   fetch?: typeof fetch;
+  /** User-Agent a enviar (por defecto `USER_AGENT`). */
+  userAgent?: string;
   /** Intervalo mínimo entre peticiones al mismo host (por defecto 1000 ms → 1 req/s). */
   minIntervalMs?: number;
   timeoutMs?: number;
@@ -26,6 +38,7 @@ export interface PoliteFetcherOptions {
  */
 export class PoliteFetcher implements Fetcher {
   private readonly fetchImpl: typeof fetch;
+  private readonly userAgent: string;
   private readonly minIntervalMs: number;
   private readonly timeoutMs: number;
   private readonly now: () => number;
@@ -37,6 +50,7 @@ export class PoliteFetcher implements Fetcher {
 
   constructor(opts: PoliteFetcherOptions = {}) {
     this.fetchImpl = opts.fetch ?? fetch;
+    this.userAgent = opts.userAgent ?? USER_AGENT;
     this.minIntervalMs = opts.minIntervalMs ?? 1000;
     this.timeoutMs = opts.timeoutMs ?? 20_000;
     this.now = opts.now ?? (() => Date.now());
@@ -67,7 +81,13 @@ export class PoliteFetcher implements Fetcher {
   private async loadRobots(u: URL): Promise<RobotsPolicy> {
     try {
       const res = await this.request(new URL('/robots.txt', u.origin));
-      if (res.ok) return parseRobots(await res.text(), BOT_TOKEN);
+      if (res.ok) {
+        // Se exige permiso tanto para el nombre actual como para el anterior del bot.
+        const text = await res.text();
+        const current = parseRobots(text, BOT_TOKEN);
+        const legacy = parseRobots(text, LEGACY_BOT_TOKEN);
+        return { isAllowed: (path) => current.isAllowed(path) && legacy.isAllowed(path) };
+      }
       await res.body?.cancel();
       // RFC 9309: 4xx → sin restricciones; 5xx → asumir todo prohibido.
       return res.status >= 400 && res.status < 500 ? ALLOW_ALL : DISALLOW_ALL;
@@ -80,7 +100,7 @@ export class PoliteFetcher implements Fetcher {
     await this.waitTurn(u.host);
     this.requests++;
     return await this.fetchImpl(u.toString(), {
-      headers: { 'User-Agent': USER_AGENT, Accept: 'text/html,text/plain;q=0.9,*/*;q=0.5', 'Accept-Language': 'es-VE,es;q=0.9' },
+      headers: { 'User-Agent': this.userAgent, Accept: 'text/html,text/plain;q=0.9,*/*;q=0.5', 'Accept-Language': 'es-VE,es;q=0.9' },
       redirect: 'follow',
       signal: AbortSignal.timeout(this.timeoutMs),
     });

@@ -9,7 +9,7 @@
 
 | Criterio | Qué se exige para marcar una fuente como **apta** |
 |---|---|
-| robots.txt | La ruta del listado y de las fichas no está en `Disallow` para `*` ni para `RutaVE-bot`. |
+| robots.txt | La ruta del listado y de las fichas no está en `Disallow` para `*`, `ImpulsoVE-bot` ni `RutaVE-bot` (nombre anterior). |
 | Términos | No prohíben de forma expresa el acceso automatizado, el *scraping* ni la reutilización de datos fácticos (fecha, lugar, distancias, precio, enlace). |
 | Volumen | Una pasada diaria con ≤ 1 petición/segundo por dominio y pocas decenas de peticiones en total. |
 | Datos | Solo datos fácticos del evento + enlace a la web oficial. No copiamos descripciones largas, fotos ni datos de participantes. |

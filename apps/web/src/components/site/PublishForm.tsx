@@ -2,6 +2,7 @@
 
 import { caracasToday, CITIES_BY_STATE, FREE_PRICE, OTHER_SPORT, SPORT_LIST, VENEZUELA_STATES, WEEKDAYS, type VenezuelaState } from '@impulsove/shared';
 import { CheckCircle2, Send } from 'lucide-react';
+import Link from 'next/link';
 import { useActionState, useState, type ReactNode } from 'react';
 import { publishEvent } from '@/app/actions';
 import { Button } from '@/components/ui';
@@ -198,7 +199,7 @@ export function PublishForm() {
                 name="price"
                 value={isFree ? '' : price}
                 // Solo dígitos y un separador decimal: "gratis" se marca con el check.
-                onChange={(ev) => setPrice(ev.target.value.replace(/[^d.,]/g, ''))}
+                onChange={(ev) => setPrice(ev.target.value.replace(/[^\d.,]/g, ''))}
                 disabled={isFree}
                 inputMode="decimal"
                 className={cn(input, 'disabled:opacity-50')}
@@ -223,6 +224,28 @@ export function PublishForm() {
         <Field label="Tu contacto" name="contact" error={e.contact}>
           <input id="pub-contact" name="contact" defaultValue={v.contact} required className={input} placeholder="Correo o WhatsApp" />
         </Field>
+      </div>
+
+      <div>
+        <label className="flex cursor-pointer items-start gap-3 text-sm leading-snug">
+          <input
+            type="checkbox"
+            name="consent"
+            value="yes"
+            defaultChecked={v.consent === 'yes'}
+            required
+            aria-invalid={!!e.consent}
+            aria-describedby={e.consent ? 'pub-consent-err' : undefined}
+            className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-primary"
+          />
+          <span className="text-muted">
+            Soy {kind === 'new_club' ? 'responsable de este run club' : 'el organizador de este evento'} o tengo su autorización, y acepto que
+            Impulso VE publique estos datos y enlace a sus canales oficiales. Podemos corregirlos o retirarlos cuando lo pidas. Más
+            información en la{' '}
+            <Link href="/privacidad" className="text-primary underline underline-offset-2">Política de Privacidad</Link>.
+          </span>
+        </label>
+        {e.consent ? <p id="pub-consent-err" className="mt-1.5 text-sm text-error">{e.consent}</p> : null}
       </div>
 
       <Button type="submit" disabled={pending} icon={<Send size={18} aria-hidden />} className="w-full">

@@ -66,7 +66,7 @@ export function SiteFooter() {
           <Logo />
           <p className="font-display text-base font-bold tracking-tight">Tu próximo impulso.</p>
           <p className="max-w-sm text-sm text-muted max-md:mx-auto">
-            El calendario neutral de eventos deportivos de Venezuela: running, trail, Hyrox, ciclismo, triatlón, natación, run clubs y más.
+            El calendario neutral de eventos deportivos de Venezuela: running, trail, funcional, ciclismo, triatlón, natación, run clubs y más.
             No vendemos inscripciones: te llevamos al enlace oficial de cada organizador.
           </p>
           <StoreButtons />
@@ -78,6 +78,7 @@ export function SiteFooter() {
             <li><Link href="/#proximos" className="inline-block py-2.5 hover:text-primary md:py-1.5">Próximos eventos</Link></li>
             <li><Link href="/#publicar" className="inline-block py-2.5 hover:text-primary md:py-1.5">Publica tu evento gratis</Link></li>
             <li><Link href="/privacidad" className="inline-block py-2.5 hover:text-primary md:py-1.5">Política de privacidad</Link></li>
+            <li><Link href="/bot" className="inline-block py-2.5 hover:text-primary md:py-1.5">Fuentes, correcciones y retiro</Link></li>
           </ul>
         </div>
         <a
@@ -99,7 +100,7 @@ export function SiteFooter() {
       </Container>
       <Container className="flex flex-col gap-2 border-t border-outline/60 py-6 font-mono text-xs text-muted max-sm:text-center sm:flex-row sm:justify-between">
         <span>© 2026 Impulso VE by Kinetia · Venezuela</span>
-        <span>Información verificada con cada organizador</span>
+        <span>Datos tomados de los canales oficiales de cada organizador</span>
       </Container>
     </footer>
   );

@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     template: '%s | Impulso VE',
   },
   description:
-    'Calendario neutral de eventos deportivos en Venezuela: running, trail, Hyrox, ciclismo, triatlón, natación, run clubs gratuitos y más. Filtra por ciudad, agenda y comparte por WhatsApp.',
+    'Calendario neutral de eventos deportivos en Venezuela: running, trail, funcional, ciclismo, triatlón, natación, run clubs gratuitos y más. Filtra por ciudad, agenda y comparte por WhatsApp.',
   applicationName: 'Impulso VE',
   authors: [{ name: 'Kinetia', url: 'https://kinetiacode.com' }],
   openGraph: { type: 'website', locale: 'es_VE', siteName: 'Impulso VE' },

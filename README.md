@@ -4,7 +4,7 @@
 
 **El calendario neutral de eventos deportivos de Venezuela.**
 
-Running · Trail · Hyrox · Ciclismo · Triatlón · Natación · Run clubs — todos los organizadores, en un solo lugar.
+Running · Trail · Funcional · Ciclismo · Triatlón · Natación · Run clubs — todos los organizadores, en un solo lugar.
 
 [Web](https://impulso.kinetiacode.com) · [Reglas de producto](CLAUDE.md) · Hecho por [Kinetia](https://kinetiacode.com)
 
