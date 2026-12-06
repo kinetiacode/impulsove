@@ -18,7 +18,7 @@ begin;
 insert into public.sports (slug, name, color, icon, sort_order) values
   ('running',   'Running',           '#FF5A1F', 'footprints', 1),
   ('trail',     'Trail',             '#3DBE6A', 'mountain',   2),
-  ('hyrox',     'Hyrox / Funcional', '#EF4444', 'dumbbell',   3),
+  ('hyrox',     'Funcional',         '#EF4444', 'dumbbell',   3),
   ('ciclismo',  'Ciclismo',          '#FFC21A', 'bike',       4),
   ('triatlon',  'Triatlón',          '#FF7A90', 'medal',      5),
   ('natacion',  'Natación',          '#2DD4BF', 'waves',      6),
@@ -199,7 +199,7 @@ select pg_temp.add_edition('ultra-trail-sierra-nevada', 'ultra-trail-la-culata-2
   'La Culata, Sierra Nevada', pg_temp.seed_ts(147, '05:00'), null,
   '[{"label":"21K","km":21,"usd":45},{"label":"50K","km":50,"usd":70},{"label":"80K","km":80,"usd":95,"notes":"Material obligatorio de montaña"}]');
 
--- Hyrox / Funcional -----------------------------------------------------------
+-- Funcional ------------------------------------------------------------------
 select pg_temp.add_event('funcional-open-valencia', 'Funcional Open Valencia', 'hyrox', 'funcional-open-ve', 'indoor', false,
   'Competencia de fitness funcional en formato 8 × 1 km de carrera + 8 estaciones (sled, remo, wall balls). Categorías individual, dobles y relevo.');
 select pg_temp.add_edition('funcional-open-valencia', 'funcional-open-valencia-2027', 'Funcional Open Valencia 2027',

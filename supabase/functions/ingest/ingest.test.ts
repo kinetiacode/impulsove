@@ -24,7 +24,7 @@ import {
 import { feveda, parseFeveda } from './adapters/feveda.ts';
 import { ADAPTERS } from './adapters/index.ts';
 import type { IngestDb, IngestSourceRow, UpsertResult } from './lib/db.ts';
-import { PoliteFetcher, RobotsDisallowedError, USER_AGENT } from './lib/http.ts';
+import { botUserAgent, PoliteFetcher, RobotsDisallowedError, USER_AGENT } from './lib/http.ts';
 import {
   caracasIso,
   caracasToday,
@@ -175,8 +175,28 @@ describe('PoliteFetcher', () => {
     await fetcher.getText('https://a.test/2');
     await fetcher.getText('https://a.test/3');
     assert.deepEqual(log.map((l) => l.url), ['https://a.test/robots.txt', 'https://a.test/1', 'https://a.test/2', 'https://a.test/3']);
-    assert.ok(log.every((l) => l.ua === USER_AGENT && l.ua.startsWith('RutaVE-bot/')));
+    assert.ok(log.every((l) => l.ua === USER_AGENT && l.ua.startsWith('ImpulsoVE-bot/')));
     for (let i = 1; i < log.length; i++) assert.ok(log[i]!.at - log[i - 1]!.at >= 1000, `gap ${i}`);
+  });
+
+  it('respeta también las reglas escritas para el nombre anterior del bot', async () => {
+    const { fetcher } = fakeNet({ 'c.test': 'User-agent: *\nDisallow:\n\nUser-agent: RutaVE-bot\nDisallow: /privado\n' });
+    await fetcher.getText('https://c.test/ok');
+    await assert.rejects(fetcher.getText('https://c.test/privado'), RobotsDisallowedError);
+  });
+
+  it('User-Agent configurable con la URL informativa del bot', async () => {
+    const log: string[] = [];
+    const fetcher = new PoliteFetcher({
+      userAgent: botUserAgent('https://impulso.test/bot'),
+      fetch: (async (_url: string, init?: RequestInit) => {
+        log.push(new Headers(init?.headers).get('User-Agent') ?? '');
+        return new Response('User-agent: *\nDisallow:\n', { status: 200 });
+      }) as typeof fetch,
+      sleep: async () => {},
+    });
+    await fetcher.getText('https://d.test/x');
+    assert.ok(log.length > 0 && log.every((ua) => ua === 'ImpulsoVE-bot/1.0 (+https://impulso.test/bot)'));
   });
 
   it('robots.txt se pide una vez por origen y bloquea rutas prohibidas', async () => {

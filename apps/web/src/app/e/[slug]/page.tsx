@@ -22,7 +22,7 @@ import { Suspense, type ReactNode } from 'react';
 import { SiteFooter, StoreButtons } from '@/components/site/SiteChrome';
 import { Badge, buttonClasses, Card, Container, Countdown, CountdownLabel, FeaturedBadge, FreeBadge, Glow, Logo, Skeleton, SportBadge, SportCover, VerifiedLabel } from '@/components/ui';
 import { getEditionBySlug } from '@/lib/data';
-import { siteUrl } from '@/lib/env';
+import { contactEmail, siteUrl } from '@/lib/env';
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -169,7 +169,16 @@ async function EditionDetail({ params }: Params) {
           ) : null}
 
           <p className="flex items-center gap-2 text-sm text-muted">
-            <BadgeCheck size={16} aria-hidden /> <VerifiedLabel at={e.last_verified_at} /> con el organizador.
+            <BadgeCheck size={16} aria-hidden /> <VerifiedLabel at={e.last_verified_at} /> en los canales oficiales del organizador.
+          </p>
+          <p className="text-sm text-muted">
+            ¿Eres el organizador?{' '}
+            <a
+              href={contactEmail ? `mailto:${contactEmail}?subject=${encodeURIComponent(`Corregir o retirar: ${e.title}`)}` : '/bot#retiro'}
+              className="font-semibold text-primary underline-offset-2 hover:underline"
+            >
+              Corrige o retira este evento
+            </a>
           </p>
         </div>
 

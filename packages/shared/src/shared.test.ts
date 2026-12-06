@@ -229,4 +229,14 @@ describe('fecha de eventos publicados', () => {
     expect(publishSubmissionSchema.safeParse({ ...base, date: hoy }).success).toBe(true);
     expect(publishSubmissionSchema.safeParse({ ...base, date: '2099-01-01' }).success).toBe(true);
   });
+
+  it('precio: acepta números en USD o "Gratis" y rechaza texto', () => {
+    const at = (price: string) => publishSubmissionSchema.safeParse({ ...base, date: '2099-01-01', price }).success;
+    expect(at('25')).toBe(true);
+    expect(at('25,50')).toBe(true);
+    expect(at('12.5')).toBe(true);
+    expect(at('Gratis')).toBe(true);
+    expect(at('veinte')).toBe(false);
+    expect(at('ddd')).toBe(false);
+  });
 });

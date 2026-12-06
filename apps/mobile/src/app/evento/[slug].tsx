@@ -236,7 +236,7 @@ function EditionDetail({ edition: e }: { edition: EditionCardRow }) {
 
           <View style={styles.verifiedRow}>
             <BadgeCheck size={16} color={theme.colors.onSurfaceMuted} strokeWidth={2} />
-            <Text variant="bodySm" tone="muted" style={{ flex: 1 }}>{formatVerified(e.last_verified_at)}</Text>
+            <Text variant="bodySm" tone="muted" style={{ flex: 1 }}>{formatVerified(e.last_verified_at)} en los canales oficiales del organizador</Text>
             <PressableScale
               onPress={() => router.push({ pathname: '/reportar', params: { type: 'error_report', editionId: e.id, title: e.title } })}
               style={styles.reportBtn}

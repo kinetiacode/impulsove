@@ -148,7 +148,7 @@ export default async function Home() {
             </div>
             <div className="mt-12 grid grid-cols-1 gap-4 md:grid-cols-6">
               <Card interactive className="reveal p-6 md:col-span-4">
-                <Feature icon={<CalendarRange size={20} />} title="Calendario neutral" body="Running, trail, Hyrox, ciclismo, triatlón, natación y más deportes, de todos los organizadores y ordenados por fecha. Los eventos pasados se ocultan solos." />
+                <Feature icon={<CalendarRange size={20} />} title="Calendario neutral" body="Running, trail, funcional, ciclismo, triatlón, natación y más deportes, de todos los organizadores y ordenados por fecha. Los eventos pasados se ocultan solos." />
                 <ul className="mt-6 divide-y divide-outline/60 rounded-xl border border-outline/60 bg-lowest">
                   {upcoming.slice(0, 3).map((e, i) => (
                     <MiniRow key={e.id} edition={e} live={i === 0} />

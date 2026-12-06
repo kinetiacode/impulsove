@@ -29,7 +29,8 @@ export interface SportMeta {
 export const SPORTS: Record<SportSlug, SportMeta> = {
   running: { slug: 'running', name: 'Running', badge: 'RUNNING', color: '#FF5A1F', onColor: '#0D0F12', icon: 'footprints', sortOrder: 1 },
   trail: { slug: 'trail', name: 'Trail', badge: 'TRAIL', color: '#3DBE6A', onColor: '#0D0F12', icon: 'mountain', sortOrder: 2 },
-  hyrox: { slug: 'hyrox', name: 'Hyrox / Funcional', badge: 'HYROX', color: '#EF4444', onColor: '#0D0F12', icon: 'dumbbell', sortOrder: 3 },
+  // Slug histórico `hyrox`; el nombre visible es genérico porque HYROX es una marca registrada.
+  hyrox: { slug: 'hyrox', name: 'Funcional', badge: 'FUNCIONAL', color: '#EF4444', onColor: '#0D0F12', icon: 'dumbbell', sortOrder: 3 },
   ciclismo: { slug: 'ciclismo', name: 'Ciclismo', badge: 'CICLISMO', color: '#FFC21A', onColor: '#0D0F12', icon: 'bike', sortOrder: 4 },
   triatlon: { slug: 'triatlon', name: 'Triatlón', badge: 'TRIATLÓN', color: '#FF7A90', onColor: '#0D0F12', icon: 'medal', sortOrder: 5 },
   natacion: { slug: 'natacion', name: 'Natación', badge: 'NATACIÓN', color: '#2DD4BF', onColor: '#0D0F12', icon: 'waves', sortOrder: 6 },

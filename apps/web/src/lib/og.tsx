@@ -113,7 +113,7 @@ export async function siteOgImage() {
             <div style={{ display: 'flex', flexWrap: 'wrap', fontFamily: 'Jakarta', fontSize: 84, lineHeight: 0.95, letterSpacing: -3, color: '#F5F6F7', maxWidth: 1000 }}>
               Todos los eventos deportivos de Venezuela en una sola app.
             </div>
-            <div style={{ display: 'flex', fontFamily: 'Mono', fontSize: 28, color: '#C8F135' }}>Running · Trail · Hyrox · Ciclismo · Run clubs gratis</div>
+            <div style={{ display: 'flex', fontFamily: 'Mono', fontSize: 28, color: '#C8F135' }}>Running · Trail · Funcional · Ciclismo · Run clubs gratis</div>
           </div>
         </div>
       </div>

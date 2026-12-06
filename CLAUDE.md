@@ -1,6 +1,6 @@
 # CLAUDE.md — Impulso VE by Kinetia
 
-Plataforma móvil **neutral** de eventos deportivos en Venezuela (running, trail, Hyrox/funcional,
+Plataforma móvil **neutral** de eventos deportivos en Venezuela (running, trail, funcional,
 ciclismo, triatlón, natación y run clubs gratuitos). Directorio + calendario unificado con alertas
 push y compartir por WhatsApp. Diseñada y desarrollada **by Kinetia** (https://kinetiacode.com).
 

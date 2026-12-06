@@ -88,7 +88,7 @@ export const eventSubmissionSchema = z
   venue: optionalText(160),
   distances: optionalText(120),
   // Un número en USD, o "Gratis" (el check del formulario). Vacío = precio no informado.
-  price: optionalText(120).refine((p) => !p || p === FREE_PRICE || /^d{1,5}([.,]d{1,2})?$/.test(p), 'Escribe solo el número, en USD'),
+  price: optionalText(120).refine((p) => !p || p === FREE_PRICE || /^\d{1,5}([.,]\d{1,2})?$/.test(p), 'Escribe solo el número, en USD'),
   registrationUrl: httpUrlSchema.optional().or(z.literal('').transform(() => undefined)),
   instagram: instagramHandleSchema.optional().or(z.literal('').transform(() => undefined)),
   organizerName: optionalText(120),

@@ -6,7 +6,7 @@ paso humano (enlace del correo → botón Aprobar/Rechazar). Fuentes y criterios
 
 ```
 index.ts                 Deno.serve: auth + runIngest (único archivo que usa APIs de Deno)
-lib/http.ts              PoliteFetcher: UA "RutaVE-bot/1.0", robots.txt, ≤ 1 req/s por dominio, timeout
+lib/http.ts              PoliteFetcher: UA "ImpulsoVE-bot/1.0 (+<web>/bot)", robots.txt (también reglas para RutaVE-bot), ≤ 1 req/s por dominio, timeout
 lib/robots.ts            Parser RFC 9309 (grupos, Allow/Disallow, * y $)
 lib/normalize.ts         Fechas en America/Caracas, distancias, USD, deporte/ciudad sugeridos, hash SHA-256
 lib/run.ts               Recorre fuentes habilitadas, hashea y llama a ingest_upsert_candidate
